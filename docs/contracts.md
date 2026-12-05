@@ -75,3 +75,27 @@ Rules (enforced in code, tested):
 - `items[].category`: one of `shelving, furniture, lighting, art, rug, electronics, appliance, decor, other`. The ground-truth `items.csv` uses the same words.
 - shelf ids: `U<unit>-S<shelf>`. Units numbered in sweep order, shelves from the top, `position` counted from the left starting at 1. A flat stack is its own shelf slot; books in it count from the top.
 - wall area is gross: perimeter × height, openings not subtracted.
+
+## stage files (pipeline internals)
+
+All ids are stable strings: books `b001`.., items `i001`... Every stage reads earlier files and writes only its own.
+
+`measure.json` (geometry, owned by select/vision/measure):
+
+```json
+{"books": [{"id": "b001", "shelf": "U1-S2", "position": 3, "frame_ref": "frames/f0012000.jpg", "frames": ["f0012000", "f0012500"],
+            "box_px": [x0, y0, x1, y1], "spine_text": "DUNE FRANK HERBERT", "publisher_text": "Hodder", "orientation": "upright", "legible": true,
+            "spine_height_cm": 19.8, "spine_thickness_cm": 3.4, "dims_method": "arcore_depth", "world": [x, y, z]}],
+ "shelf_run_m": 2.41,
+ "units": [{"id": "U1", "width_m": 0.9, "height_m": 1.8}]}
+```
+
+`spine_height_cm` / `spine_thickness_cm` / `dims_method` are `null` when no metric scale was available (no ARCore). `box_px` is in `frame_ref` pixels.
+
+`items.json` (geometry): `{"items": [{"id", "category", "description", "material", "brand_model", "frame_ref", "box_px", "dimensions_cm": {"w","h","d"} | null, "dims_method", "world"}]}`
+
+`room.json` (geometry): the brief's `room` block plus the `_ft` / `_sqft` / `shape_method` additions, and `"notes": [..]` for anything the review queue should say.
+
+`identify.json` (money side): `{"books": [{"id", "status": "identified"|"unidentified", "title", "author", "publisher", "edition", "isbn", "id_confidence", "first_publish_year", "catalog": {"source", "url"}, "catalog_dims_cm": {"h", "t"} | null, "spine_height_cm", "spine_thickness_cm", "dims_method"}]}`. Identify also back-fills dims for books that measure left null: px per cm from identified books in the same frame that have `catalog_dims_cm` (median), `dims_method = "reference_object"`.
+
+`prices.json` (money side): `{"books": {"b001": {"replacement_cost": {..}, "used_value": {..}, "prices_second_country": {..}, "status_override": "needs_appraisal"|null, "appraisal_reason"}}, "items": {"i001": {"status", "replacement_cost": {..}}}, "fx": [..]}`
