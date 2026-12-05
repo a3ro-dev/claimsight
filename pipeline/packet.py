@@ -61,6 +61,8 @@ def build_packet(run_dir: Path, corr: dict) -> dict:
             queue(m["id"], f"needs human appraisal: {p.get('appraisal_reason', '')}", "high")
         elif status == "identified" and not _counted(rc, status):
             queue(m["id"], "no sourced local price found, excluded from totals")
+        if _counted(uv, status) and _counted(rc, status) and uv["amount"] > rc["amount"]:
+            queue(m["id"], f"used value {uv['amount']} is above the new price {rc['amount']}: different sellers or editions, check both links")
         if uv.get("converted"):
             queue(m["id"], f"used value converted from {uv['original_amount']} {uv['original_currency']} at {uv['fx_rate']}", "low")
         if not line["spine_height_cm"]:

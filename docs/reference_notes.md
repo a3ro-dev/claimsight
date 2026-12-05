@@ -1,7 +1,0 @@
-- Ran the reference app locally and checked its index and health endpoints.
-- Kept one browser WebSocket bridging to Gemini Live, bidirectional transcription, non-blocking tool responses, and the interruption event that flushes queued audio.
-- Kept the microphone PCM16 resampling at 16 kHz and queued playback at 24 kHz.
-- Changed the intake into a continuous library sweep with WebXR camera, pose, depth and hit-test capture. The saved JPEGs stay at native size. Gemini receives smaller previews at most once per second.
-- Changed the live tools to append inventory, policyholder corrections and tool calls to the run folder. The pricing pipeline runs in a subprocess and supplies the final readback text.
-- Removed policy lookup, ADK workflows, generated sketches, avatar transport and intake session management.
-- Used the Immersive Web specs for [raw camera access](https://immersive-web.github.io/raw-camera-access/), [depth sensing](https://immersive-web.github.io/depth-sensing/), [hit testing](https://immersive-web.github.io/hit-test/) and [DOM overlays](https://immersive-web.github.io/dom-overlays/).
