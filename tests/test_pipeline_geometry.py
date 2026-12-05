@@ -1,0 +1,80 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+from pipeline.measure import measure
+from pipeline.room import room
+
+IDENTITY = {"p": [0, 1.4, 0], "q": [0, 0, 0, 1]}  # camera 1.4 m up, looking down -Z
+K = {"fx": 1000, "fy": 1000, "cx": 500, "cy": 500}
+
+
+def frame(fid, t, pose=IDENTITY, depth_m=1.0, hits=None):
+    return {"frame_id": fid, "t_s": t, "file": f"frames/{fid}.jpg", "w": 1000, "h": 1000, "blur": 100, "glare": 0,
+            "pose": pose, "K": K, "depth": {"w": 10, "h": 10, "m": [depth_m] * 100}, "hits": hits or []}
+
+
+def wall_hits(corners, step=0.1):
+    """Hit-test points along the walls of a floor polygon, 1.3-2.3 m up, plus a few ceiling hits at 2.6 m."""
+    hits = []
+    for (x0, z0), (x1, z1) in zip(corners, corners[1:] + corners[:1]):
+        n = int(np.hypot(x1 - x0, z1 - z0) / step)
+        for i in range(n):
+            x, z = x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n
+            for y in (1.3, 1.8, 2.3):
+                hits.append({"u": 0.5, "v": 0.5, "p": [x, y, z], "n": [0, 0, 1]})
+    hits += [{"u": 0.5, "v": 0.5, "p": [1, 2.6, 1], "n": [0, -1, 0]} for _ in range(6)]
+    return hits
+
+
+def no_depth(f):
+    f["depth"] = None
+    return f
+
+
+class RoomTest(unittest.TestCase):
+    def test_rectangle(self):
+        corners = [(0, 0), (4, 0), (4, 3), (0, 3)]
+        r = room(Path(tempfile.mkdtemp()), [no_depth(frame("f1", 0, hits=wall_hits(corners)))], {"units": []}, {"items": []})
+        self.assertAlmostEqual(r["floor_area_m2"], 12.0, delta=12 * 0.02)
+        self.assertAlmostEqual(r["wall_area_m2"], 2 * 7 * 2.6, delta=36.4 * 0.02)
+        self.assertTrue(r["shape_method"].startswith("rectangle"))
+
+    def test_l_shape_flagged(self):
+        corners = [(0, 0), (4, 0), (4, 2), (2, 2), (2, 4), (0, 4)]
+        r = room(Path(tempfile.mkdtemp()), [no_depth(frame("f1", 0, hits=wall_hits(corners)))], {"units": []}, {"items": []})
+        self.assertTrue(r["shape_method"].startswith("non-rectangular"))
+
+    def test_no_arcore_leaves_room_empty(self):
+        f = frame("f1", 0)
+        f.update(pose=None, K=None, depth=None)
+        r = room(Path(tempfile.mkdtemp()), [f], {"units": []}, {"items": []})
+        self.assertEqual(r["floor_area_m2"], 0)
+        self.assertTrue(r["notes"])
+
+
+class MeasureTest(unittest.TestCase):
+    def test_depth_scale_and_dedupe(self):
+        run = Path(tempfile.mkdtemp())
+        # Second frame: camera 0.5 cm to the right, so the same spine sits 5 px further left.
+        moved = {"p": [0.005, 1.4, 0], "q": [0, 0, 0, 1]}
+        frames = {"f1": frame("f1", 0), "f2": frame("f2", 1, pose=moved)}
+        spine = {"text": "DUNE HERBERT", "orientation": "upright", "legible": True}
+        vision = {
+            "f1": {"spines": [{**spine, "box_px": [500, 400, 530, 600]}, {"text": "", "orientation": "upright", "legible": False, "box_px": [540, 400, 565, 610]}], "items": []},
+            "f2": {"spines": [{**spine, "box_px": [495, 400, 525, 600]}], "items": []},
+        }
+        books = measure(run, frames, vision)[0]["books"]
+        self.assertEqual(len(books), 2)  # Dune seen twice is one book; the blank spine next to it is another
+        dune = next(b for b in books if b["spine_text"])
+        self.assertAlmostEqual(dune["spine_height_cm"], 20.0, delta=0.4)    # 200 px at 1 m with fx 1000
+        self.assertAlmostEqual(dune["spine_thickness_cm"], 3.0, delta=0.06)
+        self.assertEqual(sorted(dune["frames"]), ["f1", "f2"])
+        self.assertEqual([b["position"] for b in books], [1, 2])
+        self.assertTrue(all(b["shelf"] == "U1-S1" for b in books))
+
+
+if __name__ == "__main__":
+    unittest.main()
