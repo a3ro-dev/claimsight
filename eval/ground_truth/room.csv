@@ -1,0 +1,8 @@
+key,value
+length_m,
+width_m,
+height_m,
+floor_area_m2,
+wall_area_m2,
+shelved_wall_area_m2,
+notes,"leave floor_area_m2 / wall_area_m2 empty for a rectangle (computed from L, W, H); fill them for any other shape"

@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+runs/*/
+!runs/demo/
+.cache/
+node_modules/
