@@ -244,6 +244,7 @@ async def run_pipeline(sweep, send, read_summary):
         process = await asyncio.create_subprocess_exec(
             sys.executable, "-m", "pipeline.run", str(sweep.path.relative_to(ROOT).as_posix()),
             cwd=ROOT, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
+            env={**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8"},
             **options,
         )
         async for line in process.stdout:

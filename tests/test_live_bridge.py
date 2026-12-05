@@ -143,7 +143,11 @@ class BridgeTests(unittest.TestCase):
 
             return SimpleNamespace(stdout=lines(), wait=wait)
 
-        with patch.object(server.asyncio, "create_subprocess_exec", start), self.open() as socket:
+        with (
+            patch.object(server.asyncio, "create_subprocess_exec", start),
+            patch.object(server, "import_module", return_value=SimpleNamespace()),
+            self.open() as socket,
+        ):
             run_id = socket.receive_json()["id"]
             self.frame(socket)
             socket.send_json({"type": "end_sweep"})
