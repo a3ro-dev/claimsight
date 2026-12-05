@@ -91,7 +91,8 @@ def _percentile(values: list[float], q: float) -> float:
 
 
 async def _item_price(client, it: dict, country: str, key: str, row: dict) -> dict:
-    query = it["brand_model"] or f"{it['material']} {it['description']}".strip()
+    # Long model descriptions ("wooden bookcase shelving unit with multiple...") match nothing; the first few words are the product.
+    query = it["brand_model"] or " ".join(f"{it['material']} {it['description']}".split()[:5])
     res = await cached_get(client, SERP, {"engine": "google_shopping", "q": query, "gl": country.lower(), "hl": "en", "api_key": key}, row)
     want = tokens(query)
     offers = [o for o in res["json"].get("shopping_results") or [] if o.get("extracted_price")
@@ -131,7 +132,10 @@ async def price(run_dir: Path, sweep: dict, books: list[dict], items: list[dict]
                 return
             country, currency = (sweep["second_country"], sweep["second_currency"]) if second else (sweep["country"], sweep["currency"])
             async with sem:
-                p = await _book_prices(client, b, country, currency, key, row)
+                try:
+                    p = await _book_prices(client, b, country, currency, key, row)
+                except httpx.HTTPError:  # no listing retrieved = no price; the packet excludes it and queues it
+                    p = {"replacement_cost": _empty("new"), "used_value": _empty("used - good")}
             if second:
                 entry["prices_second_country"] = {"country": country, "currency": currency, **p}
                 return
@@ -147,7 +151,10 @@ async def price(run_dir: Path, sweep: dict, books: list[dict], items: list[dict]
                                           "appraisal_reason": "art defaults to appraisal unless the policyholder says it is a print"}
                 return
             async with sem:
-                out["items"][it["id"]] = await _item_price(client, it, sweep["country"], key, row)
+                try:
+                    out["items"][it["id"]] = await _item_price(client, it, sweep["country"], key, row)
+                except httpx.HTTPError:
+                    out["items"][it["id"]] = {"status": "range", "replacement_cost": {"low": 0, "high": 0, "source": "", "url": "", "retrieved_at": ""}}
 
         await asyncio.gather(*(book(b, False) for b in books), *(item(i) for i in items))
         # Same 10 books in the second country, to show locale is a setting.

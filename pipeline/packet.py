@@ -50,7 +50,9 @@ def build_packet(run_dir: Path, corr: dict) -> dict:
         if p.get("prices_second_country"):
             line["prices_second_country"] = p["prices_second_country"]
         books.append(line)
-        if status == "unidentified":
+        if i.get("lookup_failed"):
+            queue(m["id"], "catalogue lookup failed (network), re-run identify for this line", "high")
+        elif status == "unidentified":
             queue(m["id"], "spine unreadable, logged without a title" if not m["spine_text"]
                   else f"spine text '{m['spine_text']}' did not match the catalogue well enough (confidence {line['id_confidence']})", "low")
         if status == "needs_appraisal":

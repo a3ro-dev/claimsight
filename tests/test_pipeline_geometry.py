@@ -61,10 +61,10 @@ class MeasureTest(unittest.TestCase):
         # Second frame: camera 0.5 cm to the right, so the same spine sits 5 px further left.
         moved = {"p": [0.005, 1.4, 0], "q": [0, 0, 0, 1]}
         frames = {"f1": frame("f1", 0), "f2": frame("f2", 1, pose=moved)}
-        spine = {"text": "DUNE HERBERT", "orientation": "upright", "legible": True}
+        # Raw model rows: [ymin, xmin, ymax, xmax, text, publisher, u|f] in 0-1000 (these frames are 1000 px, so also pixels).
         vision = {
-            "f1": {"spines": [{**spine, "box_px": [500, 400, 530, 600]}, {"text": "", "orientation": "upright", "legible": False, "box_px": [540, 400, 565, 610]}], "items": []},
-            "f2": {"spines": [{**spine, "box_px": [495, 400, 525, 600]}], "items": []},
+            "f1": {"s": [[400, 500, 600, 530, "DUNE HERBERT", "", "u"], [400, 540, 610, 565, "", "", "u"]], "i": []},
+            "f2": {"s": [[400, 495, 600, 525, "DUNE HERBERT", "", "u"]], "i": []},
         }
         books = measure(run, frames, vision)[0]["books"]
         self.assertEqual(len(books), 2)  # Dune seen twice is one book; the blank spine next to it is another

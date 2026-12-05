@@ -19,6 +19,8 @@ import httpx
 from pipeline.fetch import cached_get
 
 OL = "https://openlibrary.org"
+NOT_A_WORK = re.compile(r"\b(collection|box ?set|boxed set|summary|study guide|sparknotes|cliffsnotes|graphic novel)\b", re.I)
+POSSESSIVE = re.compile(r"^(\w[\w.\-]*(?:\s+[\w.\-]+)+?)['\u2019]s?\s")
 STOP = {"the", "a", "an", "of", "and", "by", "in", "on", "to", "for", "with", "edition", "paperback", "hardcover", "vol", "volume"}
 
 
@@ -40,10 +42,25 @@ def confidence(spine: str, title: str, authors: list[str]) -> float:
     author_tok = {t for a in authors[:2] for t in tokens(a)}
     author_hit = any(_has(t, spine_tok) for t in author_tok)
     explained = sum(_has(t, set(title_tok) | author_tok) for t in spine_tok) / len(spine_tok)
-    score = 0.6 * title_cov + 0.25 * author_hit + 0.15 * explained
-    if len(title_tok) == 1 and not author_hit:
-        score *= 0.8  # one-word titles ("Emma", "Dune") match too many works without the author on the spine
-    return round(score, 3)
+    if title_cov < 1:
+        # Every catalogue title word must be on the spine: "Man's Search for Meaning" is not "Man's Search for Ultimate Meaning".
+        return round(0.6 * title_cov, 3)
+    return round(0.6 + 0.25 * author_hit + 0.15 * explained, 3)
+
+
+def author_on_spine(spine: str, authors: list[str]) -> bool:
+    spine_tok = set(tokens(spine))
+    return any(_has(t, spine_tok) for a in authors[:2] for t in tokens(a))
+
+
+def _adaptation(doc: dict) -> bool:
+    """'Albert Camus' The Plague' by Thomas Merton is a study of the book, not the book."""
+    # shortcut: heuristic for "<Full Name>'s <Title>" records; a real title like "The Hitchhiker's Guide" starts with an article and passes.
+    m = POSSESSIVE.match(doc.get("title", ""))
+    if not m or m.group(1).split()[0].lower() in ("the", "a", "an"):
+        return False
+    owner = set(tokens(m.group(1)))
+    return not owner & {t for a in doc.get("author_name") or [] for t in tokens(a)}
 
 
 def parse_dims(text: str) -> dict | None:
@@ -55,20 +72,31 @@ def parse_dims(text: str) -> dict | None:
     return {"h": round(nums[0] * k, 1), "t": round(nums[2] * k, 1)}
 
 
-async def _identify_one(client, book: dict, min_conf: float, row: dict) -> dict:
-    out = {"id": book["id"], "status": "unidentified", "title": "", "author": "", "publisher": "", "edition": "", "isbn": "",
+def _blank(book: dict) -> dict:
+    return {"id": book["id"], "status": "unidentified", "title": "", "author": "", "publisher": "", "edition": "", "isbn": "",
            "id_confidence": 0.0, "first_publish_year": None, "catalog": {"source": "", "url": ""}, "catalog_dims_cm": None,
            "spine_height_cm": book["spine_height_cm"], "spine_thickness_cm": book["spine_thickness_cm"], "dims_method": book["dims_method"]}
+
+
+async def _identify_one(client, book: dict, min_conf: float, row: dict) -> dict:
+    out = _blank(book)
     if not book["legible"] or len(tokens(book["spine_text"])) < 1:
         return out
-    res = await cached_get(client, f"{OL}/search.json", {"q": book["spine_text"], "limit": 5,
-                                                         "fields": "key,title,author_name,publisher,first_publish_year,isbn"}, row)
-    docs = res["json"].get("docs") or []
+    res = await cached_get(client, f"{OL}/search.json", {"q": book["spine_text"], "limit": 10,
+                                                         "fields": "key,title,author_name,publisher,first_publish_year,isbn,edition_count"}, row)
+    docs = [d for d in res["json"].get("docs") or [] if not NOT_A_WORK.search(d.get("title", "") + " " + " ".join(d.get("author_name") or [])) and not _adaptation(d)]
+    # Equal scores: the work with the most editions is the canonical one, not a study guide or a mislabelled record.
     scored = sorted(((confidence(book["spine_text"], d.get("title", ""), d.get("author_name") or []), d) for d in docs),
-                    key=lambda x: -x[0])
+                    key=lambda x: (-x[0], -(x[1].get("edition_count") or 0)))
     if not scored:
         return out
     conf, doc = scored[0]
+    if conf >= min_conf and not author_on_spine(book["spine_text"], doc.get("author_name") or []):
+        # Title only on the spine: accept it only if one work owns that title ("Emma" -> Austen), not "At All Costs" (many books).
+        rivals = [d.get("edition_count") or 0 for c, d in scored[1:] if c >= 0.6]
+        editions = doc.get("edition_count") or 0
+        if editions < 5 or editions < 3 * max(rivals, default=0):
+            conf = round(min(conf, min_conf - 0.01), 3)
     out["id_confidence"] = conf
     if conf < min_conf:
         return out
@@ -114,7 +142,10 @@ async def identify(run_dir: Path, measured: dict, row: dict) -> dict:
     async with httpx.AsyncClient(headers={"User-Agent": "ClaimSight/0.1 (insurance inventory research)"}) as client:
         async def one(b):
             async with sem:
-                return await _identify_one(client, b, min_conf, row)
+                try:
+                    return await _identify_one(client, b, min_conf, row)
+                except httpx.HTTPError:  # one flaky catalogue call must not sink the sweep; the line goes to review instead
+                    return {**_blank(b), "lookup_failed": True}
         results = await asyncio.gather(*(one(b) for b in measured["books"]))
     ids = {r["id"]: r for r in results}
     _backfill_dims(measured["books"], ids)

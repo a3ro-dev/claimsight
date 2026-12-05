@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
+from pipeline.vision import parse
 from pipeline.geometry import depth_in_box, facing_cos, pixel_to_world, quat_to_matrix
 
 
@@ -123,8 +124,9 @@ def _units(xz: np.ndarray, gap: float) -> list[int]:
 
 def measure(run_dir: Path, frames_by_id: dict[str, dict], vision: dict) -> tuple[dict, dict]:
     spines, raw_items = [], []
-    for fid, out in vision.items():
+    for fid, raw in vision.items():
         f = frames_by_id[fid]
+        out = parse(raw, f["w"], f["h"])
         for s in out.get("spines", []):
             m = _metric(f, s["box_px"])
             upright = s.get("orientation", "upright") != "flat"

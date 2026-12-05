@@ -44,11 +44,11 @@ async def fake_get(client, url, params, row=None):
 
 async def fake_vision(run_dir, frames, row):
     return {"f0000000": {
-        "spines": [{"text": "SAPIENS YUVAL NOAH HARARI", "orientation": "upright", "legible": True, "box_px": [500, 400, 530, 600]},
-                   {"text": "", "orientation": "upright", "legible": False, "box_px": [540, 400, 565, 610]},
-                   {"text": "XQZT BLURB", "orientation": "upright", "legible": True, "box_px": [570, 400, 590, 600]}],
-        "items": [{"category": "lighting", "description": "floor lamp", "material": "brass", "brand_model": "", "box_px": [100, 100, 300, 900]},
-                  {"category": "art", "description": "framed portrait", "material": "oil on canvas", "brand_model": "", "box_px": [700, 100, 900, 300]}]}}
+        "s": [[400, 500, 600, 530, "SAPIENS YUVAL NOAH HARARI", "", "u"],
+              [400, 540, 610, 565, "", "", "u"],
+              [400, 570, 600, 590, "XQZT BLURB", "", "u"],
+              [100, 700, 300, 900, "art", "framed portrait", "oil on canvas", ""]],  # an item filed under "s" by the model
+        "i": [[100, 100, 900, 300, "lighting", "floor lamp", "brass", ""]]}}
 
 
 def make_run(extra_corrections: list[dict] | None = None) -> Path:
@@ -122,7 +122,7 @@ class MoneyTest(unittest.TestCase):
     def test_confidence(self):
         self.assertGreaterEqual(identify_mod.confidence("ATOMIC HABITS JAMES CLEAR", "Atomic Habits", ["James Clear"]), 0.95)
         self.assertLess(identify_mod.confidence("THE HOBBIT TOLKIEN", "The Hobbit Companion", ["David Day"]), 0.75)
-        self.assertLess(identify_mod.confidence("EMMA", "Emma", ["Jane Austen"]), 0.75)  # one word, no author: stay blank
+        self.assertFalse(identify_mod.author_on_spine("EMMA", ["Jane Austen"]))  # title-only spines go through the dominance check
 
 
 if __name__ == "__main__":

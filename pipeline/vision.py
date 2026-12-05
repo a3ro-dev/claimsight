@@ -17,22 +17,21 @@ GATEWAY = "https://ai-gateway.vercel.sh/v1"
 CATEGORIES = "shelving, furniture, lighting, art, rug, electronics, appliance, decor, other"
 
 PROMPT = f"""You are reading one photo from a sweep of a home library for an insurance inventory.
-Return JSON: {{"spines": [...], "items": [...]}}.
+Return compact JSON: {{"s": [...], "i": [...]}}.
 
-spines: one entry per individual book whose spine or edge is visible, including books lying flat or stacked.
-  {{"box_2d": [ymin, xmin, ymax, xmax] (0-1000, tight around that one spine),
-    "text": exact text printed on the spine as you can read it (title, author, publisher marks), "" if unreadable,
-    "publisher": publisher name or logo text on the spine if readable else "",
-    "orientation": "upright" or "flat",
-    "legible": true only if you can read the title letters}}
-  Never complete, correct or guess text from your knowledge of books. Copy only letters you can see. A blurry spine is "" and legible false.
-  Box every book separately, even unreadable ones. Do not box books cut off by the image edge by more than half.
+"s": one array per individual book whose spine or edge is visible, including books lying flat or stacked:
+  [ymin, xmin, ymax, xmax, "text", "publisher", "u" or "f"]
+  Box in 0-1000 image coordinates, tight around that one spine. "u" = upright, "f" = lying flat.
+  "text" = the words printed on the spine exactly as you can read them (title and author), "" if you cannot read them.
+  "publisher" = publisher name or logo text if readable, else "".
+  Never complete, correct or guess text from your knowledge of books. Copy only letters you can see. A blurry spine is "".
+  Box every book separately, readable or not. Skip books cut off by the image edge by more than half.
 
-items: every visible object that is not a book: {{"box_2d": [...], "category": one of {CATEGORIES},
-  "description": short plain description, "material": main visible material or "",
-  "brand_model": brand/model ONLY if printed text or a logo is legible in the photo, else ""}}.
-  Shelving units and bookcases are items (category shelving). Framed pictures, posters and portraits are art.
-Output JSON only."""
+"i": one array per visible object that is not a book:
+  [ymin, xmin, ymax, xmax, "category", "description", "material", "brand_model"]
+  category is one of {CATEGORIES}. brand_model only if printed text or a logo is legible, else "".
+  Bookcases and shelving units are category shelving. Framed pictures, posters and portraits are art.
+Output JSON only, no spaces."""
 
 _prices: dict[str, tuple[float, float]] = {}
 
@@ -51,6 +50,7 @@ async def read_frame(client: httpx.AsyncClient, model: str, jpeg: bytes) -> tupl
         "model": model,
         "temperature": 0,
         "response_format": {"type": "json_object"},
+        "reasoning": {"effort": "minimal"},  # reading text off spines needs eyes, not thinking; thinking tokens were 1/3 of the bill
         "messages": [{"role": "user", "content": [
             {"type": "text", "text": PROMPT},
             {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpeg).decode()}},
@@ -68,7 +68,7 @@ async def read_frame(client: httpx.AsyncClient, model: str, jpeg: bytes) -> tupl
     try:
         out = json.loads(text)
     except json.JSONDecodeError:
-        out = {"spines": [], "items": [], "error": "unparseable model output"}
+        out = {"error": "unparseable model output"}
     return out, data.get("usage", {})
 
 
@@ -80,6 +80,22 @@ def box_to_px(box_2d, w: int, h: int) -> list[float] | None:
     if not (0 <= x0 < x1 <= 1000 and 0 <= y0 < y1 <= 1000):
         return None
     return [x0 / 1000 * w, y0 / 1000 * h, x1 / 1000 * w, y1 / 1000 * h]
+
+
+def parse(out: dict, w: int, h: int) -> dict:
+    """Compact arrays from the model -> the dicts measure.py reads. Malformed rows are dropped, not repaired."""
+    spines, items = [], []
+    rows = [r for r in (out.get("s") or []) + (out.get("i") or []) if isinstance(r, list)]
+    # The model sometimes files an item under "s": a spine row ends in "u"/"f", an item row has a category there instead.
+    for r in [r for r in rows if len(r) == 7 and r[6] in ("u", "f")]:
+        if (px := box_to_px(r[:4], w, h)):
+            text = str(r[4] or "").strip()
+            spines.append({"box_px": px, "text": text, "publisher": str(r[5] or "").strip(),
+                           "orientation": "flat" if r[6] == "f" else "upright", "legible": bool(text)})
+    for r in [r for r in rows if len(r) >= 8]:
+        if (px := box_to_px(r[:4], w, h)):
+            items.append({"box_px": px, "category": str(r[4]), "description": str(r[5]), "material": str(r[6]), "brand_model": str(r[7] or "")})
+    return {"spines": spines, "items": items}
 
 
 async def vision(run_dir: Path, frames: list[dict], row: dict) -> dict:
@@ -96,14 +112,7 @@ async def vision(run_dir: Path, frames: list[dict], row: dict) -> dict:
             row["in_tokens"] += usage.get("prompt_tokens", 0)
             row["out_tokens"] += usage.get("completion_tokens", 0)
             row["usd"] += usage.get("prompt_tokens", 0) * price_in + usage.get("completion_tokens", 0) * price_out
-            for key in ("spines", "items"):
-                kept = []
-                for d in out.get(key) or []:
-                    px = box_to_px(d.get("box_2d"), f["w"], f["h"])
-                    if px:
-                        kept.append({**d, "box_px": px})
-                out[key] = kept
-            return f["frame_id"], out
+            return f["frame_id"], out  # raw model output; measure parses it, so a parser fix never re-pays for vision
 
         results = dict(await asyncio.gather(*(one(f) for f in frames)))
     row["model"] = model
