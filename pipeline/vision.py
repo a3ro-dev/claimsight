@@ -101,7 +101,7 @@ def parse(out: dict, w: int, h: int) -> dict:
 async def vision(run_dir: Path, frames: list[dict], row: dict) -> dict:
     model = os.getenv("VISION_MODEL", "google/gemini-3.8-flash")
     headers = {"Authorization": f"Bearer {os.environ['AI_GATEWAY_API_KEY']}"}
-    sem = asyncio.Semaphore(6)
+    sem = asyncio.Semaphore(10)
     async with httpx.AsyncClient(headers=headers, timeout=90) as client:
         price_in, price_out = await model_prices(client, model)
 

@@ -17,12 +17,14 @@ from statistics import median
 
 import httpx
 
+from pipeline import jev
 from pipeline.fetch import cached_get
 from pipeline.identify import _has, tokens
 
 SERP = "https://serpapi.com/search.json"
 FX = "https://api.frankfurter.dev/v1/latest"
-NOT_ONE_BOOK = re.compile(r"\b(set|sets|collection|combo|box|boxed|lot|bundle|ebook|e-book|kindle|audiobook|audio cd|audible)\b", re.I)
+NOT_ONE_BOOK = re.compile(r"\b(set|sets|collection|combo|box|boxed|lot|bundle|ebook|e-book|kindle|audiobook|audio cd|audible"
+                          r"|signed|autographed|leather|leather-bound|collector'?s|first edition|1st edition)\b", re.I)
 NOT_A_SELLER = {"google play", "audible", "kobo"}
 
 
@@ -30,6 +32,18 @@ def _matches(title: str, offer_title: str) -> bool:
     need = tokens(title.split(":")[0])
     have = set(tokens(offer_title))
     return bool(need) and all(_has(t, have) for t in need) and not NOT_ONE_BOOK.search(offer_title)
+
+
+async def _verify(client, what: str, titles: list[str], row: dict) -> list[int]:
+    """Indexes of listings Jev agrees are `what`. The regex prefilter already ran; this catches the wrong book with the right words."""
+    if not titles:
+        return []
+    state = "Shopping listings:\n" + "\n".join(f"Listing {i}: {t}" for i, t in enumerate(titles))
+    try:
+        probs = await jev.ask(client, state, {f"l{i}": f"Listing {i} is {what}" for i in range(len(titles))}, row)
+    except httpx.HTTPError:
+        return list(range(len(titles)))  # verifier down: fall back to the regex filter alone
+    return [i for i in range(len(titles)) if probs.get(f"l{i}", 0) >= 0.5]
 
 
 def _middle(offers: list[dict], key) -> dict:
@@ -54,7 +68,9 @@ async def _book_prices(client, b: dict, country: str, currency: str, key: str, r
     query = f"{b['title']} {b['author'].split(',')[0]} book"
     shop = await cached_get(client, SERP, {"engine": "google_shopping", "q": query, "gl": country.lower(), "hl": "en", "api_key": key}, row)
     offers = [o for o in shop["json"].get("shopping_results") or []
-              if o.get("extracted_price") and _matches(b["title"], o.get("title", "")) and (o.get("source") or "").lower() not in NOT_A_SELLER]
+              if o.get("extracted_price") and _matches(b["title"], o.get("title", "")) and (o.get("source") or "").lower() not in NOT_A_SELLER][:15]
+    one_copy = f"one ordinary copy of the book \"{b['title']}\" by {b['author'] or 'its author'} (any normal print edition; not a different book, set, summary, workbook or signed/collector copy)"
+    offers = [offers[i] for i in await _verify(client, one_copy, [o["title"] for o in offers], row)]
     new = [o for o in offers if not o.get("second_hand_condition")]
     used = [o for o in offers if o.get("second_hand_condition")]
     out = {"replacement_cost": _empty("new"), "used_value": _empty("used - good")}
@@ -71,7 +87,8 @@ async def _book_prices(client, b: dict, country: str, currency: str, key: str, r
     ebay = await cached_get(client, SERP, {"engine": "ebay", "_nkw": query.removesuffix(" book"), "ebay_domain": "ebay.com", "api_key": key}, row)
     listings = [o for o in ebay["json"].get("organic_results") or []
                 if re.search(r"pre-owned|used", o.get("condition") or "", re.I) and (o.get("price") or {}).get("extracted")
-                and _matches(b["title"], o.get("title", ""))]
+                and _matches(b["title"], o.get("title", ""))][:15]
+    listings = [listings[i] for i in await _verify(client, one_copy, [o["title"] for o in listings], row)]
     if listings:
         o = _middle(listings, lambda o: o["price"]["extracted"])
         usd = o["price"]["extracted"]
@@ -96,7 +113,9 @@ async def _item_price(client, it: dict, country: str, key: str, row: dict) -> di
     res = await cached_get(client, SERP, {"engine": "google_shopping", "q": query, "gl": country.lower(), "hl": "en", "api_key": key}, row)
     want = tokens(query)
     offers = [o for o in res["json"].get("shopping_results") or [] if o.get("extracted_price")
-              and sum(_has(t, set(tokens(o.get("title", "")))) for t in want) >= max(1, len(want) / 2)]
+              and sum(_has(t, set(tokens(o.get("title", "")))) for t in want) >= max(1, len(want) / 2)][:15]
+    kind = f"a {it['description']} ({it['category']}), the same kind of product, sold new as a single unit"
+    offers = [offers[i] for i in await _verify(client, kind, [o["title"] for o in offers], row)]
     empty = {"status": "range", "replacement_cost": {"low": 0, "high": 0, "source": "", "url": "", "retrieved_at": ""}, "query": query}
     if not offers:
         return empty

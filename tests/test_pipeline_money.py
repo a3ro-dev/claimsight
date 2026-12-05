@@ -21,6 +21,8 @@ SHOP = {
         {"title": "Sapiens | Harari", "source": "Shop C", "extracted_price": 600, "product_link": "https://shop/c"},
         {"title": "Harari 3 Book Set Collection: Sapiens, Homo Deus", "source": "Shop D", "extracted_price": 1500, "product_link": "https://shop/d"},
         {"title": "Sapiens", "source": "Google Play", "extracted_price": 100, "product_link": "https://shop/e"},
+        {"title": "Sapiens Workbook: Study Companion", "source": "Shop F", "extracted_price": 90, "product_link": "https://shop/f"},
+        {"title": "Sapiens (Signed Edition)", "source": "Shop G", "extracted_price": 9000, "product_link": "https://shop/g"},
     ],
     "brass floor lamp": [{"title": f"Brass Floor Lamp {i}", "source": "Lamps", "extracted_price": p, "product_link": f"https://lamp/{p}"}
                          for i, p in enumerate([1000, 2000, 3000, 4000])],
@@ -64,8 +66,15 @@ def make_run(extra_corrections: list[dict] | None = None) -> Path:
     return run
 
 
+async def fake_jev(client, state, questions, row):
+    lines = state.splitlines()
+    return {k: 0.02 if "Workbook" in next((l for l in lines if l.startswith(("Listing " + k[1:] + ":", "Candidate " + k[1:] + ":"))), "") else 0.97
+            for k in questions}
+
+
 def run_pipeline(run: Path) -> dict:
     with mock.patch.object(identify_mod, "cached_get", fake_get), mock.patch.object(price_mod, "cached_get", fake_get), \
+            mock.patch("pipeline.jev.ask", fake_jev), \
             mock.patch.object(run_mod, "vision", fake_vision), mock.patch.object(run_mod, "load_dotenv"), \
             mock.patch.dict("os.environ", {"SERPAPI_KEY": "test"}):
         asyncio.run(run_mod.main(run, "select"))
@@ -127,3 +136,23 @@ class MoneyTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class JevVetoTest(unittest.TestCase):
+    def test_quote_book_loses_to_the_biography(self):
+        docs = [{"key": "/works/OL9W", "title": "I, Steve", "author_name": ["Steven Jobs"], "edition_count": 3},
+                {"key": "/works/OL8W", "title": "Steve Jobs", "author_name": ["Walter Isaacson"], "edition_count": 40}]
+
+        async def ol(client, url, params, row=None):
+            return {"json": {"docs": docs, "entries": []}, "retrieved_at": NOW}
+
+        async def jev(client, state, questions, row):
+            return {k: 0.07 if "I, Steve" in next(l for l in state.splitlines() if l.startswith(f"Candidate {k[1:]}:")) else 0.84 for k in questions}
+
+        book = {"id": "b001", "spine_text": "STEVE JOBS", "publisher_text": "", "legible": True, "spine_height_cm": 20, "spine_thickness_cm": 4,
+                "dims_method": "arcore_depth", "frame_ref": "frames/x.jpg", "box_px": [0, 0, 1, 1], "orientation": "upright"}
+        with mock.patch.object(identify_mod, "cached_get", ol), mock.patch("pipeline.jev.ask", jev):
+            out = asyncio.run(identify_mod.identify(Path(tempfile.mkdtemp()), {"books": [book]}, {"calls": 0, "searches": 0, "usd": 0.0}))
+        b = out["books"][0]
+        self.assertEqual((b["status"], b["title"]), ("identified", "Steve Jobs"))
+        self.assertEqual(b["verifier_p"], 0.84)

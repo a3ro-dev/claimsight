@@ -16,6 +16,7 @@ from statistics import median
 
 import httpx
 
+from pipeline import jev
 from pipeline.fetch import cached_get
 
 OL = "https://openlibrary.org"
@@ -90,14 +91,33 @@ async def _identify_one(client, book: dict, min_conf: float, row: dict) -> dict:
                     key=lambda x: (-x[0], -(x[1].get("edition_count") or 0)))
     if not scored:
         return out
-    conf, doc = scored[0]
-    if conf >= min_conf and not author_on_spine(book["spine_text"], doc.get("author_name") or []):
-        # Title only on the spine: accept it only if one work owns that title ("Emma" -> Austen), not "At All Costs" (many books).
-        rivals = [d.get("edition_count") or 0 for c, d in scored[1:] if c >= 0.6]
-        editions = doc.get("edition_count") or 0
-        if editions < 5 or editions < 3 * max(rivals, default=0):
-            conf = round(min(conf, min_conf - 0.01), 3)
-    out["id_confidence"] = conf
+    candidates = []
+    for conf, doc in scored:
+        if conf >= min_conf and not author_on_spine(book["spine_text"], doc.get("author_name") or []):
+            # Title only on the spine: accept it only if one work owns that title ("Emma" -> Austen), not "At All Costs" (many books).
+            rivals = [d.get("edition_count") or 0 for c, d in scored if d is not doc and c >= 0.6]
+            editions = doc.get("edition_count") or 0
+            if editions < 5 or editions < 3 * max(rivals, default=0):
+                conf = round(min(conf, min_conf - 0.01), 3)
+        candidates.append((conf, doc))
+    passing = [(c, d) for c, d in candidates if c >= min_conf][:5]
+    out["id_confidence"] = max(c for c, _ in candidates)
+    if not passing:
+        return out
+    # Second opinion from Jev: a match needs both the spine words (code) and "same work, not a guide or quote book" (Jev).
+    state = f'Spine text read from a photo of a bookshelf: "{book["spine_text"]}". Publisher text on spine: "{book.get("publisher_text", "")}".\n' + "\n".join(
+        f'Candidate {i}: "{d.get("title", "")}" by {", ".join((d.get("author_name") or [])[:2]) or "unknown"}, first published {d.get("first_publish_year", "?")}'
+        for i, (_, d) in enumerate(passing))
+    try:
+        probs = await jev.ask(client, state, {f"c{i}": f"Candidate {i} is the same book as the spine (same work; not a study guide, summary, "
+                                                         "quote collection, companion, adaptation or a different book with a similar title)"
+                                              for i in range(len(passing))}, row)
+        ranked = sorted(((min(c, probs.get(f"c{i}", 0)), d, probs.get(f"c{i}", 0)) for i, (c, d) in enumerate(passing)), key=lambda x: -x[0])
+        conf, doc, out["verifier_p"] = ranked[0]
+    except httpx.HTTPError:
+        conf, doc = passing[0]
+        out["verifier_unavailable"] = True
+    out["id_confidence"] = round(conf, 3)
     if conf < min_conf:
         return out
     out.update(status="identified", title=doc.get("title", ""), author=", ".join((doc.get("author_name") or [])[:2]),
@@ -138,7 +158,7 @@ def _backfill_dims(books: list[dict], ids: dict[str, dict]) -> None:
 
 async def identify(run_dir: Path, measured: dict, row: dict) -> dict:
     min_conf = float(os.getenv("ID_MIN_CONF", "0.75"))
-    sem = asyncio.Semaphore(8)
+    sem = asyncio.Semaphore(12)
     async with httpx.AsyncClient(headers={"User-Agent": "ClaimSight/0.1 (insurance inventory research)"}) as client:
         async def one(b):
             async with sem:

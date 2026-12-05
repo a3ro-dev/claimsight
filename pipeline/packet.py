@@ -50,6 +50,8 @@ def build_packet(run_dir: Path, corr: dict) -> dict:
         if p.get("prices_second_country"):
             line["prices_second_country"] = p["prices_second_country"]
         books.append(line)
+        if i.get("verifier_unavailable"):
+            queue(m["id"], "Jev verifier was unreachable; title accepted on spine-word match alone", "medium")
         if i.get("lookup_failed"):
             queue(m["id"], "catalogue lookup failed (network), re-run identify for this line", "high")
         elif status == "unidentified":

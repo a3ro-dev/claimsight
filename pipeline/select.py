@@ -17,7 +17,7 @@ def select(run_dir: Path) -> list[dict]:
     frames = load_frames(run_dir)
     if not frames:
         return []
-    cap = int(os.getenv("MAX_FRAMES", "40"))
+    cap = int(os.getenv("MAX_FRAMES", "24"))
     median_blur = float(np.median([f["blur"] for f in frames]))
     # Relative to this run: phones and lighting differ too much for an absolute blur threshold.
     ok = [f for f in frames if f["blur"] >= 0.5 * median_blur and f["glare"] <= 0.05] or frames
