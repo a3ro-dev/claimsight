@@ -153,6 +153,20 @@ class MoneyTest(unittest.TestCase):
             self.assertEqual(get()["json"], {"shopping_results": []})
             self.assertEqual(get()["json"], {"shopping_results": []})  # now served from the cache
 
+    def test_cover_blurb_falls_back_to_an_or_query(self):
+        spine = "THE INTERNATIONAL BESTSELLER ZERO TO ONE PETER THIEL AKSHAT 12-A"
+        doc = {"key": "/works/OL3W", "title": "Zero to One", "author_name": ["Peter Thiel"], "edition_count": 14}
+
+        async def ol(client, url, params, row=None):  # Open Library ANDs words: only the OR retry can match
+            return {"json": {"docs": [doc] if " OR " in params.get("q", "") else [], "entries": []}, "retrieved_at": NOW}
+
+        book = {"id": "b1", "spine_text": spine, "legible": True, "spine_height_cm": 20.0, "spine_thickness_cm": 2.5, "dims_method": "arcore_depth", "orientation": "upright",
+                "frame_ref": "frames/f0.jpg", "box_px": [0, 0, 10, 100]}
+        row = {"usd": 0.0, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0}
+        with mock.patch.object(identify_mod, "cached_get", ol), mock.patch("pipeline.jev.ask", fake_jev):
+            out = asyncio.run(identify_mod.identify(Path(tempfile.mkdtemp()), {"books": [book]}, row))
+        self.assertEqual((out["books"][0]["status"], out["books"][0]["title"]), ("identified", "Zero to One"))
+
     def test_frame_ref_must_exist(self):
         run = make_run()
         run_pipeline(run)

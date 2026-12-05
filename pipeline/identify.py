@@ -83,12 +83,18 @@ async def _identify_one(client, book: dict, min_conf: float, row: dict) -> dict:
     out = _blank(book)
     if not book["legible"] or len(tokens(book["spine_text"])) < 1:
         return out
-    res = await cached_get(client, f"{OL}/search.json", {"q": book["spine_text"], "limit": 10,
-                                                         "fields": "key,title,author_name,publisher,first_publish_year,isbn,edition_count"}, row)
-    docs = [d for d in res["json"].get("docs") or [] if not NOT_A_WORK.search(d.get("title", "") + " " + " ".join(d.get("author_name") or [])) and not _adaptation(d)]
-    # Equal scores: the work with the most editions is the canonical one, not a study guide or a mislabelled record.
-    scored = sorted(((confidence(book["spine_text"], d.get("title", ""), d.get("author_name") or []), d) for d in docs),
-                    key=lambda x: (-x[0], -(x[1].get("edition_count") or 0)))
+    # Open Library ANDs every query word, so cover blurbs or an owner's name on the spine return nothing; then retry with OR
+    # and let confidence() (every title word on the spine) and Jev keep precision.
+    queries = [(book["spine_text"], 10), (" OR ".join(dict.fromkeys(tokens(book["spine_text"]))), 20)]
+    for q, limit in queries[:1 if len(set(tokens(book["spine_text"]))) < 2 else 2]:
+        res = await cached_get(client, f"{OL}/search.json", {"q": q, "limit": limit,
+                                                             "fields": "key,title,author_name,publisher,first_publish_year,isbn,edition_count"}, row)
+        docs = [d for d in res["json"].get("docs") or [] if not NOT_A_WORK.search(d.get("title", "") + " " + " ".join(d.get("author_name") or [])) and not _adaptation(d)]
+        # Equal scores: the work with the most editions is the canonical one, not a study guide or a mislabelled record.
+        scored = sorted(((confidence(book["spine_text"], d.get("title", ""), d.get("author_name") or []), d) for d in docs),
+                        key=lambda x: (-x[0], -(x[1].get("edition_count") or 0)))
+        if scored and scored[0][0] >= min_conf:
+            break
     if not scored:
         return out
     candidates = []
