@@ -5,6 +5,10 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import httpx
+
+from pipeline import fetch as fetch_mod
+from pipeline.corrections import apply_corrections
 from pipeline import identify as identify_mod, packet as packet_mod, price as price_mod, run as run_mod
 from tests.test_pipeline_geometry import frame
 
@@ -120,6 +124,34 @@ class MoneyTest(unittest.TestCase):
         sapiens = next(b for b in p["books"] if b["spine_text"].startswith("SAPIENS"))
         self.assertEqual(sapiens["status"], "needs_appraisal")
         self.assertEqual(p["totals"]["books_replacement_cost"], 0)
+
+    def test_skip_shelf_drops_only_the_shelf_nearest_the_centre(self):
+        run = make_run([{"t_s": 3, "frame_id": "f0", "kind": "exclude", "target": "that shelf"}])
+        ref = "frames/f0.jpg"
+        books = [{"id": "b1", "shelf": 1, "frame_ref": ref, "box_px": [400, 450, 600, 550]},   # centre of a 1000x1000 frame
+                 {"id": "b2", "shelf": 1, "frame_ref": "frames/f9.jpg", "box_px": [0, 0, 10, 10], "frames": ["f9"]},
+                 {"id": "b3", "shelf": 2, "frame_ref": ref, "box_px": [400, 850, 600, 950]}]
+        out = apply_corrections(run, books, [], {"f0": {"file": ref, "w": 1000, "h": 1000}})
+        self.assertEqual(out["excluded_books"], {"b1", "b2"})
+
+    def test_from_keeps_cost_of_skipped_stages(self):
+        run = make_run()
+        run_pipeline(run)
+        (run / "vision.json").write_text(json.dumps(asyncio.run(fake_vision(run, [], {}))))  # the real stage writes this; the fake does not
+        with mock.patch.object(identify_mod, "cached_get", fake_get), mock.patch.object(price_mod, "cached_get", fake_get),                 mock.patch("pipeline.jev.ask", fake_jev), mock.patch.object(run_mod, "load_dotenv"),                 mock.patch.dict("os.environ", {"SERPAPI_KEY": "test"}):
+            asyncio.run(run_mod.main(run, "identify"))
+        stages = json.loads((run / "claim_packet.json").read_text(encoding="utf-8"))["meta"]["ledger"]["stages"]
+        self.assertEqual([s["stage"] for s in stages], run_mod.STAGES)
+        self.assertTrue(all(s.get("reused") for s in stages[:4]))
+
+    def test_serpapi_error_is_not_cached(self):
+        bodies = iter([{"error": "Your account has run out of searches."}, {"shopping_results": []}])
+        client = httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=next(bodies))))
+        with mock.patch.object(fetch_mod, "CACHE", Path(tempfile.mkdtemp())):
+            get = lambda: asyncio.run(fetch_mod.cached_get(client, "https://serpapi.com/search", {"q": "x"}))
+            self.assertIn("error", get()["json"])
+            self.assertEqual(get()["json"], {"shopping_results": []})
+            self.assertEqual(get()["json"], {"shopping_results": []})  # now served from the cache
 
     def test_frame_ref_must_exist(self):
         run = make_run()
