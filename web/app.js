@@ -260,7 +260,10 @@ function hitGrid(session, viewerSpace, viewerPose, view, K, w, h) {
 }
 
 async function startXR() {
-  if (!navigator.xr || !window.XRWebGLBinding?.prototype.getCameraImage) return false;
+  if (!navigator.xr || !window.XRWebGLBinding?.prototype.getCameraImage) {
+    byId("message").textContent = "No AR camera access in this browser, so sizes will have no metric scale.";
+    return false;
+  }
   let session;
   try {
     session = await navigator.xr.requestSession("immersive-ar", {
@@ -336,6 +339,7 @@ async function startXR() {
     return true;
   } catch (error) {
     if (session) await session.end().catch(() => {});
+    byId("message").textContent = `AR unavailable (${error.message}), so sizes will have no metric scale.`;
     return false;
   }
 }
