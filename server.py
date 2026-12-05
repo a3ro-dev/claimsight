@@ -273,6 +273,12 @@ async def run_pipeline(sweep, send, read_summary):
 pipeline_tasks = set()
 
 
+def start_pipeline(sweep, send, read_summary):
+    task = asyncio.create_task(run_pipeline(sweep, send, read_summary))
+    pipeline_tasks.add(task)
+    task.add_done_callback(pipeline_tasks.discard)
+
+
 @app.websocket("/ws/live")
 async def live_socket(socket: WebSocket):
     try:
@@ -317,9 +323,7 @@ async def live_socket(socket: WebSocket):
         async def end():
             if not sweep.finish():
                 return
-            task = asyncio.create_task(run_pipeline(sweep, notify, read_summary))
-            pipeline_tasks.add(task)
-            task.add_done_callback(pipeline_tasks.discard)
+            start_pipeline(sweep, notify, read_summary)
             await notify({"type": "sweep_ended", "id": sweep.id})
             if audio_started:
                 await session.send_realtime_input(audio_stream_end=True)
@@ -462,7 +466,8 @@ async def live_socket(socket: WebSocket):
             for speaker, text in pending.items():
                 if text.strip():
                     sweep.event(speaker, text=text.strip())
-            sweep.finish()
+            if sweep.finish() and sweep.frame_id:  # dropped mid-sweep: still build the packet; no one is left to hear the summary
+                start_pipeline(sweep, notify, lambda summary: asyncio.sleep(0))
         with suppress(WebSocketDisconnect, RuntimeError, OSError):
             await socket.close()
 

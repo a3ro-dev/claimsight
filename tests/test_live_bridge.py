@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 import json
 from pathlib import Path
 import sys
+import time
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
@@ -68,6 +69,21 @@ class BridgeTests(unittest.TestCase):
 
         self.enterContext(patch.multiple(server, ROOT=self.root, RUNS=self.runs))
         self.enterContext(patch.object(server.live, "connection", connect))
+        self.spawned = []
+
+        async def spawn(*args, **kwargs):  # a dropped socket now starts the pipeline; never run the real one here
+            self.spawned.append(args)
+
+            async def lines():
+                return
+                yield
+
+            async def wait():
+                return 1
+
+            return SimpleNamespace(stdout=lines(), wait=wait)
+
+        self.enterContext(patch.object(server.asyncio, "create_subprocess_exec", spawn))
         self.client = self.enterContext(TestClient(server.app))
 
     def open(self):
@@ -120,6 +136,21 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual([(e["kind"], e.get("name")) for e in events], [
             ("user", None), ("tool", "log_observation"), ("tool", "record_correction"), ("agent", None),
         ])
+
+    def test_dropped_socket_still_builds_the_packet(self):
+        with self.open() as socket:
+            run_id = socket.receive_json()["id"]
+            self.frame(socket)
+            for _ in range(100):  # let the server save the frame before the socket drops
+                if self.read_lines(self.runs / run_id, "frames"):
+                    break
+                time.sleep(0.02)
+        for _ in range(100):
+            if self.spawned:
+                break
+            time.sleep(0.02)
+        self.assertTrue((self.runs / run_id / "sweep.json").is_file())
+        self.assertEqual(self.spawned, [(sys.executable, "-m", "pipeline.run", f"runs/{run_id}")])
 
     def test_end_writes_sweep_once_and_runs_pipeline_and_readback(self):
         command = []
