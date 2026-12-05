@@ -35,6 +35,9 @@ async def cached_get(client: httpx.AsyncClient, url: str, params: dict, row: dic
     if row is not None and "serpapi.com" in url:
         row["searches"] += 1
     row and row.update(calls=row["calls"] + 1)
+    error = out["json"].get("error", "") if isinstance(out["json"], dict) else ""
+    if error and "returned any results" not in error:  # quota/bad-key replies would otherwise be served forever
+        return out
     CACHE.mkdir(exist_ok=True)
     path.write_text(json.dumps(out), encoding="utf-8")
     return out
