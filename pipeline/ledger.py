@@ -26,6 +26,16 @@ class Ledger:
             with self.path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(row) + "\n")
 
+    def reuse(self, names: list[str]) -> None:
+        """--from skips these stages; their cost still belongs to this packet, so take each one's latest logged row."""
+        last = {}
+        if self.path.exists():
+            for line in self.path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    row = json.loads(line)
+                    last[row["stage"]] = row
+        self.rows += [{**last[n], "reused": True} for n in names if n in last]
+
     def summary(self) -> dict:
         return {
             "stages": self.rows,

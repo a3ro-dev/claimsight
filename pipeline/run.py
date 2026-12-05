@@ -42,6 +42,7 @@ async def main(run_dir: Path, start: str) -> None:
     load_dotenv(Path(__file__).resolve().parent.parent / ".env")
     ledger = Ledger(run_dir)
     first = STAGES.index(start)
+    ledger.reuse(STAGES[:first])
 
     @contextmanager
     def stage(name):
