@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClaimSight</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #f6f6f4; color: #181818; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 42rem; margin: auto; padding: 1rem; }
+    h1 { margin: 0 0 1rem; }
+    form { display: grid; gap: .75rem; }
+    fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 0; border: 1px solid #aaa; }
+    label { display: grid; gap: .25rem; }
+    input, button { font: inherit; min-width: 0; min-height: 44px; padding: .4rem .65rem; }
+    button { cursor: pointer; }
+    video { display: block; width: 100%; max-height: 58dvh; background: #181818; }
+    #overlay-panel { background: #fff; padding: .75rem; }
+    #overlay:xr-overlay { pointer-events: none; }
+    #overlay:xr-overlay #overlay-panel {
+      position: absolute;
+      inset: auto 0 0;
+      max-height: 55dvh;
+      overflow: auto;
+      pointer-events: auto;
+      color: #fff;
+      background: #161616ed;
+      padding-bottom: max(.75rem, env(safe-area-inset-bottom));
+    }
+    #caption { min-height: 3rem; margin: .5rem 0; }
+    #inventory, #progress { max-height: 8rem; overflow: auto; padding-left: 1.6rem; margin: .25rem 0 .75rem; }
+    #quality { color: #16432b; background: #e4f3e8; display: inline-block; padding: .15rem .45rem; border-radius: .25rem; }
+    #quality[data-alert="true"] { color: #633400; background: #fff0c7; }
+    #message { color: #9a240f; }
+    #speak { grid-template-columns: 1fr auto; margin-top: .75rem; }
+    #packet a { margin-right: 1rem; }
+  </style>
+  <script defer src="/web/app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>ClaimSight</h1>
+    <form id="setup">
+      <fieldset>
+        <legend>Claim locale</legend>
+        <label>Country code <input name="country" value="IN" maxlength="2" pattern="[A-Za-z]{2}" autocapitalize="characters" required></label>
+        <label>Currency code <input name="currency" value="INR" maxlength="3" pattern="[A-Za-z]{3}" autocapitalize="characters" required></label>
+      </fieldset>
+      <fieldset>
+        <legend>Comparison locale</legend>
+        <label>Country code <input name="second_country" value="US" maxlength="2" pattern="[A-Za-z]{2}" autocapitalize="characters" required></label>
+        <label>Currency code <input name="second_currency" value="USD" maxlength="3" pattern="[A-Za-z]{3}" autocapitalize="characters" required></label>
+      </fieldset>
+      <button id="start" type="submit">Start sweep</button>
+    </form>
+    <video id="camera" autoplay playsinline muted hidden></video>
+    <section id="overlay" aria-label="Live sweep" hidden>
+      <div id="overlay-panel">
+        <output id="quality" aria-live="polite">Starting capture</output>
+        <p id="caption" aria-live="polite"></p>
+        <strong>Live inventory</strong>
+        <ul id="inventory" aria-live="polite"></ul>
+        <button id="end" type="button" disabled>End sweep</button>
+      </div>
+    </section>
+    <form id="speak" hidden>
+      <input name="text" aria-label="Message to the agent" placeholder="Type to the agent" maxlength="8000" required>
+      <button type="submit">Send</button>
+    </form>
+    <p id="status" role="status"></p>
+    <p id="message" role="alert"></p>
+    <ol id="progress" aria-label="Packet progress" hidden></ol>
+    <p id="packet" hidden>
+      <a id="packet-json">Claim packet JSON</a>
+      <a id="packet-report">Claim report</a>
+    </p>
+  </main>
+</body>
+</html>
