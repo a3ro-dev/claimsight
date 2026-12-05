@@ -7,6 +7,7 @@ Without ARCore, dims stay null here; identify.py back-fills them from catalog-si
 from __future__ import annotations
 
 import json
+import re
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -189,12 +190,19 @@ def _unit_sizes(books: list[dict]) -> list[dict]:
     return out
 
 
+def _same_name(a: str, b: str) -> bool:
+    """'laptop' and 'laptop edge/side' are one laptop seen twice. shortcut: without positions two lamps of one kind
+    merge into one line, an undercount; upgrade by matching on image crops when sweeps without AR matter."""
+    wa, wb = (set(re.findall(r"[a-z]+", s.lower())) - {"a", "an", "the", "of", "or", "and", "on", "in", "with"} for s in (a, b))
+    return bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= 0.5
+
+
 def _merge_items(items: list[dict]) -> list[dict]:
     kept: list[dict] = []
     for it in sorted(items, key=lambda i: -i["blur"]):
         same = next((k for k in kept if k["category"] == it["category"] and (
-            (k["world"] and it["world"] and np.linalg.norm(np.subtract(k["world"], it["world"])) < 0.5)
-            or (not k["world"] and not it["world"] and _text_sim(k["description"], it["description"]) > 0.8))), None)
+            np.linalg.norm(np.subtract(k["world"], it["world"])) < 0.5 if k["world"] and it["world"]
+            else _same_name(k["description"], it["description"]))), None)
         if same is None:
             kept.append(it)
         elif not same["brand_model"] and it["brand_model"]:

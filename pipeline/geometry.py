@@ -9,10 +9,44 @@ import numpy as np
 
 
 def load_frames(run_dir: Path) -> list[dict]:
+    """Frames in capture order. Frames where ARCore had lost the room keep their photo but lose pose, depth and hits."""
     path = Path(run_dir) / "frames.jsonl"
     if not path.exists():
         return []
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    frames, prev = [], None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        f = json.loads(line)
+        if f.get("pose") and f.get("K"):
+            lost = lost_tracking(f, prev)
+            prev = f
+            if lost:
+                f = {**f, "pose": None, "depth": None, "hits": None, "tracking_lost": True}
+        frames.append(f)
+    return frames
+
+
+def lost_tracking(f: dict, prev: dict | None) -> bool:
+    """Physical checks in local-floor space (floor at y = 0): a lost ARCore session puts the room below the floor or far away."""
+    p = np.asarray(f["pose"]["p"], dtype=float)
+    if not -0.2 < p[1] < 2.5:  # the phone is never under the floor or above head height
+        return True
+    dt = f["t_s"] - prev["t_s"] if prev else 0
+    if dt > 0 and np.linalg.norm(p - prev["pose"]["p"]) / dt > 2:  # faster than a person walks with a phone
+        return True
+    d = f.get("depth")
+    if not d:
+        return False
+    gy, gx = np.mgrid[0:d["h"]:8, 0:d["w"]:8]
+    z = np.asarray(d["m"], dtype=float).reshape(d["h"], d["w"])[gy, gx]
+    ok = z > 0
+    if not ok.any():
+        return False
+    K, z = f["K"], z[ok]
+    u, v = (gx[ok] + 0.5) / d["w"] * f["w"], (gy[ok] + 0.5) / d["h"] * f["h"]
+    world_y = (quat_to_matrix(f["pose"]["q"]) @ np.stack([(u - K["cx"]) / K["fx"] * z, -(v - K["cy"]) / K["fy"] * z, -z]))[1] + p[1]
+    return float(np.mean((world_y < -0.3) | (world_y > 4) | (z > 8))) > 0.2
 
 
 def quat_to_matrix(q) -> np.ndarray:

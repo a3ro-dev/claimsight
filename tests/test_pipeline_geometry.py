@@ -4,6 +4,9 @@ from pathlib import Path
 
 import numpy as np
 
+import json
+
+from pipeline.geometry import load_frames
 from pipeline.measure import measure
 from pipeline.room import room
 
@@ -74,6 +77,26 @@ class MeasureTest(unittest.TestCase):
         self.assertEqual(sorted(dune["frames"]), ["f1", "f2"])
         self.assertEqual([b["position"] for b in books], [1, 2])
         self.assertTrue(all(b["shelf"] == "U1-S1" for b in books))
+
+    def test_lost_tracking_frames_lose_their_metric_data(self):
+        run = Path(tempfile.mkdtemp())
+        frames = [frame("f1", 0),                                                    # 1.4 m up, wall 1 m away: fine
+                  frame("f2", 1, pose={"p": [0, -0.18, 0], "q": [0, 0, 0, 1]}),      # phone under the floor
+                  frame("f3", 2, depth_m=30.0),                                      # a 30 m wall in a home
+                  frame("f4", 2.5, pose={"p": [3, 1.4, 0], "q": [0, 0, 0, 1]})]      # 3 m in half a second
+        (run / "frames.jsonl").write_text("".join(json.dumps(f) + "\n" for f in frames))
+        loaded = load_frames(run)
+        self.assertEqual([bool(f.get("tracking_lost")) for f in loaded], [False, True, True, True])
+        self.assertTrue(all(f["pose"] is None and f["depth"] is None for f in loaded[1:]))
+
+    def test_items_without_positions_merge_by_name(self):
+        run = Path(tempfile.mkdtemp())
+        frames = {"f1": no_depth(frame("f1", 0)), "f2": no_depth(frame("f2", 1))}
+        vision = {"f1": {"s": [], "i": [[100, 100, 900, 300, "electronics", "laptop", "", ""],
+                                        [100, 400, 300, 600, "electronics", "power extension strip", "", ""]]},
+                  "f2": {"s": [], "i": [[100, 100, 900, 300, "electronics", "laptop edge/side", "", ""]]}}
+        items = measure(run, frames, vision)[1]["items"]
+        self.assertEqual(sorted(i["description"] for i in items), ["laptop", "power extension strip"])
 
 
 if __name__ == "__main__":
