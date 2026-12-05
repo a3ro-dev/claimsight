@@ -458,7 +458,7 @@ async def live_socket(socket: WebSocket):
     except WebSocketDisconnect:
         pass
     except Exception as error:
-        logger.error("Gemini Live connection failed (%s)", type(error).__name__)
+        logger.error("Gemini Live connection failed (%s: %s)", type(error).__name__, str(error)[:300])
         await notify({"type": "error", "message": "Live connection failed. Check the server and Gemini Live access."})
     finally:
         connected = False
