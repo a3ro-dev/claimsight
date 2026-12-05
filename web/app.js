@@ -394,6 +394,11 @@ function updateQuality(quality) {
 
 function handleMessage(message) {
   if (message.type === "ready") {
+    if (!xrSession && !videoStream) {  // AR ended during startup (e.g. a permission prompt): never sweep with no camera
+      byId("message").textContent ||= "The camera stopped before the sweep started. Tap Start sweep again.";
+      socket.close();
+      return;
+    }
     capturing = true;
     setup.hidden = true;
     byId("end").disabled = false;
