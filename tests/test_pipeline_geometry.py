@@ -131,6 +131,16 @@ class TextMergeTest(unittest.TestCase):
                          ["Prism A Collection Of ISC Short Stories For Clas", "ZERO TO ONE PETER THIEL", "ZERO TO ONE PETER THIEL"])
 
 
+    def test_a_merged_book_takes_its_size_from_the_sighting_with_depth(self):
+        run = Path(tempfile.mkdtemp())
+        frames = {"f1": {**no_depth(frame("f1", 0)), "blur": 200, "pose": None}, "f2": frame("f2", 1)}  # sharpest frame lost tracking
+        vision = {"f1": {"s": [[400, 100, 600, 130, "ZERO TO ONE PETER THIEL", "", "u"]], "i": []},
+                  "f2": {"s": [[400, 500, 600, 530, "ZERO TO ONE", "", "u"]], "i": []}}
+        (book,) = measure(run, frames, vision)[0]["books"]
+        self.assertEqual(book["frame_ref"], "frames/f1.jpg")
+        self.assertAlmostEqual(book["spine_height_cm"], 20, delta=1)
+
+
 class SanityTest(unittest.TestCase):
     def test_impossible_spine_size_is_blanked_and_orientation_does_not_split_a_text_match(self):
         run = Path(tempfile.mkdtemp())

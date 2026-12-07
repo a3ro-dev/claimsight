@@ -71,6 +71,10 @@ def _merge(spines: list[dict]) -> list[dict]:
             twin["text"] = f"{twin['text']} {' '.join(extra)}".strip()
             twin["legible"] = True
         twin["publisher_text"] = twin["publisher_text"] or s["publisher_text"]
+        if not twin["dims_method"] and s["dims_method"]:
+            # The sharpest frame can be one where ARCore had lost the room; a later sighting with good depth sizes it.
+            # Size only: the world position belongs to the other frame's pose, which layout reads by frame_id.
+            twin.update({k: s[k] for k in ("spine_height_cm", "spine_thickness_cm", "dims_method", "dims_rejected")})
     return kept
 
 
