@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 
 from pipeline.vision import parse
+from pipeline.identify import _has, tokens
 from pipeline.geometry import depth_in_box, facing_cos, pixel_to_world, quat_to_matrix
 
 
@@ -47,8 +48,13 @@ def _same_spine(a: dict, b: dict) -> bool:
         # Neighbouring spines sit one thickness apart, so the merge radius must stay under half a thickness.
         thick = min(a["spine_thickness_cm"] or 3, b["spine_thickness_cm"] or 3)
         return np.linalg.norm(np.subtract(a["world"], b["world"])) * 100 < max(1.2, 0.5 * thick)
-    # No poses: only merge identical readable text seen in consecutive frames.
-    return bool(a["text"]) and _text_sim(a["text"], b["text"]) > 0.9
+    # No positions: the same spine read again in another frame. OCR cuts readings short ("...Stories For Clas" vs
+    # "...Stories"), so every word of the shorter reading on the longer one counts as the same book. Never within one
+    # frame: two copies side by side are two books.
+    if not (a["text"] and b["text"]) or a["frame_id"] == b["frame_id"]:
+        return False
+    short, long_ = sorted((tokens(a["text"]), tokens(b["text"])), key=len)
+    return _text_sim(a["text"], b["text"]) > 0.9 or (len(short) >= 2 and all(_has(t, set(long_)) for t in short))
 
 
 def _merge(spines: list[dict]) -> list[dict]:

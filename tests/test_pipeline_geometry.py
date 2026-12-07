@@ -116,3 +116,16 @@ class HitDepthTest(unittest.TestCase):
         self.assertIsNone(depth_in_box(f, [0, 0, 0.2 * f["w"], f["h"]]))
         f["hits"].append({"u": 0.1, "v": 0.5, "p": [0, 0, -0.6]})                     # a hit on the spine itself
         self.assertAlmostEqual(depth_in_box(f, [0, 0, 0.2 * f["w"], f["h"]]), 0.6)
+
+
+class TextMergeTest(unittest.TestCase):
+    def test_cut_short_readings_merge_across_frames_not_within_one(self):
+        run = Path(tempfile.mkdtemp())
+        frames = {"f1": no_depth(frame("f1", 0)), "f2": no_depth(frame("f2", 1))}
+        vision = {"f1": {"s": [[400, 100, 600, 130, "Prism A Collection Of ISC Short Stories For Clas", "", "u"],
+                               [400, 140, 600, 170, "ZERO TO ONE PETER THIEL", "", "u"],
+                               [400, 180, 600, 210, "ZERO TO ONE PETER THIEL", "", "u"]], "i": []},   # two copies, one frame
+                  "f2": {"s": [[400, 500, 600, 530, "Prism A Collection Of ISC Short Stories", "", "u"]], "i": []}}
+        books = measure(run, frames, vision)[0]["books"]
+        self.assertEqual(sorted(b["spine_text"] for b in books),
+                         ["Prism A Collection Of ISC Short Stories For Clas", "ZERO TO ONE PETER THIEL", "ZERO TO ONE PETER THIEL"])
