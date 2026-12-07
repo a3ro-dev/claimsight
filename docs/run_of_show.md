@@ -15,6 +15,8 @@ the video has to be one unedited take with the agent's voice audible, the invent
 
 `0:00` start the screen recording, show the start screen with india / INR and us / USD, tap start sweep, allow ar.
 
+`0:02` before anything else, point the phone at the real floor (not a desk) and move it slowly side to side for about 5 seconds. arcore needs that to find the floor and start depth; in a test sweep it took 26 s to start depth and briefly took the desk for the floor, and frames from before that get no measured size.
+
 `0:05` the agent greets you, confirms india and rupees and explains the sweep. answer it out loud ("yes india, rupees, let's start") so the video shows it's live.
 
 `0:20` first bookcase, top shelf first. phone about 50-70 cm from the spines, held square to the shelf, one shelf every 6-8 seconds, left to right. the inventory starts filling on screen as the agent logs runs of books.
