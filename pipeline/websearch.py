@@ -1,4 +1,4 @@
-"""Shopping listings from a web search the Vercel AI Gateway runs (Exa), in the offer shape price.py filters.
+"""Shopping listings from a web search the Vercel AI Gateway runs (Perplexity, filtered to the sweep country), in the offer shape price.py filters.
 
 The gateway hands search results to a model and returns only its answer, so a model transcribes the listings.
 Code keeps a listing only if it has a URL and a price written in the sweep currency; price.py then requires the
@@ -41,7 +41,10 @@ async def listings(client: httpx.AsyncClient, query: str, country: str, currency
     """(offers, retrieved_at). Offers: {title, source, extracted_price, product_link, second_hand_condition}."""
     body = {"model": os.getenv("SEARCH_MODEL", "google/gemini-3.8-flash"),
             "messages": [{"role": "user", "content": PROMPT.format(query=query)}],
-            "tools": [{"type": "vercel:exa_search", "config": {"query": query, "num_results": 10, "user_location": country}}],
+            # Perplexity, not Exa: only Perplexity takes a country, and Exa returned US/UK shops for an Indian sweep.
+            # 600 tokens a page keeps the price block and keeps a lookup near $0.01 (Exa pages ran 31k tokens, $0.03).
+            "tools": [{"type": "vercel:perplexity_search", "config": {"query": f"{query} price buy", "country": country,
+                                                                       "max_results": 10, "max_tokens_per_page": 600}}],
             "tool_choice": "required", "reasoning": {"effort": "minimal"}, "max_tokens": 1500}
     res = await cached_post(client, URL, body, {"Authorization": f"Bearer {os.environ['AI_GATEWAY_API_KEY']}"}, row)
     data = res["json"]
@@ -50,8 +53,9 @@ async def listings(client: httpx.AsyncClient, query: str, country: str, currency
         if cost is None:
             row["unpriced_calls"] = row.get("unpriced_calls", 0) + 1  # shown in the ledger instead of booked as $0
         row["usd"] += float(cost or 0)
-        row["searches"] += int((((data.get("choices") or [{}])[0].get("message") or {}).get("provider_metadata") or {})
-                               .get("gateway", {}).get("gatewayToolCalls") or 1)
+        calls = ((((data.get("choices") or [{}])[0].get("message") or {}).get("provider_metadata") or {})
+                 .get("gateway", {}).get("gatewayToolCalls"))  # the live gateway sends {"perplexity_search": 1}
+        row["searches"] += sum(calls.values()) if isinstance(calls, dict) else int(calls or 1)
     text = ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
     try:
         found = json.loads(text[text.index("{"):text.rindex("}") + 1]).get("listings") or []
