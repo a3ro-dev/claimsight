@@ -265,7 +265,9 @@ class WebSearchTest(unittest.TestCase):
             {"url": "https://shop.in/2", "title": "Sapiens", "price": "₹250", "condition": "used"},
             {"url": "", "title": "Sapiens", "price": "₹300", "condition": "new"},            # no link: no evidence
             {"url": "https://shop.com/3", "title": "Sapiens", "price": "$9", "condition": "new"}]}  # wrong currency
-        body = {"choices": [{"message": {"content": "```json\n" + json.dumps(answer) + "\n```"}}], "usage": {"cost": 0.0127}}
+        body = {"choices": [{"message": {"content": "```json\n" + json.dumps(answer) + "\n```",  # live reply shape, 2026-12-07
+                                         "provider_metadata": {"gateway": {"gatewayToolCalls": {"perplexity_search": 1}}}}}],
+                "usage": {"cost": 0.0127}}
         client = httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=body)))
         row = {"usd": 0.0, "calls": 0, "searches": 0}
         with mock.patch.object(fetch_mod, "CACHE", Path(tempfile.mkdtemp())), mock.patch.dict("os.environ", {"AI_GATEWAY_API_KEY": "k"}):

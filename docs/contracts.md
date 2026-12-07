@@ -42,7 +42,7 @@ Written by the pipeline (`python -m pipeline.run runs/<sweep_id>`), one file per
 | measure | `measure.json` | code (ARCore depth → cm per px; fallback: reference object / catalog height) |
 | identify | `identify.json` | Open Library + Google Books (free APIs), string match confidence in code |
 | items | `items.json` | vision LLM via gateway + code for dims |
-| price | `prices.json` | Exa web search through the AI Gateway (`user_location=<country>`), US listings + frankfurter.dev FX when the country has none. Every number from a fetched listing with its URL |
+| price | `prices.json` | Perplexity web search through the AI Gateway (`country=<country>`), US listings + frankfurter.dev FX when the country has none. Every number from a fetched listing with its URL |
 | room | `room.json` | code on ARCore points |
 | packet | `claim_packet.json`, `report.html` | code only |
 | all | `ledger.jsonl` | per stage `{stage, ms, usd, calls, searches, model}` |
