@@ -83,7 +83,7 @@ async def fake_jev(client, state, questions, row):
 def run_pipeline(run: Path, vision=fake_vision) -> dict:
     with mock.patch.object(identify_mod, "cached_get", fake_get), mock.patch.object(price_mod, "cached_get", fake_get), mock.patch("pipeline.websearch.listings", fake_listings), \
             mock.patch("pipeline.jev.ask", fake_jev), \
-            mock.patch.object(run_mod, "vision", fake_vision), mock.patch.object(run_mod, "load_dotenv"), \
+            mock.patch.object(run_mod, "vision", vision), mock.patch.object(run_mod, "load_dotenv"), \
             mock.patch.dict("os.environ", {"AI_GATEWAY_API_KEY": "test"}):
         asyncio.run(run_mod.main(run, "select"))
     return json.loads((run / "claim_packet.json").read_text(encoding="utf-8"))
