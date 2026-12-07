@@ -129,3 +129,14 @@ class TextMergeTest(unittest.TestCase):
         books = measure(run, frames, vision)[0]["books"]
         self.assertEqual(sorted(b["spine_text"] for b in books),
                          ["Prism A Collection Of ISC Short Stories For Clas", "ZERO TO ONE PETER THIEL", "ZERO TO ONE PETER THIEL"])
+
+
+class SanityTest(unittest.TestCase):
+    def test_impossible_spine_size_is_blanked_and_orientation_does_not_split_a_text_match(self):
+        run = Path(tempfile.mkdtemp())
+        frames = {"f1": frame("f1", 0, depth_m=4.0), "f2": no_depth(frame("f2", 1))}
+        vision = {"f1": {"s": [[100, 100, 900, 600, "THE INTERNATIONAL BESTSELLER ZERO TO ONE", "", "u"]], "i": []},  # 4 m away: 320 cm tall
+                  "f2": {"s": [[400, 500, 600, 530, "ZERO TO ONE", "", "f"]], "i": []}}   # read flat in another frame
+        (book,) = measure(run, frames, vision)[0]["books"]
+        self.assertIsNone(book["spine_height_cm"])
+        self.assertEqual(book["dims_rejected"], "320 x 200 cm")

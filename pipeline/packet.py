@@ -66,7 +66,9 @@ def build_packet(run_dir: Path, corr: dict) -> dict:
         for label, v in (("replacement cost", rc), ("used value", uv)):
             if v.get("converted"):
                 queue(m["id"], f"{label} converted from {v['original_amount']} {v['original_currency']} at {v['fx_rate']}", "low")
-        if not line["spine_height_cm"]:
+        if m.get("dims_rejected") and not line["spine_height_cm"]:
+            queue(m["id"], f"depth gave {m['dims_rejected']}, which is not a book: dimensions left blank (bad depth frame)")
+        elif not line["spine_height_cm"]:
             queue(m["id"], "no metric scale for this spine, dimensions unknown")
         elif line["dims_method"] == "reference_object":
             queue(m["id"], "dimensions scaled from catalogue-sized books in the same frame, not measured depth", "low")

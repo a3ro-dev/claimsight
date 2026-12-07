@@ -40,11 +40,9 @@ def _text_sim(a: str, b: str) -> float:
 
 
 def _same_spine(a: dict, b: dict) -> bool:
-    if a["orientation"] != b["orientation"]:
-        return False
-    if a["text"] and b["text"] and _text_sim(a["text"], b["text"]) < 0.5:
-        return False
     if a["world"] and b["world"]:
+        if a["orientation"] != b["orientation"] or (a["text"] and b["text"] and _text_sim(a["text"], b["text"]) < 0.5):
+            return False
         # Neighbouring spines sit one thickness apart, so the merge radius must stay under half a thickness.
         thick = min(a["spine_thickness_cm"] or 3, b["spine_thickness_cm"] or 3)
         return np.linalg.norm(np.subtract(a["world"], b["world"])) * 100 < max(1.2, 0.5 * thick)
@@ -65,8 +63,14 @@ def _merge(spines: list[dict]) -> list[dict]:
             kept.append({**s, "frames": [s["frame_id"]]})
             continue
         twin["frames"].append(s["frame_id"])
-        if len(s["text"]) > len(twin["text"]):  # sharper frame wins the box, longer reading wins the text
-            twin["text"], twin["publisher_text"], twin["legible"] = s["text"], s["publisher_text"], s["legible"]
+        # Sharper frame wins the box; the text keeps every word either reading saw, so a cover blurb in one frame
+        # does not erase the author's name read in another.
+        have = set(tokens(twin["text"]))
+        extra = [w for w in s["text"].split() if (t := tokens(w)) and not all(_has(x, have) for x in t)]
+        if extra:
+            twin["text"] = f"{twin['text']} {' '.join(extra)}".strip()
+            twin["legible"] = True
+        twin["publisher_text"] = twin["publisher_text"] or s["publisher_text"]
     return kept
 
 
@@ -141,6 +145,12 @@ def measure(run_dir: Path, frames_by_id: dict[str, dict], vision: dict) -> tuple
             m = _metric(f, s["box_px"])
             upright = s.get("orientation", "upright") != "flat"
             w_cm, h_cm, world = m if m else (None, None, None)
+            tall, thin = (h_cm, w_cm) if upright else (w_cm, h_cm)
+            # Physical sanity, not tuning: no book spine is over 60 cm tall or 15 cm thick. Bad depth (a phone's first
+            # depth frames, a box around a whole cover) lands here and is blanked and queued, never reported.
+            rejected = bool(m) and not (5 <= tall <= 60 and 0.3 <= thin <= 15)
+            if rejected:
+                m = None
             spines.append({
                 "frame_id": fid, "blur": f["blur"], "box_px": [round(v, 1) for v in s["box_px"]],
                 "text": (s.get("text") or "").strip(), "publisher_text": (s.get("publisher") or "").strip(),
@@ -148,7 +158,8 @@ def measure(run_dir: Path, frames_by_id: dict[str, dict], vision: dict) -> tuple
                 # Upright: the spine's long side is vertical. Flat: it lies horizontally.
                 "spine_height_cm": round(h_cm if upright else w_cm, 1) if m else None,
                 "spine_thickness_cm": round(w_cm if upright else h_cm, 1) if m else None,
-                "dims_method": "arcore_depth" if m else None, "world": world,
+                "dims_method": "arcore_depth" if m else None, "world": world if m else None,
+                "dims_rejected": f"{tall:.0f} x {thin:.0f} cm" if rejected else "",
             })
         for it in out.get("items", []):
             m = _metric(f, it["box_px"])
@@ -165,6 +176,7 @@ def measure(run_dir: Path, frames_by_id: dict[str, dict], vision: dict) -> tuple
         "frames": b["frames"], "box_px": b["box_px"], "spine_text": b["text"], "publisher_text": b["publisher_text"],
         "orientation": b["orientation"], "legible": b["legible"], "spine_height_cm": b["spine_height_cm"],
         "spine_thickness_cm": b["spine_thickness_cm"], "dims_method": b["dims_method"], "world": b["world"],
+        "dims_rejected": b["dims_rejected"],
     } for i, b in enumerate(books, 1)]
 
     run = sum(b["spine_thickness_cm"] or 0 for b in out_books if b["orientation"] == "upright")
