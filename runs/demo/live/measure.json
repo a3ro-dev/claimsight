@@ -1,0 +1,585 @@
+{
+ "books": [
+  {
+   "id": "b001",
+   "shelf": "Ff0011672",
+   "position": 1,
+   "frame_ref": "frames/f0011672.jpg",
+   "frames": [
+    "f0011672"
+   ],
+   "box_px": [
+    0.0,
+    1186.6,
+    71.1,
+    1647.4
+   ],
+   "spine_text": "",
+   "publisher_text": "",
+   "orientation": "upright",
+   "legible": false,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b002",
+   "shelf": "Ff0024079",
+   "position": 1,
+   "frame_ref": "frames/f0024079.jpg",
+   "frames": [
+    "f0024079"
+   ],
+   "box_px": [
+    22.5,
+    629.8,
+    741.3,
+    937.0
+   ],
+   "spine_text": "UNDERSTANDING ISC MATHEMATICS CLASS XII (In Two Volumes) Volume II M L AGGARWAL",
+   "publisher_text": "APC BOOKS",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b003",
+   "shelf": "Ff0024079",
+   "position": 2,
+   "frame_ref": "frames/f0024079.jpg",
+   "frames": [
+    "f0024079",
+    "f0051016",
+    "f0054547",
+    "f0055610",
+    "f0055610",
+    "f0057735",
+    "f0057735",
+    "f0062313",
+    "f0062313",
+    "f0052969",
+    "f0061266",
+    "f0061266"
+   ],
+   "box_px": [
+    26.0,
+    420.5,
+    828.0,
+    656.6
+   ],
+   "spine_text": "UNDERSTANDING ISC MATHEMATICS CLASS XII (In Two Volumes) Volume I M L AGGARWAL APC BOOKS II",
+   "publisher_text": "APC BOOKS",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": 46.0,
+   "spine_thickness_cm": 11.9,
+   "dims_method": "arcore_depth",
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b004",
+   "shelf": "Ff0026125",
+   "position": 1,
+   "frame_ref": "frames/f0026125.jpg",
+   "frames": [
+    "f0026125",
+    "f0028735",
+    "f0028735",
+    "f0028250",
+    "f0028250",
+    "f0023547",
+    "f0023547",
+    "f0021469",
+    "f0021469",
+    "f0020969",
+    "f0020969",
+    "f0019438",
+    "f0019438",
+    "f0050282",
+    "f0050282",
+    "f0067000",
+    "f0067000",
+    "f0051016",
+    "f0013219",
+    "f0054547",
+    "f0058735",
+    "f0058735",
+    "f0037969",
+    "f0052969",
+    "f0063047",
+    "f0063047",
+    "f0013704"
+   ],
+   "box_px": [
+    0.0,
+    487.7,
+    770.8,
+    673.9
+   ],
+   "spine_text": "UNDERSTANDING ISC MATHEMATICS CLASS XII Volume I ML AGGARWAL II APC BOOKS",
+   "publisher_text": "APC BOOKS",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": 45.5,
+   "spine_thickness_cm": 14.4,
+   "dims_method": "arcore_depth",
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b005",
+   "shelf": "Ff0026125",
+   "position": 2,
+   "frame_ref": "frames/f0026125.jpg",
+   "frames": [
+    "f0026125",
+    "f0028735",
+    "f0028250",
+    "f0024079",
+    "f0023547",
+    "f0021469",
+    "f0020969",
+    "f0019438",
+    "f0050282",
+    "f0067000",
+    "f0051016",
+    "f0013219",
+    "f0054547",
+    "f0058735",
+    "f0055610",
+    "f0057735",
+    "f0062313",
+    "f0052969",
+    "f0061266",
+    "f0063047",
+    "f0013704",
+    "f0013704"
+   ],
+   "box_px": [
+    0.0,
+    704.6,
+    653.7,
+    881.3
+   ],
+   "spine_text": "TOTAL ENGLISH ISC Class XII",
+   "publisher_text": "AVICHAL PUBLISHING COMPANY",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": 39.8,
+   "spine_thickness_cm": 8.2,
+   "dims_method": "arcore_depth",
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b006",
+   "shelf": "Ff0026125",
+   "position": 3,
+   "frame_ref": "frames/f0026125.jpg",
+   "frames": [
+    "f0026125"
+   ],
+   "box_px": [
+    0.0,
+    743.0,
+    696.2,
+    965.8
+   ],
+   "spine_text": "UNDERSTANDING ISC MATHEMATICS CLASS XII Volume II ML AGGARWAL",
+   "publisher_text": "APC BOOKS",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b007",
+   "shelf": "Ff0026125",
+   "position": 4,
+   "frame_ref": "frames/f0026125.jpg",
+   "frames": [
+    "f0026125",
+    "f0028735",
+    "f0028250",
+    "f0024079",
+    "f0023547",
+    "f0021469",
+    "f0020969",
+    "f0019438",
+    "f0050282",
+    "f0067000",
+    "f0051016",
+    "f0013219",
+    "f0054547",
+    "f0058735",
+    "f0055610",
+    "f0057735",
+    "f0062313",
+    "f0052969",
+    "f0061266",
+    "f0063047",
+    "f0013704"
+   ],
+   "box_px": [
+    9.5,
+    551.0,
+    672.8,
+    804.5
+   ],
+   "spine_text": "CORMEN LEISERSON RIVEST STEIN INTRODUCTION TO ALGORITHMS THIRD EDITION EEE PHI",
+   "publisher_text": "PHI",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": 40.9,
+   "spine_thickness_cm": 13.9,
+   "dims_method": "arcore_depth",
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b008",
+   "shelf": "Ff0026125",
+   "position": 5,
+   "frame_ref": "frames/f0026125.jpg",
+   "frames": [
+    "f0026125",
+    "f0028735",
+    "f0028250",
+    "f0024079",
+    "f0023547",
+    "f0021469",
+    "f0020969",
+    "f0019438",
+    "f0050282",
+    "f0067000",
+    "f0051016",
+    "f0013219",
+    "f0054547",
+    "f0058735",
+    "f0055610",
+    "f0057735",
+    "f0062313",
+    "f0052969",
+    "f0061266",
+    "f0063047",
+    "f0013704"
+   ],
+   "box_px": [
+    27.7,
+    685.4,
+    629.4,
+    833.3
+   ],
+   "spine_text": "ZERO TO ONE PETER THIEL III",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": 36.9,
+   "spine_thickness_cm": 8.2,
+   "dims_method": "arcore_depth",
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b009",
+   "shelf": "Ff0031797",
+   "position": 1,
+   "frame_ref": "frames/f0031797.jpg",
+   "frames": [
+    "f0031797"
+   ],
+   "box_px": [
+    351.1,
+    927.4,
+    828.0,
+    1165.4
+   ],
+   "spine_text": "BEYOND LIMITS BEYOND WORLDS",
+   "publisher_text": "Classmate",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b010",
+   "shelf": "Ff0031797",
+   "position": 2,
+   "frame_ref": "frames/f0031797.jpg",
+   "frames": [
+    "f0031797"
+   ],
+   "box_px": [
+    519.3,
+    1086.7,
+    782.9,
+    1225.0
+   ],
+   "spine_text": "",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": false,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b011",
+   "shelf": "Ff0031797",
+   "position": 3,
+   "frame_ref": "frames/f0031797.jpg",
+   "frames": [
+    "f0031797"
+   ],
+   "box_px": [
+    686.7,
+    873.6,
+    867.0,
+    1021.4
+   ],
+   "spine_text": "",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": false,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b012",
+   "shelf": "Ff0031797",
+   "position": 4,
+   "frame_ref": "frames/f0031797.jpg",
+   "frames": [
+    "f0031797"
+   ],
+   "box_px": [
+    716.1,
+    823.7,
+    866.1,
+    958.1
+   ],
+   "spine_text": "",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": false,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b013",
+   "shelf": "Ff0031797",
+   "position": 5,
+   "frame_ref": "frames/f0031797.jpg",
+   "frames": [
+    "f0031797"
+   ],
+   "box_px": [
+    742.2,
+    789.1,
+    866.1,
+    904.3
+   ],
+   "spine_text": "",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": false,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b014",
+   "shelf": "Ff0031797",
+   "position": 6,
+   "frame_ref": "frames/f0031797.jpg",
+   "frames": [
+    "f0031797"
+   ],
+   "box_px": [
+    774.2,
+    710.4,
+    866.1,
+    800.6
+   ],
+   "spine_text": "",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": false,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b015",
+   "shelf": "Ff0037969",
+   "position": 1,
+   "frame_ref": "frames/f0037969.jpg",
+   "frames": [
+    "f0037969"
+   ],
+   "box_px": [
+    0.0,
+    234.2,
+    94.5,
+    305.3
+   ],
+   "spine_text": "",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": false,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b016",
+   "shelf": "Ff0037969",
+   "position": 2,
+   "frame_ref": "frames/f0037969.jpg",
+   "frames": [
+    "f0037969"
+   ],
+   "box_px": [
+    0.0,
+    284.2,
+    98.8,
+    355.2
+   ],
+   "spine_text": "",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": false,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b017",
+   "shelf": "Ff0037969",
+   "position": 3,
+   "frame_ref": "frames/f0037969.jpg",
+   "frames": [
+    "f0037969"
+   ],
+   "box_px": [
+    8.7,
+    704.6,
+    513.3,
+    1059.8
+   ],
+   "spine_text": "",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": false,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b018",
+   "shelf": "Ff0037969",
+   "position": 4,
+   "frame_ref": "frames/f0037969.jpg",
+   "frames": [
+    "f0037969"
+   ],
+   "box_px": [
+    534.9,
+    948.5,
+    867.0,
+    1273.0
+   ],
+   "spine_text": "TOTAL ENGLISH UNDERSTAND ISC MATHEMA",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b019",
+   "shelf": "Ff0037969",
+   "position": 5,
+   "frame_ref": "frames/f0037969.jpg",
+   "frames": [
+    "f0037969"
+   ],
+   "box_px": [
+    589.6,
+    1034.9,
+    867.0,
+    1194.2
+   ],
+   "spine_text": "ZERO",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b020",
+   "shelf": "Ff0037969",
+   "position": 6,
+   "frame_ref": "frames/f0037969.jpg",
+   "frames": [
+    "f0037969"
+   ],
+   "box_px": [
+    619.9,
+    931.2,
+    867.0,
+    1134.7
+   ],
+   "spine_text": "",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": false,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  }
+ ],
+ "shelf_run_m": 2.09,
+ "units": [],
+ "unread_frames": []
+}

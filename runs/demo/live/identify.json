@@ -1,0 +1,390 @@
+{
+ "books": [
+  {
+   "id": "b001",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b002",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.01,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "verifier_p": 0.01
+  },
+  {
+   "id": "b003",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.01,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": 46.0,
+   "spine_thickness_cm": 11.9,
+   "dims_method": "arcore_depth",
+   "verifier_p": 0.01
+  },
+  {
+   "id": "b004",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.01,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": 45.5,
+   "spine_thickness_cm": 14.4,
+   "dims_method": "arcore_depth",
+   "verifier_p": 0.01
+  },
+  {
+   "id": "b005",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.45,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": 39.8,
+   "spine_thickness_cm": 8.2,
+   "dims_method": "arcore_depth"
+  },
+  {
+   "id": "b006",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.01,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "verifier_p": 0.01
+  },
+  {
+   "id": "b007",
+   "status": "identified",
+   "title": "Introduction to Algorithms",
+   "author": "Thomas H. Cormen, Charles E. Leiserson",
+   "publisher": "Brand: PHI Learning",
+   "edition": "Brand: PHI Learning Feb 02, 2010",
+   "isbn": "9788120340077",
+   "id_confidence": 0.85,
+   "first_publish_year": 1990,
+   "catalog": {
+    "source": "Open Library",
+    "url": "https://openlibrary.org/works/OL4781294W"
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": 40.9,
+   "spine_thickness_cm": 13.9,
+   "dims_method": "arcore_depth",
+   "verifier_p": 0.85
+  },
+  {
+   "id": "b008",
+   "status": "identified",
+   "title": "Zero to One",
+   "author": "Peter A. Thiel, Blake Masters",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.79,
+   "first_publish_year": 2001,
+   "catalog": {
+    "source": "Open Library",
+    "url": "https://openlibrary.org/works/OL17078706W"
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": 36.9,
+   "spine_thickness_cm": 8.2,
+   "dims_method": "arcore_depth",
+   "verifier_p": 0.79
+  },
+  {
+   "id": "b009",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.4,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b010",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b011",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b012",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b013",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b014",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b015",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b016",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b017",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b018",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.3,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b019",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.3,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b020",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  }
+ ]
+}

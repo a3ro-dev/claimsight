@@ -1,0 +1,23 @@
+{
+ "length_m": 6.95,
+ "width_m": 2.67,
+ "height_m": 0.0,
+ "floor_area_m2": 14.77,
+ "wall_area_m2": 0,
+ "shelved_wall_area_m2": 0,
+ "scale_method": "ARCore depth + hit-test points in WebXR local-floor space (metres)",
+ "confidence": 0.3,
+ "shape_method": "non-rectangular: wall points cover 80% of their bounding rectangle, so floor = convex hull of wall points. A concave room (L-shape) is overestimated by the hull.",
+ "notes": [
+  "Ceiling never seen (no upward look during the sweep): height and wall area left empty.",
+  "Non-rectangular room: floor area is a convex-hull estimate, check with a tape.",
+  "Walls only seen in 50% of directions; unseen walls make the room look smaller."
+ ],
+ "shelved_wall_method": "extent of the books on each bookcase",
+ "length_ft": 22.8,
+ "width_ft": 8.7,
+ "height_ft": 0.0,
+ "floor_area_sqft": 159.0,
+ "wall_area_sqft": 0.0,
+ "shelved_wall_area_sqft": 0.0
+}

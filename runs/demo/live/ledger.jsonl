@@ -1,0 +1,13 @@
+{"stage": "select", "ms": 215, "usd": 0.0, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": ""}
+{"stage": "vision", "ms": 34130, "usd": 0.055651, "calls": 24, "searches": 0, "in_tokens": 37827, "out_tokens": 7275, "model": "google/gemini-3.8-flash"}
+{"stage": "measure", "ms": 63, "usd": 0.0, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": ""}
+{"stage": "room", "ms": 57, "usd": 0.0, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": ""}
+{"stage": "identify", "ms": 26126, "usd": 0.000119, "calls": 17, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": "", "jev_calls": 6}
+{"stage": "price", "ms": 46699, "usd": 0.278493, "calls": 19, "searches": 19, "in_tokens": 0, "out_tokens": 0, "model": "", "jev_calls": 12}
+{"stage": "packet", "ms": 33, "usd": 0.0, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": ""}
+{"stage": "measure", "ms": 64, "usd": 0.0, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": ""}
+{"stage": "measure", "ms": 73, "usd": 0.0, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": ""}
+{"stage": "room", "ms": 53, "usd": 0.0, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": ""}
+{"stage": "identify", "ms": 2274, "usd": 0.000119, "calls": 8, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": "", "jev_calls": 6}
+{"stage": "price", "ms": 2207, "usd": 0.000497, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": "", "jev_calls": 16}
+{"stage": "packet", "ms": 26, "usd": 0.0, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": ""}

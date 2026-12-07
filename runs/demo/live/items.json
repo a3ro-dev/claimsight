@@ -1,0 +1,502 @@
+{
+ "items": [
+  {
+   "id": "i001",
+   "category": "electronics",
+   "description": "laptop keyboard with numpad",
+   "material": "plastic",
+   "brand_model": "NITRO V",
+   "box_px": [
+    0.0,
+    0.0,
+    260.1,
+    361.0
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 18,
+   "frame_ref": "frames/f0026125.jpg"
+  },
+  {
+   "id": "i002",
+   "category": "furniture",
+   "description": "table with metal legs and wood composite top",
+   "material": "wood and metal",
+   "brand_model": "",
+   "box_px": [
+    0.0,
+    88.3,
+    866.1,
+    1420.8
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 12,
+   "frame_ref": "frames/f0026125.jpg"
+  },
+  {
+   "id": "i003",
+   "category": "decor",
+   "description": "insulated bottle or flask",
+   "material": "metal",
+   "brand_model": "KILLER",
+   "box_px": [
+    313.0,
+    0.0,
+    464.7,
+    272.6
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 2,
+   "frame_ref": "frames/f0026125.jpg"
+  },
+  {
+   "id": "i004",
+   "category": "other",
+   "description": "bottle",
+   "material": "plastic",
+   "brand_model": "DOT & KEY",
+   "box_px": [
+    355.5,
+    0.0,
+    524.5,
+    253.4
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 16,
+   "frame_ref": "frames/f0023547.jpg"
+  },
+  {
+   "id": "i005",
+   "category": "other",
+   "description": "brush",
+   "material": "wood and bristle",
+   "brand_model": "",
+   "box_px": [
+    765.6,
+    0.0,
+    854.0,
+    186.2
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0023547.jpg"
+  },
+  {
+   "id": "i006",
+   "category": "other",
+   "description": "cream tube",
+   "material": "plastic",
+   "brand_model": "PARK AVENUE",
+   "box_px": [
+    702.3,
+    0.0,
+    820.2,
+    201.6
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 3,
+   "frame_ref": "frames/f0021469.jpg"
+  },
+  {
+   "id": "i007",
+   "category": "other",
+   "description": "metal tumbler cup",
+   "material": "metal",
+   "brand_model": "",
+   "box_px": [
+    506.3,
+    1115.5,
+    742.2,
+    1267.2
+   ],
+   "dimensions_cm": {
+    "w": 17,
+    "h": 11,
+    "d": 0
+   },
+   "dims_method": "arcore_depth",
+   "world": [
+    -6.6651,
+    1.2966,
+    -1.9301
+   ],
+   "sightings": 7,
+   "frame_ref": "frames/f0050282.jpg"
+  },
+  {
+   "id": "i008",
+   "category": "furniture",
+   "description": "wooden desk surface",
+   "material": "wood",
+   "brand_model": "",
+   "box_px": [
+    0.0,
+    0.0,
+    697.1,
+    1733.8
+   ],
+   "dimensions_cm": {
+    "w": 42,
+    "h": 106,
+    "d": 0
+   },
+   "dims_method": "arcore_depth",
+   "world": [
+    -6.3742,
+    1.2102,
+    -1.8267
+   ],
+   "sightings": 3,
+   "frame_ref": "frames/f0050282.jpg"
+  },
+  {
+   "id": "i009",
+   "category": "other",
+   "description": "metal tumbler cup",
+   "material": "metal",
+   "brand_model": "",
+   "box_px": [
+    384.9,
+    1169.3,
+    630.3,
+    1345.9
+   ],
+   "dimensions_cm": {
+    "w": 81,
+    "h": 29,
+    "d": 0
+   },
+   "dims_method": "arcore_depth",
+   "world": [
+    -7.8997,
+    0.8062,
+    -1.5144
+   ],
+   "sightings": 7,
+   "frame_ref": "frames/f0067000.jpg"
+  },
+  {
+   "id": "i010",
+   "category": "other",
+   "description": "notebook",
+   "material": "paper",
+   "brand_model": "Classmate",
+   "box_px": [
+    241.0,
+    0.0,
+    502.9,
+    157.4
+   ],
+   "dimensions_cm": {
+    "w": 45,
+    "h": 13,
+    "d": 0
+   },
+   "dims_method": "arcore_depth",
+   "world": [
+    -6.2696,
+    1.1351,
+    -1.1574
+   ],
+   "sightings": 8,
+   "frame_ref": "frames/f0067000.jpg"
+  },
+  {
+   "id": "i011",
+   "category": "furniture",
+   "description": "desk surface",
+   "material": "wood",
+   "brand_model": "",
+   "box_px": [
+    0.0,
+    0.0,
+    634.6,
+    1749.1
+   ],
+   "dimensions_cm": {
+    "w": 130,
+    "h": 179,
+    "d": 0
+   },
+   "dims_method": "arcore_depth",
+   "world": [
+    -6.821,
+    0.9901,
+    -1.5833
+   ],
+   "sightings": 5,
+   "frame_ref": "frames/f0067000.jpg"
+  },
+  {
+   "id": "i012",
+   "category": "other",
+   "description": "leather belt rolled up",
+   "material": "leather",
+   "brand_model": "",
+   "box_px": [
+    694.5,
+    1146.2,
+    840.1,
+    1357.4
+   ],
+   "dimensions_cm": {
+    "w": 19,
+    "h": 27,
+    "d": 0
+   },
+   "dims_method": "arcore_depth",
+   "world": [
+    -7.5368,
+    1.1708,
+    -1.554
+   ],
+   "sightings": 2,
+   "frame_ref": "frames/f0054547.jpg"
+  },
+  {
+   "id": "i013",
+   "category": "electronics",
+   "description": "laptop computer open showing text/code on screen",
+   "material": "plastic",
+   "brand_model": "Acer Nitro V 15",
+   "box_px": [
+    164.7,
+    9.6,
+    867.0,
+    808.3
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 2,
+   "frame_ref": "frames/f0037969.jpg"
+  },
+  {
+   "id": "i014",
+   "category": "other",
+   "description": "stainless steel cup",
+   "material": "metal",
+   "brand_model": "",
+   "box_px": [
+    41.6,
+    1628.2,
+    326.0,
+    1820.2
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0011672.jpg"
+  },
+  {
+   "id": "i015",
+   "category": "decor",
+   "description": "metal tumbler glass",
+   "material": "metal",
+   "brand_model": "",
+   "box_px": [
+    518.5,
+    1311.4,
+    787.2,
+    1511.0
+   ],
+   "dimensions_cm": {
+    "w": 36,
+    "h": 27,
+    "d": 0
+   },
+   "dims_method": "arcore_depth",
+   "world": [
+    -7.6871,
+    1.0091,
+    -1.7118
+   ],
+   "sightings": 4,
+   "frame_ref": "frames/f0055610.jpg"
+  },
+  {
+   "id": "i016",
+   "category": "furniture",
+   "description": "cushioned chair",
+   "material": "fabric",
+   "brand_model": "",
+   "box_px": [
+    3.5,
+    1021.4,
+    179.5,
+    1904.6
+   ],
+   "dimensions_cm": {
+    "w": 40,
+    "h": 200,
+    "d": 0
+   },
+   "dims_method": "arcore_depth",
+   "world": null,
+   "sightings": 2,
+   "frame_ref": "frames/f0052969.jpg"
+  },
+  {
+   "id": "i017",
+   "category": "decor",
+   "description": "metal cup/tumbler",
+   "material": "metal",
+   "brand_model": "",
+   "box_px": [
+    504.6,
+    1200.0,
+    773.4,
+    1392.0
+   ],
+   "dimensions_cm": {
+    "w": 53,
+    "h": 38,
+    "d": 0
+   },
+   "dims_method": "arcore_depth",
+   "world": [
+    -8.4948,
+    0.6751,
+    -1.4208
+   ],
+   "sightings": 1,
+   "frame_ref": "frames/f0061266.jpg"
+  },
+  {
+   "id": "i018",
+   "category": "other",
+   "description": "leather belt",
+   "material": "leather",
+   "brand_model": "",
+   "box_px": [
+    672.8,
+    1075.2,
+    820.2,
+    1313.3
+   ],
+   "dimensions_cm": {
+    "w": 28,
+    "h": 45,
+    "d": 0
+   },
+   "dims_method": "arcore_depth",
+   "world": [
+    -8.3384,
+    0.8898,
+    -1.2385
+   ],
+   "sightings": 1,
+   "frame_ref": "frames/f0061266.jpg"
+  },
+  {
+   "id": "i019",
+   "category": "furniture",
+   "description": "dark wood study desk with drawers and cabinet",
+   "material": "wood",
+   "brand_model": "",
+   "box_px": [
+    0.0,
+    695.0,
+    866.1,
+    1797.1
+   ],
+   "dimensions_cm": {
+    "w": 204,
+    "h": 147,
+    "d": 0
+   },
+   "dims_method": "arcore_depth",
+   "world": [
+    -5.0214,
+    0.3891,
+    -0.5583
+   ],
+   "sightings": 2,
+   "frame_ref": "frames/f0031797.jpg"
+  },
+  {
+   "id": "i020",
+   "category": "electronics",
+   "description": "wall electrical switchboard with sockets",
+   "material": "plastic",
+   "brand_model": "",
+   "box_px": [
+    0.9,
+    491.5,
+    196.8,
+    649.0
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0031797.jpg"
+  },
+  {
+   "id": "i021",
+   "category": "lighting",
+   "description": "blue desk lamp with goose-neck arm",
+   "material": "plastic, metal",
+   "brand_model": "",
+   "box_px": [
+    157.8,
+    416.6,
+    380.6,
+    643.2
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0031797.jpg"
+  },
+  {
+   "id": "i022",
+   "category": "decor",
+   "description": "white ceramic mug used as pen stand",
+   "material": "ceramic",
+   "brand_model": "",
+   "box_px": [
+    391.9,
+    627.8,
+    476.0,
+    725.8
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 2,
+   "frame_ref": "frames/f0031797.jpg"
+  },
+  {
+   "id": "i023",
+   "category": "electronics",
+   "description": "blue and white over-ear headphones",
+   "material": "plastic, faux leather",
+   "brand_model": "",
+   "box_px": [
+    497.7,
+    698.9,
+    692.7,
+    810.2
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0031797.jpg"
+  }
+ ]
+}

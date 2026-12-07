@@ -1,6 +1,6 @@
 # failure log
 
-okay so being honest first. i don't own a bookshelf, the real sweep is 5 of my own books stacked flat on a desk in prayagraj, shot as a 13 second phone video (no arcore, so no metric scale), and pushed frame by frame through the real server: gemini live talking, the full pipeline, real prices (`runs/demo`). sections 1-3 are from earlier test runs on a cc-licensed bookshop photo from wikimedia commons, sections 4-6 are from the real 5-book run. scores below come from `eval/score.py` against `eval/ground_truth/`.
+okay so being honest first. i don't own a bookshelf, so the real runs are my 5 books on a desk in prayagraj. `runs/demo/live` is the real thing: a 73 second sweep on my phone through the app, arcore on, gemini live talking, real prices. `runs/demo/video_replay` is a 13 second phone video of the same books pushed frame by frame through the same server (no arcore). sections 1-3 are from earlier test runs on a cc-licensed bookshop photo from wikimedia commons, 4-7 are from the real runs. scores come from `eval/score.py` against `eval/ground_truth/` and sit next to each packet as `results.md`.
 
 ## 1. confident wrong titles
 
@@ -34,7 +34,26 @@ title id came out 40% (2/5), introduction to algorithms and zero to one. the oth
 
 first real run: gemini live closed the session (`1008 session closed due to client inactivity`) at 136 s, during the price stage, so the packet got built but nobody read it out. the phone stops sending audio after end, and identify (65 s) + price (64 s) is longer than live will wait in silence. fixed by sending 100 ms of silent audio every 15 s while the pipeline runs, then re-tested with the pipeline held for an extra 150 s: the session stayed up and the summary got read out 245 s in. also caught the summary saying "on about 0.0 metres of shelf" when nothing was measured, now it skips that part.
 
-## pass bars on the real run
+## 7. the live run: arcore lost the room right when the books were on screen
+
+the live sweep worked end to end: voice, the agent logging the books, end, packet in 108 s, summary read out loud at 212 s ($0.33, all of it price search). the hit-test fix works on the device too (93 hit points, depth on 116 of 140 frames). but between 12 s and 30 s, which is exactly when the books were in view, arcore lost tracking: the pose says the phone moved 6 m and sat at 2-2.8 m height while i was sitting at a desk, and the depth maps read 20-30 m for a desk half a metre away. the tracking check correctly threw those frames' pose and depth away, so 0 books got a size, and 20 crops became 20 "books" for 5 (the stack on a desk, some blank crops of book edges and a notebook).
+
+the bug that was mine: books seen again later in good frames (48-66 s, depth 1-2 m) still had no size, because the merge kept the sharpest reading and only took text from the others. fixed so a merged book takes its size from a sighting with depth; re-run from measure, 5 of the 10 readable crops got sizes. the sizes are still wrong though, 37-46 cm long and 8-14 cm thick for books that are about 24 x 3-5 cm, so roughly 1.7-2x too big. my guess is the box depth median picks up the desk behind the flat stack, not checked yet. `claim_packet_as_built_live.json` is the packet exactly as it came out live, `claim_packet.json` is the re-run with that fix (its "time to packet" reads 289 s because it counts to the re-run, the live one was 108 s). the room came out 6.95 x 2.67 m from points spread by the lost tracking, so i wouldn't trust it.
+
+## pass bars on the live run
+
+| measure | result | pass bar | pass |
+| --- | --- | --- | --- |
+| book count | 20 vs 5 true | within 5% | FAIL |
+| title id correct | 40% (2/5: introduction to algorithms, zero to one) | >= 70% | FAIL |
+| title id confidently wrong | 0% | <= 3% | PASS |
+| spine dimensions | 5 sized but ~2x too big, not hand-measured | <= 15% | FAIL |
+| book prices | not hand-checked | <= 25% | FAIL |
+| non-book items | 100% (8/8) | >= 80% | PASS |
+| floor / wall area | 14.8 m² floor from drifted tracking, no ground truth | 10% / 15% | FAIL |
+| time to packet | 108 s | < 300 s | PASS |
+
+## pass bars on the video replay
 
 | measure | result | pass bar | pass |
 | --- | --- | --- | --- |

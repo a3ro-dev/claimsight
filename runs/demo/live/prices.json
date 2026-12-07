@@ -1,0 +1,347 @@
+{
+ "books": {
+  "b007": {
+   "status_override": null,
+   "appraisal_reason": "",
+   "replacement_cost": {
+    "amount": 1363.0,
+    "source": "flipkart.com via web search (IN)",
+    "url": "https://www.flipkart.com/introduction-to-algorithms/p/itmfd9j7fmzzm4bb?pid=9780262033848&hl_lid=",
+    "retrieved_at": "2026-12-07T16:05:02+00:00",
+    "converted": false,
+    "condition_assumed": "new"
+   },
+   "used_value": {
+    "amount": 1414.88,
+    "source": "amazon.com via web search (IN)",
+    "url": "https://www.amazon.com/exec/obidos/ASIN/0262032937/qid=1119172181/sr=2-1/ref=pd_bbs_b_2_1/103-0683174-9852652",
+    "retrieved_at": "2026-12-07T16:05:11+00:00",
+    "converted": false,
+    "condition_assumed": "used"
+   },
+   "prices_second_country": {
+    "country": "US",
+    "currency": "USD",
+    "replacement_cost": {
+     "amount": 0,
+     "source": "",
+     "url": "",
+     "retrieved_at": "",
+     "converted": false,
+     "condition_assumed": "new"
+    },
+    "used_value": {
+     "amount": 47.2,
+     "source": "abebooks.com via web search (US)",
+     "url": "https://www.abebooks.com/Introduction-Algorithms-Third-Edition-International-Thomas/32512985508/bd",
+     "retrieved_at": "2026-12-07T16:05:55+00:00",
+     "converted": false,
+     "condition_assumed": "used"
+    }
+   }
+  },
+  "b008": {
+   "status_override": null,
+   "appraisal_reason": "",
+   "replacement_cost": {
+    "amount": 252.0,
+    "source": "amazon.in via web search (IN)",
+    "url": "https://www.amazon.in/Zero-One-PETER-THIEL/dp/B0HKNVY2XD",
+    "retrieved_at": "2026-12-07T14:37:55+00:00",
+    "converted": false,
+    "condition_assumed": "new"
+   },
+   "used_value": {
+    "amount": 320.0,
+    "source": "bookchor.com via web search (IN)",
+    "url": "https://www.bookchor.com/book/9780753555194/zero-to-one",
+    "retrieved_at": "2026-12-07T14:46:28+00:00",
+    "converted": false,
+    "condition_assumed": "used"
+   },
+   "prices_second_country": {
+    "country": "US",
+    "currency": "USD",
+    "replacement_cost": {
+     "amount": 16.99,
+     "source": "amazon.com via web search (US)",
+     "url": "https://www.amazon.com/Zero-Peter-Thiel-Blake-Masters/dp/B0B7NTZR3D",
+     "retrieved_at": "2026-12-07T14:38:04+00:00",
+     "converted": false,
+     "condition_assumed": "new"
+    },
+    "used_value": {
+     "amount": 8.99,
+     "source": "abebooks.com via web search (US)",
+     "url": "https://www.abebooks.com/9780753555200/Zero-Masters-Blake-Thiel-Peter-0753555204/plp",
+     "retrieved_at": "2026-12-07T14:46:37+00:00",
+     "converted": false,
+     "condition_assumed": "used"
+    }
+   }
+  }
+ },
+ "items": {
+  "i001": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "NITRO V"
+  },
+  "i003": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "KILLER"
+  },
+  "i004": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "DOT & KEY"
+  },
+  "i005": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "wood and bristle brush"
+  },
+  "i006": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "PARK AVENUE"
+  },
+  "i008": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "wood wooden desk surface"
+  },
+  "i002": {
+   "status": "range",
+   "query": "wood and metal table with",
+   "replacement_cost": {
+    "low": 2894.0,
+    "high": 4199.0,
+    "source": "5 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.flipkart.com/suhailbrothers-metal-u-side-table-wood-top-frame-coffee-console-table-bedside/p/itm1dc4e05cfc796",
+    "url_high": "https://www.flipkart.com/torche-wood-metal-finish-study-table-computer-table-adults-home-office-engineered/p/itme713e29e1e8b4",
+    "retrieved_at": "2026-12-07T16:23:35+00:00"
+   }
+  },
+  "i009": {
+   "status": "range",
+   "query": "metal metal tumbler cup",
+   "replacement_cost": {
+    "low": 314.5,
+    "high": 2804.5,
+    "source": "7 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.etsy.com/in-en/market/stainless_steel_cup",
+    "url_high": "https://www.etsy.com/in-en/listing/4350741585/hand-painted-stainless-steel-cup-water?page=1",
+    "retrieved_at": "2026-12-07T16:15:30+00:00"
+   }
+  },
+  "i011": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "wood desk surface"
+  },
+  "i012": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "leather leather belt rolled up"
+  },
+  "i013": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "Acer Nitro V 15"
+  },
+  "i007": {
+   "status": "range",
+   "query": "metal metal tumbler cup",
+   "replacement_cost": {
+    "low": 314.5,
+    "high": 2804.5,
+    "source": "7 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.etsy.com/in-en/market/stainless_steel_cup",
+    "url_high": "https://www.etsy.com/in-en/listing/4350741585/hand-painted-stainless-steel-cup-water?page=1",
+    "retrieved_at": "2026-12-07T16:15:30+00:00"
+   }
+  },
+  "i010": {
+   "status": "priced",
+   "query": "Classmate",
+   "replacement_cost": {
+    "low": 55.0,
+    "high": 55.0,
+    "source": "zepto.com via web search (IN)",
+    "url": "https://www.zepto.com/pn/classmate-longbook-unruled-314-x-194-160-pages---assorted/pvid/cdd70ff0-9da9-4149-ad84-84cb8efcb180?cart=open",
+    "retrieved_at": "2026-12-07T16:15:40+00:00"
+   }
+  },
+  "i017": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "metal metal cup/tumbler"
+  },
+  "i018": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "leather leather belt"
+  },
+  "i014": {
+   "status": "range",
+   "query": "metal stainless steel cup",
+   "replacement_cost": {
+    "low": 103.5,
+    "high": 555.5,
+    "source": "4 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.tradeindia.com/manufacturers/stainless-steel-cup.html",
+    "url_high": "https://www.amazon.in/INKULTURE-Heavy-Stainless-Measuring-Liquid/dp/B08FF765PM",
+    "retrieved_at": "2026-12-07T16:23:49+00:00"
+   }
+  },
+  "i021": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "plastic, metal blue desk lamp"
+  },
+  "i022": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "ceramic white ceramic mug used"
+  },
+  "i023": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "plastic, faux leather blue and"
+  },
+  "i015": {
+   "status": "range",
+   "query": "metal metal tumbler glass",
+   "replacement_cost": {
+    "low": 198.0,
+    "high": 300.0,
+    "source": "5 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.tradeindia.com/products/stainless-steel-tumbler-glass-7211212.html",
+    "url_high": "https://www.flipkart.com/sharda-metals-stainless-steel-glass-tumbler-lid-500-ml-extra-cap-water-juice/p/itme5d71a5ad94b2",
+    "retrieved_at": "2026-12-07T16:23:55+00:00"
+   }
+  },
+  "i016": {
+   "status": "range",
+   "query": "fabric cushioned chair",
+   "replacement_cost": {
+    "low": 6935.75,
+    "high": 14401.5,
+    "source": "6 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.flipkart.com/vergo-plush-velvet-accent-chair-cushion-seat-study-living-room-cafe-restaurants-fabric-dining-chair/p/itm473f211c25e49?pid=DNCGQ6S7K9VHQ7FU",
+    "url_high": "https://www.flipkart.com/mkn-sh-chair-cushion-grey-fabric-outdoor-chair/p/itmf402091e56f43",
+    "retrieved_at": "2026-12-07T16:23:56+00:00"
+   }
+  },
+  "i019": {
+   "status": "range",
+   "query": "wood dark wood study desk",
+   "replacement_cost": {
+    "low": 14474.5,
+    "high": 23749.5,
+    "source": "3 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://furnisco.com/collections/study-tables",
+    "url_high": "https://furnisco.com/collections/study-tables",
+    "retrieved_at": "2026-12-07T16:24:02+00:00"
+   }
+  },
+  "i020": {
+   "status": "range",
+   "query": "plastic wall electrical switchboard with",
+   "replacement_cost": {
+    "low": 112.25,
+    "high": 442.5,
+    "source": "6 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.tradeindia.com/products/6x1-5x4-inches-420-grams-rectangular-plastic-electrical-switch-board-8398625.html",
+    "url_high": "https://www.tradeindia.com/products/white-plastic-rectangle-shape-electrical-switch-boards-8395495.html",
+    "retrieved_at": "2026-12-07T16:24:03+00:00"
+   }
+  }
+ }
+}
