@@ -176,6 +176,18 @@ class MoneyTest(unittest.TestCase):
             self.assertEqual(get()["json"], {"shopping_results": []})
             self.assertEqual(get()["json"], {"shopping_results": []})  # now served from the cache
 
+    def test_cache_expires_after_a_day(self):
+        bodies = iter([{"v": 1}, {"v": 2}])
+        client = httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=next(bodies))))
+        with mock.patch.object(fetch_mod, "CACHE", Path(tempfile.mkdtemp())):
+            get = lambda: asyncio.run(fetch_mod.cached_get(client, "https://x.test/a", {"q": "x"}))
+            self.assertEqual(get()["json"], {"v": 1})
+            self.assertEqual(get()["json"], {"v": 1})                     # same day: cache
+            (path,) = fetch_mod.CACHE.glob("*.json")
+            old = json.loads(path.read_text()); old["retrieved_at"] = "2020-01-01T00:00:00+00:00"
+            path.write_text(json.dumps(old))
+            self.assertEqual(get()["json"], {"v": 2})                     # stale: fetched again
+
     def test_cover_blurb_falls_back_to_an_or_query(self):
         spine = "THE INTERNATIONAL BESTSELLER ZERO TO ONE PETER THIEL AKSHAT 12-A"
         doc = {"key": "/works/OL3W", "title": "Zero to One", "author_name": ["Peter Thiel"], "edition_count": 14}
