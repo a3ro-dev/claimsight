@@ -1,0 +1,695 @@
+{
+ "f0000000": {
+  "s": [],
+  "i": [
+   [
+    0,
+    0,
+    1000,
+    1000,
+    "other",
+    "marble tiled floor",
+    "stone",
+    ""
+   ]
+  ]
+ },
+ "f0001687": {
+  "s": [],
+  "i": [
+   [
+    121,
+    151,
+    960,
+    919,
+    "furniture",
+    "large metal wardrobe almirah with mirror",
+    "metal",
+    ""
+   ],
+   [
+    649,
+    335,
+    741,
+    682,
+    "other",
+    "yellow clothes hanger hanging on wardrobe handle",
+    "plastic",
+    ""
+   ],
+   [
+    48,
+    506,
+    149,
+    796,
+    "other",
+    "purple cardboard box on top of wardrobe",
+    "cardboard",
+    ""
+   ],
+   [
+    308,
+    527,
+    508,
+    746,
+    "art",
+    "document or poster pasted on wardrobe door",
+    "paper",
+    ""
+   ],
+   [
+    718,
+    0,
+    996,
+    334,
+    "other",
+    "pile of folded clothes",
+    "fabric",
+    ""
+   ],
+   [
+    758,
+    519,
+    997,
+    994,
+    "other",
+    "clothes piled in basket or chair",
+    "fabric",
+    ""
+   ]
+  ]
+ },
+ "f0003031": {
+  "s": [],
+  "i": [
+   [
+    0,
+    45,
+    188,
+    304,
+    "art",
+    "framed portrait photograph",
+    "paper, glass, wood",
+    ""
+   ],
+   [
+    0,
+    782,
+    154,
+    1000,
+    "art",
+    "framed picture artwork",
+    "canvas/paper, frame",
+    ""
+   ],
+   [
+    560,
+    70,
+    785,
+    745,
+    "furniture",
+    "pillow with patterned pillowcase",
+    "fabric",
+    ""
+   ],
+   [
+    609,
+    0,
+    795,
+    537,
+    "furniture",
+    "pillow behind main pillow",
+    "fabric",
+    ""
+   ],
+   [
+    720,
+    0,
+    884,
+    606,
+    "furniture",
+    "folded patterned blanket/quilt",
+    "fabric",
+    ""
+   ],
+   [
+    800,
+    0,
+    999,
+    997,
+    "furniture",
+    "bed mattress with patterned bedsheet",
+    "fabric",
+    ""
+   ]
+  ]
+ },
+ "f0005734": {
+  "s": [
+   [
+    292,
+    381,
+    706,
+    995,
+    "UNDERSTANDING ISC MATHEMATICS CLASS XII",
+    "",
+    "f"
+   ],
+   [
+    408,
+    307,
+    725,
+    765,
+    "ISC MATHEMATICS",
+    "",
+    "f"
+   ],
+   [
+    455,
+    271,
+    739,
+    690,
+    "",
+    "",
+    "f"
+   ],
+   [
+    435,
+    185,
+    781,
+    688,
+    "",
+    "",
+    "f"
+   ]
+  ],
+  "i": [
+   [
+    0,
+    103,
+    317,
+    998,
+    "electronics",
+    "laptop",
+    "plastic",
+    ""
+   ],
+   [
+    173,
+    656,
+    380,
+    1000,
+    "other",
+    "water bottle",
+    "metal",
+    ""
+   ],
+   [
+    103,
+    0,
+    281,
+    346,
+    "other",
+    "tablet or book",
+    "",
+    ""
+   ],
+   [
+    40,
+    0,
+    996,
+    993,
+    "furniture",
+    "desk",
+    "wood",
+    ""
+   ]
+  ]
+ },
+ "f0007359": {
+  "s": [
+   [
+    189,
+    191,
+    805,
+    488,
+    "UNDERSTANDING ISC MATHEMATICS CLASS XII Volume II M L AGGARWAL",
+    "APC BOOKS",
+    "u"
+   ],
+   [
+    232,
+    343,
+    767,
+    466,
+    "TOTAL ENGLISH ISC Class XII",
+    "AVICHAL PUBLISHING CO.",
+    "u"
+   ],
+   [
+    253,
+    391,
+    727,
+    476,
+    "ZERO TO ONE PETER THIEL",
+    "",
+    "u"
+   ],
+   [
+    230,
+    453,
+    745,
+    713,
+    "CORMEN LEISERSON RIVEST STEIN INTRODUCTION TO ALGORITHMS THIRD EDITION",
+    "PHI",
+    "u"
+   ],
+   [
+    166,
+    677,
+    809,
+    896,
+    "UNDERSTANDING ISC MATHEMATICS CLASS XII Volume I M L AGGARWAL",
+    "APC BOOKS",
+    "u"
+   ],
+   [
+    0,
+    428,
+    141,
+    617,
+    "Classmate",
+    "",
+    "f"
+   ]
+  ],
+  "i": [
+   [
+    0,
+    578,
+    322,
+    1000,
+    "electronics",
+    "laptop keyboard and screen",
+    "plastic/metal",
+    ""
+   ],
+   [
+    800,
+    477,
+    932,
+    773,
+    "decor",
+    "metal cup or tumbler",
+    "metal",
+    ""
+   ],
+   [
+    0,
+    53,
+    1000,
+    642,
+    "furniture",
+    "desk / tabletop surface",
+    "wood",
+    ""
+   ]
+  ]
+ },
+ "f0007687": {
+  "s": [
+   [
+    141,
+    237,
+    748,
+    457,
+    "UNDERSTANDING ISC MATHEMATICS CLASS XII (In Two Volumes) Volume II M L AGGARWAL",
+    "APC BOOKS",
+    "u"
+   ],
+   [
+    179,
+    380,
+    705,
+    487,
+    "TOTAL ENGLISH ISC Class XII",
+    "",
+    "u"
+   ],
+   [
+    201,
+    433,
+    668,
+    495,
+    "ZERO TO ONE PETER THIEL",
+    "",
+    "u"
+   ],
+   [
+    173,
+    485,
+    677,
+    725,
+    "CORMEN LEISERSON RIVEST STEIN INTRODUCTION TO ALGORITHMS THIRD EDITION",
+    "PHI",
+    "u"
+   ],
+   [
+    103,
+    719,
+    740,
+    915,
+    "UNDERSTANDING ISC MATHEMATICS CLASS XII (In Two Volumes) Volume I M L AGGARWAL",
+    "APC BOOKS",
+    "u"
+   ]
+  ],
+  "i": [
+   [
+    758,
+    521,
+    874,
+    807,
+    "other",
+    "stainless steel tumbler cup",
+    "metal",
+    ""
+   ],
+   [
+    0,
+    463,
+    91,
+    598,
+    "other",
+    "book corner or notebook",
+    "paper",
+    ""
+   ],
+   [
+    0,
+    578,
+    268,
+    1000,
+    "electronics",
+    "laptop computer",
+    "plastic/metal",
+    ""
+   ],
+   [
+    0,
+    58,
+    995,
+    683,
+    "furniture",
+    "wooden desk surface",
+    "wood",
+    ""
+   ]
+  ]
+ },
+ "f0010390": {
+  "s": [
+   [
+    166,
+    0,
+    323,
+    1000,
+    "UNDERSTANDING ISC MATHEMATICS CLASS XII",
+    "APC BOOKS",
+    "f"
+   ],
+   [
+    317,
+    117,
+    495,
+    1000,
+    "CORMEN LEISERSON RIVEST STEIN INTRODUCTION TO ALGORITHMS",
+    "PHI",
+    "f"
+   ],
+   [
+    477,
+    178,
+    531,
+    1000,
+    "ZERO TO ONE PETER THIEL",
+    "",
+    "f"
+   ],
+   [
+    494,
+    142,
+    572,
+    1000,
+    "TOTAL ENGLISH ISC Class XII",
+    "",
+    "f"
+   ],
+   [
+    493,
+    66,
+    676,
+    1000,
+    "UNDERSTANDING ISC MATHEMATICS CLASS XII",
+    "APC BOOKS",
+    "f"
+   ]
+  ],
+  "i": [
+   [
+    0,
+    451,
+    180,
+    642,
+    "decor",
+    "water bottle",
+    "metal",
+    ""
+   ],
+   [
+    50,
+    642,
+    175,
+    738,
+    "decor",
+    "bottle/canister",
+    "plastic",
+    ""
+   ],
+   [
+    0,
+    0,
+    369,
+    401,
+    "electronics",
+    "laptop computer",
+    "plastic/metal",
+    ""
+   ],
+   [
+    370,
+    0,
+    795,
+    1000,
+    "furniture",
+    "wooden desk/table",
+    "wood",
+    ""
+   ]
+  ]
+ },
+ "f0011390": {
+  "s": [
+   [
+    205,
+    0,
+    378,
+    996,
+    "UNDERSTANDING ISC MATHEMATICS CLASS XII (In Two Volumes) Volume I M L AGGARWAL",
+    "",
+    "f"
+   ],
+   [
+    360,
+    0,
+    534,
+    863,
+    "LEISERSON RIVEST STEIN INTRODUCTION TO ALGORITHMS THIRD EDITION",
+    "PHI",
+    "f"
+   ],
+   [
+    507,
+    0,
+    571,
+    833,
+    "ZERO TO ONE PETER THIEL",
+    "",
+    "f"
+   ],
+   [
+    411,
+    0,
+    607,
+    908,
+    "L ENGLISH ISC Class XII",
+    "",
+    "f"
+   ],
+   [
+    424,
+    0,
+    707,
+    998,
+    "UNDERSTANDING ISC MATHEMATICS CLASS XII (In Two Volumes) Volume II M L AGGARWAL",
+    "AVICHAL PUBLISHING COMPANY",
+    "f"
+   ]
+  ],
+  "i": [
+   [
+    0,
+    209,
+    216,
+    410,
+    "decor",
+    "water bottle",
+    "metal",
+    ""
+   ],
+   [
+    [
+     0,
+     0,
+     210,
+     183
+    ],
+    "electronics",
+    "laptop",
+    "plastic",
+    ""
+   ],
+   [
+    84,
+    413,
+    217,
+    508,
+    "other",
+    "spray bottle or container",
+    "plastic",
+    ""
+   ],
+   [
+    748,
+    0,
+    996,
+    1000,
+    "furniture",
+    "table/desk",
+    "wood and metal",
+    ""
+   ]
+  ]
+ },
+ "f0012031": {
+  "s": [
+   [
+    140,
+    0,
+    309,
+    794,
+    "ANDING EMATICS CLASS XII Volume I M L AGGARWAL",
+    "",
+    "f"
+   ],
+   [
+    297,
+    0,
+    473,
+    654,
+    "RODUCTION TO GORITHMS THIRD EDITION",
+    "",
+    "f"
+   ],
+   [
+    455,
+    0,
+    505,
+    627,
+    "NE PETER THIEL",
+    "",
+    "f"
+   ],
+   [
+    333,
+    0,
+    542,
+    704,
+    "ISC Class XII",
+    "",
+    "f"
+   ],
+   [
+    360,
+    0,
+    637,
+    794,
+    "RSTANDING THEMATICS CLASS XII Volume II M L AGGARWAL AVICHAL PUBLISHING COMPANY",
+    "AVICHAL PUBLISHING COMPANY",
+    "f"
+   ]
+  ],
+  "i": [
+   [
+    271,
+    0,
+    987,
+    1000,
+    "furniture",
+    "table or desk",
+    "wood",
+    ""
+   ],
+   [
+    731,
+    703,
+    927,
+    1000,
+    "furniture",
+    "chair seat and legs",
+    "wood",
+    ""
+   ],
+   [
+    8,
+    272,
+    145,
+    373,
+    "other",
+    "spray bottle or can",
+    "plastic",
+    ""
+   ],
+   [
+    74,
+    514,
+    143,
+    607,
+    "other",
+    "shaver or bottle",
+    "plastic",
+    ""
+   ],
+   [
+    95,
+    419,
+    144,
+    505,
+    "other",
+    "pink bottle",
+    "plastic",
+    ""
+   ]
+  ]
+ }
+}

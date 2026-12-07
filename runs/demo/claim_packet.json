@@ -1,0 +1,1375 @@
+{
+ "sweep": {
+  "id": "9aa468964a06413b9e8386c3e2224a2d",
+  "captured_at": "2026-12-07T16:03:19.544002+00:00",
+  "device": "Python/3.12 websockets/17.4",
+  "duration_s": 20.046,
+  "country": "IN",
+  "currency": "INR",
+  "second_country": "US",
+  "second_currency": "USD"
+ },
+ "room": {
+  "length_m": 0,
+  "width_m": 0,
+  "height_m": 0,
+  "floor_area_m2": 0,
+  "wall_area_m2": 0,
+  "shelved_wall_area_m2": 0,
+  "scale_method": "",
+  "confidence": 0,
+  "shape_method": ""
+ },
+ "books": [
+  {
+   "id": "b001",
+   "shelf": "Ff0005734",
+   "position": 1,
+   "frame_ref": "frames/f0005734.jpg",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "edition": "",
+   "isbn": "",
+   "spine_height_cm": 0,
+   "spine_thickness_cm": 0,
+   "id_confidence": 0.0,
+   "replacement_cost": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "converted": false
+   },
+   "used_value": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "condition_assumed": ""
+   },
+   "spine_text": "",
+   "publisher": "",
+   "dims_method": "",
+   "orientation": "flat",
+   "catalog_url": ""
+  },
+  {
+   "id": "b002",
+   "shelf": "Ff0005734",
+   "position": 2,
+   "frame_ref": "frames/f0005734.jpg",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "edition": "",
+   "isbn": "",
+   "spine_height_cm": 0,
+   "spine_thickness_cm": 0,
+   "id_confidence": 0.0,
+   "replacement_cost": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "converted": false
+   },
+   "used_value": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "condition_assumed": ""
+   },
+   "spine_text": "",
+   "publisher": "",
+   "dims_method": "",
+   "orientation": "flat",
+   "catalog_url": ""
+  },
+  {
+   "id": "b003",
+   "shelf": "Ff0007359",
+   "position": 1,
+   "frame_ref": "frames/f0007359.jpg",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "edition": "",
+   "isbn": "",
+   "spine_height_cm": 0,
+   "spine_thickness_cm": 0,
+   "id_confidence": 0.74,
+   "replacement_cost": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "converted": false
+   },
+   "used_value": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "condition_assumed": ""
+   },
+   "spine_text": "Classmate",
+   "publisher": "",
+   "dims_method": "",
+   "orientation": "flat",
+   "catalog_url": ""
+  },
+  {
+   "id": "b004",
+   "shelf": "Ff0010390",
+   "position": 1,
+   "frame_ref": "frames/f0010390.jpg",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "edition": "",
+   "isbn": "",
+   "spine_height_cm": 0,
+   "spine_thickness_cm": 0,
+   "id_confidence": 0.03,
+   "replacement_cost": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "converted": false
+   },
+   "used_value": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "condition_assumed": ""
+   },
+   "spine_text": "UNDERSTANDING ISC MATHEMATICS CLASS XII Two Volumes) II AGGARWAL",
+   "publisher": "",
+   "dims_method": "",
+   "orientation": "flat",
+   "catalog_url": ""
+  },
+  {
+   "id": "b005",
+   "shelf": "Ff0010390",
+   "position": 2,
+   "frame_ref": "frames/f0010390.jpg",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "edition": "",
+   "isbn": "",
+   "spine_height_cm": 0,
+   "spine_thickness_cm": 0,
+   "id_confidence": 0.72,
+   "replacement_cost": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "converted": false
+   },
+   "used_value": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "condition_assumed": ""
+   },
+   "spine_text": "UNDERSTANDING ISC MATHEMATICS CLASS XII",
+   "publisher": "",
+   "dims_method": "",
+   "orientation": "flat",
+   "catalog_url": ""
+  },
+  {
+   "id": "b006",
+   "shelf": "Ff0010390",
+   "position": 3,
+   "frame_ref": "frames/f0010390.jpg",
+   "status": "identified",
+   "title": "Introduction to Algorithms",
+   "author": "Thomas H. Cormen, Charles E. Leiserson",
+   "edition": "Brand: PHI Learning Feb 02, 2010",
+   "isbn": "9788120340077",
+   "spine_height_cm": 0,
+   "spine_thickness_cm": 0,
+   "id_confidence": 0.79,
+   "replacement_cost": {
+    "amount": 1363.0,
+    "source": "flipkart.com via web search (IN)",
+    "url": "https://www.flipkart.com/introduction-to-algorithms/p/itmfd9j7fmzzm4bb?pid=9780262033848&hl_lid=",
+    "retrieved_at": "2026-12-07T16:05:02+00:00",
+    "converted": false,
+    "condition_assumed": "new"
+   },
+   "used_value": {
+    "amount": 1414.88,
+    "source": "amazon.com via web search (IN)",
+    "url": "https://www.amazon.com/exec/obidos/ASIN/0262032937/qid=1119172181/sr=2-1/ref=pd_bbs_b_2_1/103-0683174-9852652",
+    "retrieved_at": "2026-12-07T16:05:11+00:00",
+    "converted": false,
+    "condition_assumed": "used"
+   },
+   "spine_text": "CORMEN LEISERSON RIVEST STEIN INTRODUCTION TO ALGORITHMS THIRD",
+   "publisher": "Brand: PHI Learning",
+   "dims_method": "",
+   "orientation": "flat",
+   "catalog_url": "https://openlibrary.org/works/OL4781294W",
+   "prices_second_country": {
+    "country": "US",
+    "currency": "USD",
+    "replacement_cost": {
+     "amount": 0,
+     "source": "",
+     "url": "",
+     "retrieved_at": "",
+     "converted": false,
+     "condition_assumed": "new"
+    },
+    "used_value": {
+     "amount": 47.2,
+     "source": "abebooks.com via web search (US)",
+     "url": "https://www.abebooks.com/Introduction-Algorithms-Third-Edition-International-Thomas/32512985508/bd",
+     "retrieved_at": "2026-12-07T16:05:55+00:00",
+     "converted": false,
+     "condition_assumed": "used"
+    }
+   }
+  },
+  {
+   "id": "b007",
+   "shelf": "Ff0010390",
+   "position": 4,
+   "frame_ref": "frames/f0010390.jpg",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "edition": "",
+   "isbn": "",
+   "spine_height_cm": 0,
+   "spine_thickness_cm": 0,
+   "id_confidence": 0.45,
+   "replacement_cost": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "converted": false
+   },
+   "used_value": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "condition_assumed": ""
+   },
+   "spine_text": "TOTAL ENGLISH ISC Class XII",
+   "publisher": "",
+   "dims_method": "",
+   "orientation": "flat",
+   "catalog_url": ""
+  },
+  {
+   "id": "b008",
+   "shelf": "Ff0010390",
+   "position": 5,
+   "frame_ref": "frames/f0010390.jpg",
+   "status": "identified",
+   "title": "Zero to One",
+   "author": "Peter A. Thiel, Blake Masters",
+   "edition": "",
+   "isbn": "",
+   "spine_height_cm": 0,
+   "spine_thickness_cm": 0,
+   "id_confidence": 0.84,
+   "replacement_cost": {
+    "amount": 252.0,
+    "source": "amazon.in via web search (IN)",
+    "url": "https://www.amazon.in/Zero-One-PETER-THIEL/dp/B0HKNVY2XD",
+    "retrieved_at": "2026-12-07T14:37:55+00:00",
+    "converted": false,
+    "condition_assumed": "new"
+   },
+   "used_value": {
+    "amount": 320.0,
+    "source": "bookchor.com via web search (IN)",
+    "url": "https://www.bookchor.com/book/9780753555194/zero-to-one",
+    "retrieved_at": "2026-12-07T14:46:28+00:00",
+    "converted": false,
+    "condition_assumed": "used"
+   },
+   "spine_text": "ZERO TO ONE PETER THIEL",
+   "publisher": "",
+   "dims_method": "",
+   "orientation": "flat",
+   "catalog_url": "https://openlibrary.org/works/OL17078706W",
+   "prices_second_country": {
+    "country": "US",
+    "currency": "USD",
+    "replacement_cost": {
+     "amount": 16.99,
+     "source": "amazon.com via web search (US)",
+     "url": "https://www.amazon.com/Zero-Peter-Thiel-Blake-Masters/dp/B0B7NTZR3D",
+     "retrieved_at": "2026-12-07T14:38:04+00:00",
+     "converted": false,
+     "condition_assumed": "new"
+    },
+    "used_value": {
+     "amount": 8.99,
+     "source": "abebooks.com via web search (US)",
+     "url": "https://www.abebooks.com/9780753555200/Zero-Masters-Blake-Thiel-Peter-0753555204/plp",
+     "retrieved_at": "2026-12-07T14:46:37+00:00",
+     "converted": false,
+     "condition_assumed": "used"
+    }
+   }
+  },
+  {
+   "id": "b009",
+   "shelf": "Ff0012031",
+   "position": 1,
+   "frame_ref": "frames/f0012031.jpg",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "edition": "",
+   "isbn": "",
+   "spine_height_cm": 0,
+   "spine_thickness_cm": 0,
+   "id_confidence": 0.0,
+   "replacement_cost": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "converted": false
+   },
+   "used_value": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "condition_assumed": ""
+   },
+   "spine_text": "ANDING EMATICS CLASS XII Volume I M L AGGARWAL",
+   "publisher": "",
+   "dims_method": "",
+   "orientation": "flat",
+   "catalog_url": ""
+  },
+  {
+   "id": "b010",
+   "shelf": "Ff0012031",
+   "position": 2,
+   "frame_ref": "frames/f0012031.jpg",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "edition": "",
+   "isbn": "",
+   "spine_height_cm": 0,
+   "spine_thickness_cm": 0,
+   "id_confidence": 0.3,
+   "replacement_cost": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "converted": false
+   },
+   "used_value": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "condition_assumed": ""
+   },
+   "spine_text": "NE PETER THIEL",
+   "publisher": "",
+   "dims_method": "",
+   "orientation": "flat",
+   "catalog_url": ""
+  },
+  {
+   "id": "b011",
+   "shelf": "Ff0012031",
+   "position": 3,
+   "frame_ref": "frames/f0012031.jpg",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "edition": "",
+   "isbn": "",
+   "spine_height_cm": 0,
+   "spine_thickness_cm": 0,
+   "id_confidence": 0.0,
+   "replacement_cost": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "converted": false
+   },
+   "used_value": {
+    "amount": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": "",
+    "condition_assumed": ""
+   },
+   "spine_text": "RSTANDING THEMATICS CLASS XII Volume II M L AGGARWAL AVICHAL PUBLISHING COMPANY",
+   "publisher": "",
+   "dims_method": "",
+   "orientation": "flat",
+   "catalog_url": ""
+  }
+ ],
+ "items": [
+  {
+   "id": "i001",
+   "category": "decor",
+   "description": "water bottle",
+   "brand_model": "",
+   "frame_ref": "frames/f0010390.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 1.0,
+   "sightings": 3,
+   "material": "metal",
+   "dims_method": ""
+  },
+  {
+   "id": "i002",
+   "category": "electronics",
+   "description": "laptop computer",
+   "brand_model": "",
+   "frame_ref": "frames/f0010390.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 11920.0,
+    "high": 61950.0,
+    "source": "7 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.tradeindia.com/products/lenovo-thinkpad-laptops-8341088.html",
+    "url_high": "https://www.tradeindia.com/products/gray-color-hp-laptop-7859113.html",
+    "retrieved_at": "2026-12-07T16:05:00+00:00"
+   },
+   "confidence": 1.0,
+   "sightings": 4,
+   "material": "plastic/metal",
+   "dims_method": ""
+  },
+  {
+   "id": "i003",
+   "category": "furniture",
+   "description": "wooden desk/table",
+   "brand_model": "",
+   "frame_ref": "frames/f0010390.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 1.0,
+   "sightings": 5,
+   "material": "wood",
+   "dims_method": ""
+  },
+  {
+   "id": "i004",
+   "category": "other",
+   "description": "stainless steel tumbler cup",
+   "brand_model": "",
+   "frame_ref": "frames/f0007687.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 1065.25,
+    "high": 1841.75,
+    "source": "2 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.flipkart.com/q/stanley-cups",
+    "url_high": "https://www.etsy.com/in-en/listing/799817106/hand-painted-stainless-steel-tumbler-cup",
+    "retrieved_at": "2026-12-07T16:04:58+00:00"
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "metal",
+   "dims_method": ""
+  },
+  {
+   "id": "i005",
+   "category": "other",
+   "description": "book corner or notebook",
+   "brand_model": "",
+   "frame_ref": "frames/f0007687.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 46.23,
+    "high": 160.0,
+    "source": "6 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.tradeindia.com/products/single-line-rectangular-shape-paper-material-172-pages-classmate-notebook-8011640.html",
+    "url_high": "https://www.tradeindia.com/manufacturers/soft-cover-notebook.html",
+    "retrieved_at": "2026-12-07T16:05:07+00:00"
+   },
+   "confidence": 0.67,
+   "sightings": 2,
+   "material": "paper",
+   "dims_method": ""
+  },
+  {
+   "id": "i006",
+   "category": "other",
+   "description": "spray bottle or container",
+   "brand_model": "",
+   "frame_ref": "frames/f0011390.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 1.0,
+   "sightings": 5,
+   "material": "plastic",
+   "dims_method": ""
+  },
+  {
+   "id": "i007",
+   "category": "decor",
+   "description": "metal cup or tumbler",
+   "brand_model": "",
+   "frame_ref": "frames/f0007359.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "metal",
+   "dims_method": ""
+  },
+  {
+   "id": "i008",
+   "category": "furniture",
+   "description": "desk / tabletop surface",
+   "brand_model": "",
+   "frame_ref": "frames/f0007359.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "wood",
+   "dims_method": ""
+  },
+  {
+   "id": "i009",
+   "category": "furniture",
+   "description": "chair seat and legs",
+   "brand_model": "",
+   "frame_ref": "frames/f0012031.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "wood",
+   "dims_method": ""
+  },
+  {
+   "id": "i010",
+   "category": "other",
+   "description": "marble tiled floor",
+   "brand_model": "",
+   "frame_ref": "frames/f0000000.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "stone",
+   "dims_method": ""
+  },
+  {
+   "id": "i011",
+   "category": "furniture",
+   "description": "large metal wardrobe almirah with mirror",
+   "brand_model": "",
+   "frame_ref": "frames/f0001687.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "metal",
+   "dims_method": ""
+  },
+  {
+   "id": "i012",
+   "category": "other",
+   "description": "yellow clothes hanger hanging on wardrobe handle",
+   "brand_model": "",
+   "frame_ref": "frames/f0001687.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "plastic",
+   "dims_method": ""
+  },
+  {
+   "id": "i013",
+   "category": "other",
+   "description": "purple cardboard box on top of wardrobe",
+   "brand_model": "",
+   "frame_ref": "frames/f0001687.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 12.25,
+    "high": 175.0,
+    "source": "4 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://m.justdial.com/jdmart/Mumbai/Purple-Mailer-Boxes/jdm-1010807-ent-6-24216522",
+    "url_high": "https://www.tradeindia.com/products/durable-quality-purple-cardboard-paper-gifts-box-with-lids-and-ribbons-7781027.html",
+    "retrieved_at": "2026-12-07T16:05:22+00:00"
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "cardboard",
+   "dims_method": ""
+  },
+  {
+   "id": "i014",
+   "category": "art",
+   "description": "document or poster pasted on wardrobe door",
+   "brand_model": "",
+   "frame_ref": "frames/f0001687.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "needs_appraisal",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "paper",
+   "dims_method": ""
+  },
+  {
+   "id": "i015",
+   "category": "other",
+   "description": "pile of folded clothes",
+   "brand_model": "",
+   "frame_ref": "frames/f0001687.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "fabric",
+   "dims_method": ""
+  },
+  {
+   "id": "i016",
+   "category": "other",
+   "description": "clothes piled in basket or chair",
+   "brand_model": "",
+   "frame_ref": "frames/f0001687.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "fabric",
+   "dims_method": ""
+  },
+  {
+   "id": "i017",
+   "category": "art",
+   "description": "framed portrait photograph",
+   "brand_model": "",
+   "frame_ref": "frames/f0003031.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "needs_appraisal",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "paper, glass, wood",
+   "dims_method": ""
+  },
+  {
+   "id": "i018",
+   "category": "art",
+   "description": "framed picture artwork",
+   "brand_model": "",
+   "frame_ref": "frames/f0003031.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "needs_appraisal",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "canvas/paper, frame",
+   "dims_method": ""
+  },
+  {
+   "id": "i019",
+   "category": "furniture",
+   "description": "pillow with patterned pillowcase",
+   "brand_model": "",
+   "frame_ref": "frames/f0003031.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 1770.0,
+    "high": 2125.0,
+    "source": "5 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.etsy.com/in-en/market/fabric_shams_house",
+    "url_high": "https://www.etsy.com/in-en/market/pillow_covers",
+    "retrieved_at": "2026-12-07T16:05:28+00:00"
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "fabric",
+   "dims_method": ""
+  },
+  {
+   "id": "i020",
+   "category": "furniture",
+   "description": "pillow behind main pillow",
+   "brand_model": "",
+   "frame_ref": "frames/f0003031.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "fabric",
+   "dims_method": ""
+  },
+  {
+   "id": "i021",
+   "category": "furniture",
+   "description": "folded patterned blanket/quilt",
+   "brand_model": "",
+   "frame_ref": "frames/f0003031.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "fabric",
+   "dims_method": ""
+  },
+  {
+   "id": "i022",
+   "category": "furniture",
+   "description": "bed mattress with patterned bedsheet",
+   "brand_model": "",
+   "frame_ref": "frames/f0003031.jpg",
+   "dimensions_cm": {
+    "w": 0,
+    "h": 0,
+    "d": 0
+   },
+   "status": "range",
+   "replacement_cost": {
+    "low": 724.5,
+    "high": 4250.0,
+    "source": "7 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.amazon.in/Mattresses-%E2%82%B9500-%E2%82%B91-000-Box-Springs/s?rh=n:5689377031,p_36:3444811031",
+    "url_high": "https://www.tradeindia.com/saharanpur/printed-mattress-city-215858.html",
+    "retrieved_at": "2026-12-07T16:05:30+00:00"
+   },
+   "confidence": 0.33,
+   "sightings": 1,
+   "material": "fabric",
+   "dims_method": ""
+  }
+ ],
+ "totals": {
+  "book_count": 11,
+  "books_identified": 2,
+  "books_unidentified": 9,
+  "shelf_run_m": 0.0,
+  "books_replacement_cost": 1615.0,
+  "books_used_value": 1734.88,
+  "items_replacement_cost_low": 15538.23,
+  "items_replacement_cost_high": 70501.75,
+  "excluded_from_totals": 25,
+  "currency": "INR"
+ },
+ "review_queue": [
+  {
+   "ref_id": "b001",
+   "reason": "spine unreadable, logged without a title",
+   "severity": "low"
+  },
+  {
+   "ref_id": "b001",
+   "reason": "no metric scale for this spine, dimensions unknown",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "b002",
+   "reason": "spine unreadable, logged without a title",
+   "severity": "low"
+  },
+  {
+   "ref_id": "b002",
+   "reason": "no metric scale for this spine, dimensions unknown",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "b003",
+   "reason": "spine text 'Classmate' did not match the catalogue well enough (confidence 0.74)",
+   "severity": "low"
+  },
+  {
+   "ref_id": "b003",
+   "reason": "no metric scale for this spine, dimensions unknown",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "b004",
+   "reason": "spine text 'UNDERSTANDING ISC MATHEMATICS CLASS XII Two Volumes) II AGGARWAL' did not match the catalogue well enough (confidence 0.03)",
+   "severity": "low"
+  },
+  {
+   "ref_id": "b004",
+   "reason": "no metric scale for this spine, dimensions unknown",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "b005",
+   "reason": "spine text 'UNDERSTANDING ISC MATHEMATICS CLASS XII' did not match the catalogue well enough (confidence 0.72)",
+   "severity": "low"
+  },
+  {
+   "ref_id": "b005",
+   "reason": "no metric scale for this spine, dimensions unknown",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "b006",
+   "reason": "used value 1414.88 is above the new price 1363.0: different sellers or editions, check both links",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "b006",
+   "reason": "no metric scale for this spine, dimensions unknown",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "b007",
+   "reason": "spine text 'TOTAL ENGLISH ISC Class XII' did not match the catalogue well enough (confidence 0.45)",
+   "severity": "low"
+  },
+  {
+   "ref_id": "b007",
+   "reason": "no metric scale for this spine, dimensions unknown",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "b008",
+   "reason": "used value 320.0 is above the new price 252.0: different sellers or editions, check both links",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "b008",
+   "reason": "no metric scale for this spine, dimensions unknown",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "b009",
+   "reason": "spine text 'ANDING EMATICS CLASS XII Volume I M L AGGARWAL' did not match the catalogue well enough (confidence 0.0)",
+   "severity": "low"
+  },
+  {
+   "ref_id": "b009",
+   "reason": "no metric scale for this spine, dimensions unknown",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "b010",
+   "reason": "spine text 'NE PETER THIEL' did not match the catalogue well enough (confidence 0.3)",
+   "severity": "low"
+  },
+  {
+   "ref_id": "b010",
+   "reason": "no metric scale for this spine, dimensions unknown",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "b011",
+   "reason": "catalogue lookup failed (network), re-run identify for this line",
+   "severity": "high"
+  },
+  {
+   "ref_id": "b011",
+   "reason": "no metric scale for this spine, dimensions unknown",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i001",
+   "reason": "no matching local listing found, excluded from totals",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i001",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i002",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i003",
+   "reason": "no matching local listing found, excluded from totals",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i003",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i004",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i005",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i006",
+   "reason": "no matching local listing found, excluded from totals",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i006",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i007",
+   "reason": "no matching local listing found, excluded from totals",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i007",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i008",
+   "reason": "no matching local listing found, excluded from totals",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i008",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i009",
+   "reason": "no matching local listing found, excluded from totals",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i009",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i010",
+   "reason": "no matching local listing found, excluded from totals",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i010",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i011",
+   "reason": "no matching local listing found, excluded from totals",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i011",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i012",
+   "reason": "no matching local listing found, excluded from totals",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i012",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i013",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i014",
+   "reason": "art defaults to appraisal unless the policyholder says it is a print",
+   "severity": "high"
+  },
+  {
+   "ref_id": "i014",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i015",
+   "reason": "no matching local listing found, excluded from totals",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i015",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i016",
+   "reason": "no matching local listing found, excluded from totals",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i016",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i017",
+   "reason": "art defaults to appraisal unless the policyholder says it is a print",
+   "severity": "high"
+  },
+  {
+   "ref_id": "i017",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i018",
+   "reason": "art defaults to appraisal unless the policyholder says it is a print",
+   "severity": "high"
+  },
+  {
+   "ref_id": "i018",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i019",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i020",
+   "reason": "no matching local listing found, excluded from totals",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i020",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i021",
+   "reason": "no matching local listing found, excluded from totals",
+   "severity": "medium"
+  },
+  {
+   "ref_id": "i021",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "i022",
+   "reason": "no metric scale for this item, dimensions unknown",
+   "severity": "low"
+  },
+  {
+   "ref_id": "room",
+   "reason": "No ARCore depth in this sweep, so the room has no metric scale. Room size left empty for a tape measure.",
+   "severity": "high"
+  }
+ ],
+ "meta": {
+  "corrections": [],
+  "excluded_by_policyholder": {
+   "books": 0,
+   "items": 0
+  },
+  "ledger": {
+   "stages": [
+    {
+     "stage": "select",
+     "ms": 9,
+     "usd": 0.0,
+     "calls": 0,
+     "searches": 0,
+     "in_tokens": 0,
+     "out_tokens": 0,
+     "model": ""
+    },
+    {
+     "stage": "vision",
+     "ms": 7287,
+     "usd": 0.016805,
+     "calls": 9,
+     "searches": 0,
+     "in_tokens": 12807,
+     "out_tokens": 1920,
+     "model": "google/gemini-3.8-flash"
+    },
+    {
+     "stage": "measure",
+     "ms": 6,
+     "usd": 0.0,
+     "calls": 0,
+     "searches": 0,
+     "in_tokens": 0,
+     "out_tokens": 0,
+     "model": ""
+    },
+    {
+     "stage": "room",
+     "ms": 0,
+     "usd": 0.0,
+     "calls": 0,
+     "searches": 0,
+     "in_tokens": 0,
+     "out_tokens": 0,
+     "model": ""
+    },
+    {
+     "stage": "identify",
+     "ms": 64686,
+     "usd": 5.3e-05,
+     "calls": 17,
+     "searches": 0,
+     "in_tokens": 0,
+     "out_tokens": 0,
+     "model": "",
+     "jev_calls": 3
+    },
+    {
+     "stage": "price",
+     "ms": 63839,
+     "usd": 0.309748,
+     "calls": 23,
+     "searches": 23,
+     "in_tokens": 0,
+     "out_tokens": 0,
+     "model": "",
+     "jev_calls": 14
+    },
+    {
+     "stage": "packet",
+     "ms": 72,
+     "usd": 0.0,
+     "calls": 0,
+     "searches": 0,
+     "in_tokens": 0,
+     "out_tokens": 0,
+     "model": ""
+    }
+   ],
+   "total_ms": 135899,
+   "total_usd": 0.326606,
+   "total_searches": 23,
+   "unpriced_calls": 0
+  },
+  "packet_ready_s": 136.3
+ }
+}

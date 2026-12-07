@@ -1,0 +1,290 @@
+{
+ "books": [
+  {
+   "id": "b001",
+   "shelf": "Ff0005734",
+   "position": 1,
+   "frame_ref": "frames/f0005734.jpg",
+   "frames": [
+    "f0005734"
+   ],
+   "box_px": [
+    199.8,
+    835.2,
+    743.0,
+    1499.5
+   ],
+   "spine_text": "",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": false,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b002",
+   "shelf": "Ff0005734",
+   "position": 2,
+   "frame_ref": "frames/f0005734.jpg",
+   "frames": [
+    "f0005734"
+   ],
+   "box_px": [
+    292.7,
+    873.6,
+    745.2,
+    1418.9
+   ],
+   "spine_text": "",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": false,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b003",
+   "shelf": "Ff0007359",
+   "position": 1,
+   "frame_ref": "frames/f0007359.jpg",
+   "frames": [
+    "f0007359"
+   ],
+   "box_px": [
+    462.2,
+    0.0,
+    666.4,
+    270.7
+   ],
+   "spine_text": "Classmate",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b004",
+   "shelf": "Ff0010390",
+   "position": 1,
+   "frame_ref": "frames/f0010390.jpg",
+   "frames": [
+    "f0010390",
+    "f0007687",
+    "f0007687",
+    "f0011390",
+    "f0011390",
+    "f0007359",
+    "f0007359",
+    "f0012031",
+    "f0005734",
+    "f0005734"
+   ],
+   "box_px": [
+    0.0,
+    318.7,
+    1080.0,
+    620.2
+   ],
+   "spine_text": "UNDERSTANDING ISC MATHEMATICS CLASS XII Two Volumes) II AGGARWAL",
+   "publisher_text": "APC BOOKS",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b005",
+   "shelf": "Ff0010390",
+   "position": 2,
+   "frame_ref": "frames/f0010390.jpg",
+   "frames": [
+    "f0010390"
+   ],
+   "box_px": [
+    71.3,
+    946.6,
+    1080.0,
+    1297.9
+   ],
+   "spine_text": "UNDERSTANDING ISC MATHEMATICS CLASS XII",
+   "publisher_text": "APC BOOKS",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b006",
+   "shelf": "Ff0010390",
+   "position": 3,
+   "frame_ref": "frames/f0010390.jpg",
+   "frames": [
+    "f0010390",
+    "f0007687",
+    "f0011390",
+    "f0007359",
+    "f0012031"
+   ],
+   "box_px": [
+    126.4,
+    608.6,
+    1080.0,
+    950.4
+   ],
+   "spine_text": "CORMEN LEISERSON RIVEST STEIN INTRODUCTION TO ALGORITHMS THIRD",
+   "publisher_text": "PHI",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b007",
+   "shelf": "Ff0010390",
+   "position": 4,
+   "frame_ref": "frames/f0010390.jpg",
+   "frames": [
+    "f0010390",
+    "f0007687",
+    "f0011390",
+    "f0007359"
+   ],
+   "box_px": [
+    153.4,
+    948.5,
+    1080.0,
+    1098.2
+   ],
+   "spine_text": "TOTAL ENGLISH ISC Class XII",
+   "publisher_text": "AVICHAL PUBLISHING CO.",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b008",
+   "shelf": "Ff0010390",
+   "position": 5,
+   "frame_ref": "frames/f0010390.jpg",
+   "frames": [
+    "f0010390",
+    "f0007687",
+    "f0011390",
+    "f0007359"
+   ],
+   "box_px": [
+    192.2,
+    915.8,
+    1080.0,
+    1019.5
+   ],
+   "spine_text": "ZERO TO ONE PETER THIEL",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b009",
+   "shelf": "Ff0012031",
+   "position": 1,
+   "frame_ref": "frames/f0012031.jpg",
+   "frames": [
+    "f0012031"
+   ],
+   "box_px": [
+    0.0,
+    268.8,
+    857.5,
+    593.3
+   ],
+   "spine_text": "ANDING EMATICS CLASS XII Volume I M L AGGARWAL",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b010",
+   "shelf": "Ff0012031",
+   "position": 2,
+   "frame_ref": "frames/f0012031.jpg",
+   "frames": [
+    "f0012031"
+   ],
+   "box_px": [
+    0.0,
+    873.6,
+    677.2,
+    969.6
+   ],
+   "spine_text": "NE PETER THIEL",
+   "publisher_text": "",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  },
+  {
+   "id": "b011",
+   "shelf": "Ff0012031",
+   "position": 3,
+   "frame_ref": "frames/f0012031.jpg",
+   "frames": [
+    "f0012031"
+   ],
+   "box_px": [
+    0.0,
+    691.2,
+    857.5,
+    1223.0
+   ],
+   "spine_text": "RSTANDING THEMATICS CLASS XII Volume II M L AGGARWAL AVICHAL PUBLISHING COMPANY",
+   "publisher_text": "AVICHAL PUBLISHING COMPANY",
+   "orientation": "flat",
+   "legible": true,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "world": null,
+   "dims_rejected": ""
+  }
+ ],
+ "shelf_run_m": 0.0,
+ "units": [],
+ "unread_frames": []
+}

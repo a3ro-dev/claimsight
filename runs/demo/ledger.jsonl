@@ -1,0 +1,7 @@
+{"stage": "select", "ms": 9, "usd": 0.0, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": ""}
+{"stage": "vision", "ms": 7287, "usd": 0.016805, "calls": 9, "searches": 0, "in_tokens": 12807, "out_tokens": 1920, "model": "google/gemini-3.8-flash"}
+{"stage": "measure", "ms": 6, "usd": 0.0, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": ""}
+{"stage": "room", "ms": 0, "usd": 0.0, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": ""}
+{"stage": "identify", "ms": 64686, "usd": 5.3e-05, "calls": 17, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": "", "jev_calls": 3}
+{"stage": "price", "ms": 63839, "usd": 0.309748, "calls": 23, "searches": 23, "in_tokens": 0, "out_tokens": 0, "model": "", "jev_calls": 14}
+{"stage": "packet", "ms": 72, "usd": 0.0, "calls": 0, "searches": 0, "in_tokens": 0, "out_tokens": 0, "model": ""}

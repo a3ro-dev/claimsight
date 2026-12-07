@@ -1,0 +1,400 @@
+{
+ "items": [
+  {
+   "id": "i001",
+   "category": "decor",
+   "description": "water bottle",
+   "material": "metal",
+   "brand_model": "",
+   "box_px": [
+    487.1,
+    0.0,
+    693.4,
+    345.6
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 3,
+   "frame_ref": "frames/f0010390.jpg"
+  },
+  {
+   "id": "i002",
+   "category": "electronics",
+   "description": "laptop computer",
+   "material": "plastic/metal",
+   "brand_model": "",
+   "box_px": [
+    0.0,
+    0.0,
+    433.1,
+    708.5
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 4,
+   "frame_ref": "frames/f0010390.jpg"
+  },
+  {
+   "id": "i003",
+   "category": "furniture",
+   "description": "wooden desk/table",
+   "material": "wood",
+   "brand_model": "",
+   "box_px": [
+    0.0,
+    710.4,
+    1080.0,
+    1526.4
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 5,
+   "frame_ref": "frames/f0010390.jpg"
+  },
+  {
+   "id": "i004",
+   "category": "other",
+   "description": "stainless steel tumbler cup",
+   "material": "metal",
+   "brand_model": "",
+   "box_px": [
+    562.7,
+    1455.4,
+    871.6,
+    1678.1
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0007687.jpg"
+  },
+  {
+   "id": "i005",
+   "category": "other",
+   "description": "book corner or notebook",
+   "material": "paper",
+   "brand_model": "",
+   "box_px": [
+    500.0,
+    0.0,
+    645.8,
+    174.7
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 2,
+   "frame_ref": "frames/f0007687.jpg"
+  },
+  {
+   "id": "i006",
+   "category": "other",
+   "description": "spray bottle or container",
+   "material": "plastic",
+   "brand_model": "",
+   "box_px": [
+    446.0,
+    161.3,
+    548.6,
+    416.6
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 5,
+   "frame_ref": "frames/f0011390.jpg"
+  },
+  {
+   "id": "i007",
+   "category": "decor",
+   "description": "metal cup or tumbler",
+   "material": "metal",
+   "brand_model": "",
+   "box_px": [
+    515.2,
+    1536.0,
+    834.8,
+    1789.4
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0007359.jpg"
+  },
+  {
+   "id": "i008",
+   "category": "furniture",
+   "description": "desk / tabletop surface",
+   "material": "wood",
+   "brand_model": "",
+   "box_px": [
+    57.2,
+    0.0,
+    693.4,
+    1920.0
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0007359.jpg"
+  },
+  {
+   "id": "i009",
+   "category": "furniture",
+   "description": "chair seat and legs",
+   "material": "wood",
+   "brand_model": "",
+   "box_px": [
+    759.2,
+    1403.5,
+    1080.0,
+    1779.8
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0012031.jpg"
+  },
+  {
+   "id": "i010",
+   "category": "other",
+   "description": "marble tiled floor",
+   "material": "stone",
+   "brand_model": "",
+   "box_px": [
+    0.0,
+    0.0,
+    1080.0,
+    1920.0
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0000000.jpg"
+  },
+  {
+   "id": "i011",
+   "category": "furniture",
+   "description": "large metal wardrobe almirah with mirror",
+   "material": "metal",
+   "brand_model": "",
+   "box_px": [
+    163.1,
+    232.3,
+    992.5,
+    1843.2
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0001687.jpg"
+  },
+  {
+   "id": "i012",
+   "category": "other",
+   "description": "yellow clothes hanger hanging on wardrobe handle",
+   "material": "plastic",
+   "brand_model": "",
+   "box_px": [
+    361.8,
+    1246.1,
+    736.6,
+    1422.7
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0001687.jpg"
+  },
+  {
+   "id": "i013",
+   "category": "other",
+   "description": "purple cardboard box on top of wardrobe",
+   "material": "cardboard",
+   "brand_model": "",
+   "box_px": [
+    546.5,
+    92.2,
+    859.7,
+    286.1
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0001687.jpg"
+  },
+  {
+   "id": "i014",
+   "category": "art",
+   "description": "document or poster pasted on wardrobe door",
+   "material": "paper",
+   "brand_model": "",
+   "box_px": [
+    569.2,
+    591.4,
+    805.7,
+    975.4
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0001687.jpg"
+  },
+  {
+   "id": "i015",
+   "category": "other",
+   "description": "pile of folded clothes",
+   "material": "fabric",
+   "brand_model": "",
+   "box_px": [
+    0.0,
+    1378.6,
+    360.7,
+    1912.3
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0001687.jpg"
+  },
+  {
+   "id": "i016",
+   "category": "other",
+   "description": "clothes piled in basket or chair",
+   "material": "fabric",
+   "brand_model": "",
+   "box_px": [
+    560.5,
+    1455.4,
+    1073.5,
+    1914.2
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0001687.jpg"
+  },
+  {
+   "id": "i017",
+   "category": "art",
+   "description": "framed portrait photograph",
+   "material": "paper, glass, wood",
+   "brand_model": "",
+   "box_px": [
+    48.6,
+    0.0,
+    328.3,
+    361.0
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0003031.jpg"
+  },
+  {
+   "id": "i018",
+   "category": "art",
+   "description": "framed picture artwork",
+   "material": "canvas/paper, frame",
+   "brand_model": "",
+   "box_px": [
+    844.6,
+    0.0,
+    1080.0,
+    295.7
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0003031.jpg"
+  },
+  {
+   "id": "i019",
+   "category": "furniture",
+   "description": "pillow with patterned pillowcase",
+   "material": "fabric",
+   "brand_model": "",
+   "box_px": [
+    75.6,
+    1075.2,
+    804.6,
+    1507.2
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0003031.jpg"
+  },
+  {
+   "id": "i020",
+   "category": "furniture",
+   "description": "pillow behind main pillow",
+   "material": "fabric",
+   "brand_model": "",
+   "box_px": [
+    0.0,
+    1169.3,
+    580.0,
+    1526.4
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0003031.jpg"
+  },
+  {
+   "id": "i021",
+   "category": "furniture",
+   "description": "folded patterned blanket/quilt",
+   "material": "fabric",
+   "brand_model": "",
+   "box_px": [
+    0.0,
+    1382.4,
+    654.5,
+    1697.3
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0003031.jpg"
+  },
+  {
+   "id": "i022",
+   "category": "furniture",
+   "description": "bed mattress with patterned bedsheet",
+   "material": "fabric",
+   "brand_model": "",
+   "box_px": [
+    0.0,
+    1536.0,
+    1076.8,
+    1918.1
+   ],
+   "dimensions_cm": null,
+   "dims_method": null,
+   "world": null,
+   "sightings": 1,
+   "frame_ref": "frames/f0003031.jpg"
+  }
+ ]
+}

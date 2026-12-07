@@ -1,0 +1,12 @@
+{
+  "id": "9aa468964a06413b9e8386c3e2224a2d",
+  "captured_at": "2026-12-07T16:03:19.544002+00:00",
+  "device": "Python/3.12 websockets/17.4",
+  "duration_s": 20.046,
+  "country": "IN",
+  "currency": "INR",
+  "second_country": "US",
+  "second_currency": "USD",
+  "xr": false,
+  "sweep_ended_at": 1796659419.5831323
+}

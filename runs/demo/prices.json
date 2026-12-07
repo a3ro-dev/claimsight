@@ -1,0 +1,334 @@
+{
+ "books": {
+  "b006": {
+   "status_override": null,
+   "appraisal_reason": "",
+   "replacement_cost": {
+    "amount": 1363.0,
+    "source": "flipkart.com via web search (IN)",
+    "url": "https://www.flipkart.com/introduction-to-algorithms/p/itmfd9j7fmzzm4bb?pid=9780262033848&hl_lid=",
+    "retrieved_at": "2026-12-07T16:05:02+00:00",
+    "converted": false,
+    "condition_assumed": "new"
+   },
+   "used_value": {
+    "amount": 1414.88,
+    "source": "amazon.com via web search (IN)",
+    "url": "https://www.amazon.com/exec/obidos/ASIN/0262032937/qid=1119172181/sr=2-1/ref=pd_bbs_b_2_1/103-0683174-9852652",
+    "retrieved_at": "2026-12-07T16:05:11+00:00",
+    "converted": false,
+    "condition_assumed": "used"
+   },
+   "prices_second_country": {
+    "country": "US",
+    "currency": "USD",
+    "replacement_cost": {
+     "amount": 0,
+     "source": "",
+     "url": "",
+     "retrieved_at": "",
+     "converted": false,
+     "condition_assumed": "new"
+    },
+    "used_value": {
+     "amount": 47.2,
+     "source": "abebooks.com via web search (US)",
+     "url": "https://www.abebooks.com/Introduction-Algorithms-Third-Edition-International-Thomas/32512985508/bd",
+     "retrieved_at": "2026-12-07T16:05:55+00:00",
+     "converted": false,
+     "condition_assumed": "used"
+    }
+   }
+  },
+  "b008": {
+   "status_override": null,
+   "appraisal_reason": "",
+   "replacement_cost": {
+    "amount": 252.0,
+    "source": "amazon.in via web search (IN)",
+    "url": "https://www.amazon.in/Zero-One-PETER-THIEL/dp/B0HKNVY2XD",
+    "retrieved_at": "2026-12-07T14:37:55+00:00",
+    "converted": false,
+    "condition_assumed": "new"
+   },
+   "used_value": {
+    "amount": 320.0,
+    "source": "bookchor.com via web search (IN)",
+    "url": "https://www.bookchor.com/book/9780753555194/zero-to-one",
+    "retrieved_at": "2026-12-07T14:46:28+00:00",
+    "converted": false,
+    "condition_assumed": "used"
+   },
+   "prices_second_country": {
+    "country": "US",
+    "currency": "USD",
+    "replacement_cost": {
+     "amount": 16.99,
+     "source": "amazon.com via web search (US)",
+     "url": "https://www.amazon.com/Zero-Peter-Thiel-Blake-Masters/dp/B0B7NTZR3D",
+     "retrieved_at": "2026-12-07T14:38:04+00:00",
+     "converted": false,
+     "condition_assumed": "new"
+    },
+    "used_value": {
+     "amount": 8.99,
+     "source": "abebooks.com via web search (US)",
+     "url": "https://www.abebooks.com/9780753555200/Zero-Masters-Blake-Thiel-Peter-0753555204/plp",
+     "retrieved_at": "2026-12-07T14:46:37+00:00",
+     "converted": false,
+     "condition_assumed": "used"
+    }
+   }
+  }
+ },
+ "items": {
+  "i014": {
+   "status": "needs_appraisal",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "appraisal_reason": "art defaults to appraisal unless the policyholder says it is a print"
+  },
+  "i017": {
+   "status": "needs_appraisal",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "appraisal_reason": "art defaults to appraisal unless the policyholder says it is a print"
+  },
+  "i018": {
+   "status": "needs_appraisal",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "appraisal_reason": "art defaults to appraisal unless the policyholder says it is a print"
+  },
+  "i004": {
+   "status": "range",
+   "query": "metal stainless steel tumbler cup",
+   "replacement_cost": {
+    "low": 1065.25,
+    "high": 1841.75,
+    "source": "2 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.flipkart.com/q/stanley-cups",
+    "url_high": "https://www.etsy.com/in-en/listing/799817106/hand-painted-stainless-steel-tumbler-cup",
+    "retrieved_at": "2026-12-07T16:04:58+00:00"
+   }
+  },
+  "i002": {
+   "status": "range",
+   "query": "plastic/metal laptop computer",
+   "replacement_cost": {
+    "low": 11920.0,
+    "high": 61950.0,
+    "source": "7 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.tradeindia.com/products/lenovo-thinkpad-laptops-8341088.html",
+    "url_high": "https://www.tradeindia.com/products/gray-color-hp-laptop-7859113.html",
+    "retrieved_at": "2026-12-07T16:05:00+00:00"
+   }
+  },
+  "i001": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "metal water bottle"
+  },
+  "i003": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "wood wooden desk/table"
+  },
+  "i005": {
+   "status": "range",
+   "query": "paper book corner or notebook",
+   "replacement_cost": {
+    "low": 46.23,
+    "high": 160.0,
+    "source": "6 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.tradeindia.com/products/single-line-rectangular-shape-paper-material-172-pages-classmate-notebook-8011640.html",
+    "url_high": "https://www.tradeindia.com/manufacturers/soft-cover-notebook.html",
+    "retrieved_at": "2026-12-07T16:05:07+00:00"
+   }
+  },
+  "i006": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "plastic spray bottle or container"
+  },
+  "i007": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "metal metal cup or tumbler"
+  },
+  "i009": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "wood chair seat and legs"
+  },
+  "i008": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "wood desk / tabletop surface"
+  },
+  "i011": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "metal large metal wardrobe almirah"
+  },
+  "i015": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "fabric pile of folded clothes"
+  },
+  "i016": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "fabric clothes piled in basket"
+  },
+  "i010": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "stone marble tiled floor"
+  },
+  "i013": {
+   "status": "range",
+   "query": "cardboard purple cardboard box on",
+   "replacement_cost": {
+    "low": 12.25,
+    "high": 175.0,
+    "source": "4 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://m.justdial.com/jdmart/Mumbai/Purple-Mailer-Boxes/jdm-1010807-ent-6-24216522",
+    "url_high": "https://www.tradeindia.com/products/durable-quality-purple-cardboard-paper-gifts-box-with-lids-and-ribbons-7781027.html",
+    "retrieved_at": "2026-12-07T16:05:22+00:00"
+   }
+  },
+  "i012": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "plastic yellow clothes hanger hanging"
+  },
+  "i020": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "fabric pillow behind main pillow"
+  },
+  "i019": {
+   "status": "range",
+   "query": "fabric pillow with patterned pillowcase",
+   "replacement_cost": {
+    "low": 1770.0,
+    "high": 2125.0,
+    "source": "5 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.etsy.com/in-en/market/fabric_shams_house",
+    "url_high": "https://www.etsy.com/in-en/market/pillow_covers",
+    "retrieved_at": "2026-12-07T16:05:28+00:00"
+   }
+  },
+  "i022": {
+   "status": "range",
+   "query": "fabric bed mattress with patterned",
+   "replacement_cost": {
+    "low": 724.5,
+    "high": 4250.0,
+    "source": "7 matching offers via web search (IN), 25th-75th percentile",
+    "url": "https://www.amazon.in/Mattresses-%E2%82%B9500-%E2%82%B91-000-Box-Springs/s?rh=n:5689377031,p_36:3444811031",
+    "url_high": "https://www.tradeindia.com/saharanpur/printed-mattress-city-215858.html",
+    "retrieved_at": "2026-12-07T16:05:30+00:00"
+   }
+  },
+  "i021": {
+   "status": "range",
+   "replacement_cost": {
+    "low": 0,
+    "high": 0,
+    "source": "",
+    "url": "",
+    "retrieved_at": ""
+   },
+   "query": "fabric folded patterned blanket/quilt"
+  }
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "books": [
+  {
+   "id": "b001",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b002",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b003",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.74,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b004",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.03,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "verifier_p": 0.03
+  },
+  {
+   "id": "b005",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.72,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b006",
+   "status": "identified",
+   "title": "Introduction to Algorithms",
+   "author": "Thomas H. Cormen, Charles E. Leiserson",
+   "publisher": "Brand: PHI Learning",
+   "edition": "Brand: PHI Learning Feb 02, 2010",
+   "isbn": "9788120340077",
+   "id_confidence": 0.79,
+   "first_publish_year": 1990,
+   "catalog": {
+    "source": "Open Library",
+    "url": "https://openlibrary.org/works/OL4781294W"
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "verifier_p": 0.79
+  },
+  {
+   "id": "b007",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.45,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b008",
+   "status": "identified",
+   "title": "Zero to One",
+   "author": "Peter A. Thiel, Blake Masters",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.84,
+   "first_publish_year": 2001,
+   "catalog": {
+    "source": "Open Library",
+    "url": "https://openlibrary.org/works/OL17078706W"
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "verifier_p": 0.84
+  },
+  {
+   "id": "b009",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b010",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.3,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null
+  },
+  {
+   "id": "b011",
+   "status": "unidentified",
+   "title": "",
+   "author": "",
+   "publisher": "",
+   "edition": "",
+   "isbn": "",
+   "id_confidence": 0.0,
+   "first_publish_year": null,
+   "catalog": {
+    "source": "",
+    "url": ""
+   },
+   "catalog_dims_cm": null,
+   "spine_height_cm": null,
+   "spine_thickness_cm": null,
+   "dims_method": null,
+   "lookup_failed": true
+  }
+ ]
+}

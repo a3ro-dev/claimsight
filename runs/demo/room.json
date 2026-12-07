@@ -1,0 +1,14 @@
+{
+ "length_m": 0,
+ "width_m": 0,
+ "height_m": 0,
+ "floor_area_m2": 0,
+ "wall_area_m2": 0,
+ "shelved_wall_area_m2": 0,
+ "scale_method": "",
+ "confidence": 0,
+ "shape_method": "",
+ "notes": [
+  "No ARCore depth in this sweep, so the room has no metric scale. Room size left empty for a tape measure."
+ ]
+}
