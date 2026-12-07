@@ -143,8 +143,8 @@ def voice_summary(packet: dict) -> str:
     """What the live agent reads aloud, word for word. Every number comes from the packet."""
     t, r, cur = packet["totals"], packet["room"], packet["totals"].get("currency", "")
     parts = [
-        f"Your claim packet is ready. I counted {t['book_count']} books, {t['books_identified']} identified from their spines, "
-        f"on about {t['shelf_run_m']} metres of shelf.",
+        f"Your claim packet is ready. I counted {t['book_count']} books, {t['books_identified']} identified from their spines"
+        + (f", on about {t['shelf_run_m']} metres of shelf." if t["shelf_run_m"] else "."),
         f"Sourced replacement cost for the priced books is {_money(t['books_replacement_cost'], cur)}, and their used value is {_money(t['books_used_value'], cur)}.",
     ]
     if t["items_replacement_cost_high"]:
