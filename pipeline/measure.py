@@ -164,7 +164,8 @@ def measure(run_dir: Path, frames_by_id: dict[str, dict], vision: dict) -> tuple
         if b["orientation"] == "flat" and b["spine_height_cm"]:
             key = (b["shelf"], round(b["world"][0], 1) if b["world"] else b["position"])
             stacks[key] = max(stacks.get(key, 0), b["spine_height_cm"])
-    measured = {"books": out_books, "shelf_run_m": round((run + sum(stacks.values())) / 100, 2), "units": _unit_sizes(out_books)}
+    measured = {"books": out_books, "shelf_run_m": round((run + sum(stacks.values())) / 100, 2), "units": _unit_sizes(out_books),
+                "unread_frames": sorted(fid for fid, raw in vision.items() if "error" in raw)}
 
     items = _merge_items(raw_items)
     out_items = {"items": [{"id": f"i{i:03d}", **{k: it[k] for k in ("category", "description", "material", "brand_model", "box_px", "dimensions_cm", "dims_method", "world")},

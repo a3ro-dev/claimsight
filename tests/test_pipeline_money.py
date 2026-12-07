@@ -80,7 +80,7 @@ async def fake_jev(client, state, questions, row):
             for k in questions}
 
 
-def run_pipeline(run: Path) -> dict:
+def run_pipeline(run: Path, vision=fake_vision) -> dict:
     with mock.patch.object(identify_mod, "cached_get", fake_get), mock.patch.object(price_mod, "cached_get", fake_get), mock.patch("pipeline.websearch.listings", fake_listings), \
             mock.patch("pipeline.jev.ask", fake_jev), \
             mock.patch.object(run_mod, "vision", fake_vision), mock.patch.object(run_mod, "load_dotenv"), \
@@ -124,6 +124,13 @@ class MoneyTest(unittest.TestCase):
         p = json.loads((run / "claim_packet.json").read_text(encoding="utf-8"))
         self.assertEqual((p["totals"]["books_replacement_cost"], p["totals"]["items_replacement_cost_high"]), (0, 0))
         self.assertTrue(any("no sourced local price" in q["reason"] for q in p["review_queue"]))
+
+    def test_unreadable_vision_frame_is_queued(self):
+        async def broken(run_dir, frames, row):
+            return {"f0000000": {"error": "unparseable model output"}}
+        p = run_pipeline(make_run(), broken)
+        self.assertEqual(p["totals"]["book_count"], 0)
+        self.assertTrue(any(q["ref_id"] == "frames/f0000000.jpg" and q["severity"] == "high" for q in p["review_queue"]))
 
     def test_print_correction_prices_art_and_signed_goes_to_appraisal(self):
         p = run_pipeline(make_run([{"t_s": 3, "frame_id": "f0000000", "kind": "print", "target": "portrait"},

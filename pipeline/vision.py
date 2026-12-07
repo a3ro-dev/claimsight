@@ -56,20 +56,26 @@ async def read_frame(client: httpx.AsyncClient, model: str, jpeg: bytes) -> tupl
             {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(jpeg).decode()}},
         ]}],
     }
-    for attempt in range(3):
-        r = await client.post(f"{GATEWAY}/chat/completions", json=body)
-        if r.status_code < 500 and r.status_code != 429:
-            break
-        await asyncio.sleep(2 * (attempt + 1))
-    r.raise_for_status()
-    data = r.json()
-    text = data["choices"][0]["message"]["content"].strip()
-    text = text.removeprefix("```json").removeprefix("```").removesuffix("```")
-    try:
-        out = json.loads(text)
-    except json.JSONDecodeError:
-        out = {"error": "unparseable model output"}
-    return out, data.get("usage", {})
+    usage = {"prompt_tokens": 0, "completion_tokens": 0}
+    for _ in range(2):  # cut-off or broken JSON gets one more try; still broken -> the packet queues the frame
+        for attempt in range(3):
+            r = await client.post(f"{GATEWAY}/chat/completions", json=body)
+            if r.status_code < 500 and r.status_code != 429:
+                break
+            await asyncio.sleep(2 * (attempt + 1))
+        r.raise_for_status()
+        data = r.json()
+        for k in usage:
+            usage[k] += (data.get("usage") or {}).get(k, 0)
+        text = data["choices"][0]["message"]["content"].strip()
+        text = text.removeprefix("```json").removeprefix("```").removesuffix("```")
+        try:
+            out = json.loads(text)
+            if isinstance(out, dict):
+                return out, usage
+        except json.JSONDecodeError:
+            pass
+    return {"error": "unparseable model output"}, usage
 
 
 def box_to_px(box_2d, w: int, h: int) -> list[float] | None:

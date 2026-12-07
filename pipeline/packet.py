@@ -87,6 +87,8 @@ def build_packet(run_dir: Path, corr: dict) -> dict:
         if not it.get("dimensions_cm"):
             queue(it["id"], "no metric scale for this item, dimensions unknown", "low")
 
+    for fid in measured.get("unread_frames", []):
+        queue(f"frames/{fid}.jpg", "vision model output for this frame could not be read twice: its books and items are missing from the counts", "high")
     for note in room.get("notes", []):
         queue("room", note, "high" if not room.get("floor_area_m2") else "medium")
     for c in corr["applied"]:
