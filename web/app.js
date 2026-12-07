@@ -309,7 +309,9 @@ async function startXR() {
         if (!camera) return;
         const { width: w, height: h } = view.camera;
         const K = intrinsics(view, w, h);
-        const key = [w, h, ...[0, 5, 8, 9].map((i) => view.projectionMatrix[i].toFixed(3))].join(",");
+        // Only a new image size rebuilds the rays: autofocus nudges the projection nearly every frame, and rebuilding
+        // then cancelled each request before it resolved, so a whole sweep got zero hit-test points.
+        const key = `${w}x${h}`;
         if (projectionKey !== key) {
           projectionKey = key;
           for (const hit of sources) hit.source.cancel();
