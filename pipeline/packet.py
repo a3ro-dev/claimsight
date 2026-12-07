@@ -79,7 +79,8 @@ def build_packet(run_dir: Path, corr: dict) -> dict:
         dims = it.get("dimensions_cm") or {"w": 0, "h": 0, "d": 0}
         items.append({"id": it["id"], "category": it["category"], "description": it["description"], "brand_model": it["brand_model"],
                       "frame_ref": it["frame_ref"], "dimensions_cm": dims, "status": p["status"], "replacement_cost": p["replacement_cost"],
-                      "confidence": 0.8 if it.get("dims_method") else 0.5, "material": it["material"], "dims_method": it.get("dims_method") or ""})
+                      "confidence": round(min(1.0, it.get("sightings", 1) / 3), 2),  # seen in 3+ selected frames = 1.0; one glimpse = 0.33
+                      "sightings": it.get("sightings", 1), "material": it["material"], "dims_method": it.get("dims_method") or ""})
         if p["status"] == "needs_appraisal":
             queue(it["id"], p.get("appraisal_reason", "needs appraisal"), "high")
         elif not _counted(p["replacement_cost"], p["status"]):

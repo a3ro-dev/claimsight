@@ -168,7 +168,7 @@ def measure(run_dir: Path, frames_by_id: dict[str, dict], vision: dict) -> tuple
                 "unread_frames": sorted(fid for fid, raw in vision.items() if "error" in raw)}
 
     items = _merge_items(raw_items)
-    out_items = {"items": [{"id": f"i{i:03d}", **{k: it[k] for k in ("category", "description", "material", "brand_model", "box_px", "dimensions_cm", "dims_method", "world")},
+    out_items = {"items": [{"id": f"i{i:03d}", **{k: it[k] for k in ("category", "description", "material", "brand_model", "box_px", "dimensions_cm", "dims_method", "world", "sightings")},
                             "frame_ref": f"frames/{it['frame_id']}.jpg"} for i, it in enumerate(items, 1)]}
     Path(run_dir, "measure.json").write_text(json.dumps(measured, indent=1))
     Path(run_dir, "items.json").write_text(json.dumps(out_items, indent=1))
@@ -205,7 +205,9 @@ def _merge_items(items: list[dict]) -> list[dict]:
             np.linalg.norm(np.subtract(k["world"], it["world"])) < 0.5 if k["world"] and it["world"]
             else _same_name(k["description"], it["description"]))), None)
         if same is None:
-            kept.append(it)
-        elif not same["brand_model"] and it["brand_model"]:
+            kept.append({**it, "sightings": 1})
+            continue
+        same["sightings"] += 1
+        if not same["brand_model"] and it["brand_model"]:
             same["brand_model"] = it["brand_model"]
     return kept
