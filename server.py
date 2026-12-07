@@ -258,6 +258,7 @@ def start_pipeline(sweep, send, read_summary):
     task = asyncio.create_task(run_pipeline(sweep, send, read_summary))
     pipeline_tasks.add(task)
     task.add_done_callback(pipeline_tasks.discard)
+    return task
 
 
 @app.websocket("/ws/live")
@@ -304,10 +305,20 @@ async def live_socket(socket: WebSocket):
         async def end():
             if not sweep.finish():
                 return
-            start_pipeline(sweep, notify, read_summary)
+            pipeline = start_pipeline(sweep, notify, read_summary)
             await notify({"type": "sweep_ended", "id": sweep.id})
             if audio_started:
                 await session.send_realtime_input(audio_stream_end=True)
+            keepalive = asyncio.create_task(keep_alive(pipeline))
+            pipeline_tasks.add(keepalive)
+            keepalive.add_done_callback(pipeline_tasks.discard)
+
+        async def keep_alive(pipeline):
+            # The phone stops sending after End and Gemini Live closes a silent session within ~2 min, before a long build's summary.
+            while not pipeline.done() and connected:
+                await asyncio.sleep(15)
+                with suppress(Exception):
+                    await session.send_realtime_input(audio=types.Blob(data=bytes(3200), mime_type="audio/pcm;rate=16000"))
 
         async def tool(call):
             name = call.name
