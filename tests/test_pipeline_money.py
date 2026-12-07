@@ -209,6 +209,16 @@ class MoneyTest(unittest.TestCase):
         with self.assertRaises(AssertionError):
             packet_mod.build_packet(run, {"excluded_books": set(), "excluded_items": set(), "applied": []})
 
+    def test_jev_down_leaves_the_book_unidentified(self):
+        async def down(*a, **k):
+            raise httpx.ConnectError("gateway down")
+        book = {"id": "b1", "spine_text": "SAPIENS YUVAL NOAH HARARI", "legible": True, "spine_height_cm": 20.0, "spine_thickness_cm": 2.5,
+                "dims_method": "arcore_depth", "orientation": "upright", "frame_ref": "frames/f0.jpg", "box_px": [0, 0, 10, 100]}
+        with mock.patch.object(identify_mod, "cached_get", fake_get), mock.patch("pipeline.jev.ask", down):
+            out = asyncio.run(identify_mod.identify(Path(tempfile.mkdtemp()), {"books": [book]}, {"calls": 0, "searches": 0, "usd": 0.0}))
+        b = out["books"][0]
+        self.assertEqual((b["status"], b["title"], b["verifier_unavailable"]), ("unidentified", "", True))
+
     def test_confidence(self):
         self.assertGreaterEqual(identify_mod.confidence("ATOMIC HABITS JAMES CLEAR", "Atomic Habits", ["James Clear"]), 0.95)
         self.assertLess(identify_mod.confidence("THE HOBBIT TOLKIEN", "The Hobbit Companion", ["David Day"]), 0.75)

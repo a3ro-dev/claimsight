@@ -120,9 +120,9 @@ async def _identify_one(client, book: dict, min_conf: float, row: dict) -> dict:
                                               for i in range(len(passing))}, row)
         ranked = sorted(((min(c, probs.get(f"c{i}", 0)), d, probs.get(f"c{i}", 0)) for i, (c, d) in enumerate(passing)), key=lambda x: -x[0])
         conf, doc, out["verifier_p"] = ranked[0]
-    except httpx.HTTPError:
-        conf, doc = passing[0]
+    except httpx.HTTPError:  # no second opinion, no title: a blank costs less than a confidently wrong one
         out["verifier_unavailable"] = True
+        return out
     out["id_confidence"] = round(conf, 3)
     if conf < min_conf:
         return out
