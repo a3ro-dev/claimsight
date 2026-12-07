@@ -36,7 +36,14 @@ winget install Cloudflare.cloudflared      # or brew install cloudflared
 cloudflared tunnel --url http://localhost:8000
 ```
 
-open the `https://….trycloudflare.com` link on the phone, pick the country (india / INR by default, second country us / USD), hit start sweep and allow camera, mic and ar. if the socket closes right away behind the tunnel, start uvicorn with `--forwarded-allow-ips="*"`, i haven't been able to test the tunnel from this laptop so that's the first thing i'd check.
+open the `https://….trycloudflare.com` link on the phone, pick the country (india / INR by default, second country us / USD), hit start sweep and allow camera, mic and ar. the tunnel works but it's kinda laggy. what i actually use is a self-signed cert on the lan, phone and laptop on the same wifi:
+
+```bash
+openssl req -x509 -newkey rsa:2048 -nodes -days 30 -keyout key.pem -out cert.pem -subj "/CN=<laptop lan ip>" -addext "subjectAltName=IP:<laptop lan ip>"
+.venv/Scripts/python.exe -m uvicorn server:app --host 0.0.0.0 --port 8443 --ssl-keyfile key.pem --ssl-certfile cert.pem
+```
+
+then open `https://<laptop lan ip>:8443` on the phone and tap through the certificate warning once. plain http on the lan ip doesn't work, chrome blocks the camera and webxr there.
 
 a sweep ends when you say you're done, tap end sweep, or after 3 minutes. the packet lands in `runs/<sweep id>/` as `claim_packet.json` and `report.html` with the saved frames next to them, and the page links both.
 

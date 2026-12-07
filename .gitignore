@@ -6,3 +6,4 @@ runs/*/
 !runs/demo/
 .cache/
 node_modules/
+*.pem
