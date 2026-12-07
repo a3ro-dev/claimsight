@@ -101,3 +101,12 @@ class MeasureTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HitDepthTest(unittest.TestCase):
+    def test_hit_outside_the_box_gives_no_depth(self):
+        from pipeline.geometry import depth_in_box
+        f = no_depth(frame("f1", 0, hits=[{"u": 0.9, "v": 0.5, "p": [0, 0, -3.0]}]))  # a wall hit far from the spine
+        self.assertIsNone(depth_in_box(f, [0, 0, 0.2 * f["w"], f["h"]]))
+        f["hits"].append({"u": 0.1, "v": 0.5, "p": [0, 0, -0.6]})                     # a hit on the spine itself
+        self.assertAlmostEqual(depth_in_box(f, [0, 0, 0.2 * f["w"], f["h"]]), 0.6)

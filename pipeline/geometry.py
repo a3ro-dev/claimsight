@@ -59,7 +59,7 @@ def quat_to_matrix(q) -> np.ndarray:
 
 
 def depth_in_box(frame: dict, box_px) -> float | None:
-    """Median metric depth (along the optical axis) inside a pixel box; nearest hit-test point as fallback."""
+    """Median metric depth (along the optical axis) inside a pixel box, else a hit-test point inside the box, else None."""
     d = frame.get("depth")
     if d:
         grid = np.asarray(d["m"], dtype=float).reshape(d["h"], d["w"])
@@ -72,10 +72,12 @@ def depth_in_box(frame: dict, box_px) -> float | None:
         cells = cells[cells > 0]
         if cells.size:
             return float(np.median(cells))
-    hits = frame.get("hits") or []
+    # Only a hit that lands on the box itself: the nearest one elsewhere may be the wall behind the shelf.
+    x0, y0, x1, y1 = box_px[0] / frame["w"], box_px[1] / frame["h"], box_px[2] / frame["w"], box_px[3] / frame["h"]
+    hits = [h for h in frame.get("hits") or [] if x0 <= h["u"] <= x1 and y0 <= h["v"] <= y1]
     if not hits or not frame.get("pose"):
         return None
-    u, v = (box_px[0] + box_px[2]) / 2 / frame["w"], (box_px[1] + box_px[3]) / 2 / frame["h"]
+    u, v = (x0 + x1) / 2, (y0 + y1) / 2
     hit = min(hits, key=lambda h: (h["u"] - u) ** 2 + (h["v"] - v) ** 2)
     cam = quat_to_matrix(frame["pose"]["q"]).T @ (np.asarray(hit["p"]) - np.asarray(frame["pose"]["p"]))
     return float(-cam[2]) if cam[2] < 0 else None
