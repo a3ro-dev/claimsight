@@ -134,11 +134,14 @@ async def _item_price(client, it: dict, country: str, currency: str, row: dict) 
 
 async def price(run_dir: Path, sweep: dict, books: list[dict], items: list[dict], appraise: dict[str, str], prints: set[str], row: dict) -> dict:
     """books: identified, non-excluded book lines. appraise: book id -> reason (from corrections). prints: art item ids the policyholder called prints."""
-    threshold = float(os.getenv("APPRAISAL_THRESHOLD", "5000"))
     sem = asyncio.Semaphore(5)
     out = {"books": {}, "items": {}}
 
     async with httpx.AsyncClient() as client:
+        # Set once in USD and converted, so "expensive" means the same thing in every country.
+        threshold = float(os.getenv("APPRAISAL_THRESHOLD_USD", "60"))
+        if sweep["currency"] != "USD":
+            threshold = round(threshold * (await _fx(client, "USD", sweep["currency"], row))["rate"])
         async def book(b, second: bool):
             reason = appraise.get(b["id"]) or (f"first published {b['first_publish_year']} (before 1950)"
                                               if b.get("first_publish_year") and b["first_publish_year"] < 1950 else "")
@@ -159,7 +162,8 @@ async def price(run_dir: Path, sweep: dict, books: list[dict], items: list[dict]
             top = max(p["replacement_cost"]["amount"], p["used_value"]["amount"])
             if top > threshold:
                 entry.update(status_override="needs_appraisal", replacement_cost=_empty("new"), used_value=_empty("used"),
-                             appraisal_reason=f"sourced price {top} {currency} is above the {threshold:g} {currency} appraisal threshold")
+                             appraisal_reason=f"sourced price {top} {currency} is above the {threshold:g} {currency} appraisal threshold "
+                                              f"({os.getenv('APPRAISAL_THRESHOLD_USD', '60')} USD at the ECB rate)")
 
         async def item(it):
             if it["category"] == "art" and it["id"] not in prints:

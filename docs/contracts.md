@@ -66,7 +66,7 @@ Rules (enforced in code, tested):
 1. Unknown means empty: `""`, `null` or `0` with the line in `review_queue`. Never a filled field without evidence.
 2. `frame_ref` is always a `frames/<id>.jpg` path that exists in the run folder.
 3. A price without `url` + `retrieved_at` is not a price. That line goes to `excluded_from_totals` and `review_queue`.
-4. `status = needs_appraisal` → no amount, excluded from totals. Triggers: correction `signed`/`first_edition`/`original`, first published before 1950, art without a `print` correction, or any sourced price above `APPRAISAL_THRESHOLD` (env, in packet currency).
+4. `status = needs_appraisal` → no amount, excluded from totals. Triggers: correction `signed`/`first_edition`/`original`, first published before 1950, art without a `print` correction, or any sourced price above `APPRAISAL_THRESHOLD_USD` (env, default 60, converted to the packet currency at the ECB rate).
 5. Totals are summed in `pipeline/packet.py` from the lines. No model writes a number into `totals`.
 6. A book is `identified` only if catalog match confidence ≥ `ID_MIN_CONF` (env, default 0.75). Otherwise `unidentified`, title/author empty, `spine_text` kept, dims still reported.
 

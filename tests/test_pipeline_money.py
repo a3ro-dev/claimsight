@@ -142,7 +142,7 @@ class MoneyTest(unittest.TestCase):
         self.assertEqual(appraised[0]["replacement_cost"]["amount"], 0)
 
     def test_threshold_sends_expensive_books_to_appraisal(self):
-        with mock.patch.dict("os.environ", {"APPRAISAL_THRESHOLD": "450"}):
+        with mock.patch.dict("os.environ", {"APPRAISAL_THRESHOLD_USD": "5"}):
             p = run_pipeline(make_run())
         sapiens = next(b for b in p["books"] if b["spine_text"].startswith("SAPIENS"))
         self.assertEqual(sapiens["status"], "needs_appraisal")
