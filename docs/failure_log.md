@@ -1,6 +1,6 @@
 # failure log
 
-okay so being honest first, these numbers are from two test runs, not from the real room sweep yet. one is a cc-licensed photo of a bookshop shelf from wikimedia commons with about 150 spines on it (one frame, no arcore), the other is a headless run through the real server with gemini live talking and a crop of that same photo as the camera. once the demo sweep is recorded, `eval/score.py` fills in the real pass-bar table and the per-stage costs below get replaced with that run's ledger, which is in every packet under `meta.ledger`.
+okay so being honest first. i don't own a bookshelf, the real sweep is 5 of my own books stacked flat on a desk in prayagraj, shot as a 13 second phone video (no arcore, so no metric scale), and pushed frame by frame through the real server: gemini live talking, the full pipeline, real prices (`runs/demo`). sections 1-3 are from earlier test runs on a cc-licensed bookshop photo from wikimedia commons, sections 4-6 are from the real 5-book run. scores below come from `eval/score.py` against `eval/ground_truth/`.
 
 ## 1. confident wrong titles
 
@@ -18,22 +18,49 @@ fix: the model now returns compact arrays (`[ymin, xmin, ymax, xmax, "text", "pu
 
 ## 3. no local new price for half the books
 
-in the headless end-to-end run 15 books got identified but only 6 got an indian new price, 9 only had a used price from ebay us converted to rupees, and the totals came out with used value (₹8,702) bigger than replacement cost (₹3,740), which an adjuster would look at once and stop trusting. the cause is the source, not the filter: for a query like "ugly love colleen hoover book" serpapi's google shopping with `gl=in` returned ten unrelated books (lisa jewell, an astrophysics kids book, …), the filter correctly threw them all away, and there's only one query per book so nothing else got a chance. the us results had the opposite problem, signed and leather-bound collector copies mixed in with normal paperbacks.
+(this was the serpapi version, prices now come from the gateway's perplexity search with a country filter, see the cost section.) in the headless end-to-end run 15 books got identified but only 6 got an indian new price, 9 only had a used price from ebay us converted to rupees, and the totals came out with used value (₹8,702) bigger than replacement cost (₹3,740), which an adjuster would look at once and stop trusting. the cause is the source, not the filter: for a query like "ugly love colleen hoover book" serpapi's google shopping with `gl=in` returned ten unrelated books (lisa jewell, an astrophysics kids book, …), the filter correctly threw them all away, and there's only one query per book so nothing else got a chance. the us results had the opposite problem, signed and leather-bound collector copies mixed in with normal paperbacks.
 
 what's done: signed, autographed, leather, collector and first edition listings are filtered out, jev checks every listing that survives ("is this one ordinary copy of this book"), and any line where used is above new goes to the review queue with both links. what's not done, and what i'd do with more time: a second query per book when the first returns no match (isbn, or "paperback"), plus a dedicated indian bookstore source so india isn't relying on google shopping alone.
+
+## 4. 5 books counted as 10-11
+
+the real run counted 11 books (first run) and 10 (second run) for 5 on the desk, so the count bar fails by 100%+. without arcore there are no world positions, so the only way to know two crops are the same book is the spine text, and the vision model reads the same spine differently in different frames (`UNDERSTANDING ISC MATHEMATICS CLASS XII Volume` vs `UNDERSTANDING SC MATHEMATICS ... (In Two Volumes) Volu`, `INTRODUCTION TO ALGORITHMS CORMEN ...` vs `LEISERSON RIVEST STEIN INTRODUCTION TO ALGORITHMS THIRD EDIT`). the merge only joins readings when one contains the other, so word order and a dropped letter split one book into two, and 3 blank crops (spines too blurry to read) each became a book too. even introduction to algorithms got identified twice with the same isbn. the fix i'd do: merge identified books that resolve to the same catalogue record when there are no positions, and drop textless spine crops unless depth says they're there. with arcore on (the phone path) positions do this job, which this video couldn't show.
+
+## 5. indian school books aren't in the catalogue
+
+title id came out 40% (2/5), introduction to algorithms and zero to one. the other three are understanding isc mathematics vol i and ii (m l aggarwal) and total english isc class xii, indian board textbooks that open library just doesn't have, so they stay blank with the spine text in the review queue, which is the right answer (no confident wrong title, 0%) but still a miss. a second catalogue (google books, or the publisher sites) would fix most of it.
+
+## 6. the live session died while the packet was building
+
+first real run: gemini live closed the session (`1008 session closed due to client inactivity`) at 136 s, during the price stage, so the packet got built but nobody read it out. the phone stops sending audio after end, and identify (65 s) + price (64 s) is longer than live will wait in silence. fixed by sending 100 ms of silent audio every 15 s while the pipeline runs, then re-tested with the pipeline held for an extra 150 s: the session stayed up and the summary got read out 245 s in. also caught the summary saying "on about 0.0 metres of shelf" when nothing was measured, now it skips that part.
+
+## pass bars on the real run
+
+| measure | result | pass bar | pass |
+| --- | --- | --- | --- |
+| book count | 11 vs 5 true (120% off) | within 5% | FAIL |
+| title id correct | 40% (2/5 legible) | >= 70% | FAIL |
+| title id confidently wrong | 0% | <= 3% | PASS |
+| spine dimensions | n/a, no arcore in a plain video | <= 15% | FAIL |
+| book prices | not hand-checked (5 books, 2 priced) | <= 25% | FAIL |
+| non-book items | 100% (8/8) | >= 80% | PASS |
+| floor / wall area | n/a, no arcore | 10% / 15% | FAIL |
+| time to packet | 136 s | < 300 s | PASS |
+
+also in that run: introduction to algorithms got a "used" price of ₹1,414.88 from an old amazon.com page (tagged as india by the search), above the ₹1,363 new flipkart price. it's in the review queue as used > new with both links, but the source should have been rejected as not indian.
 
 ## cost per sweep and latency per stage
 
 measured so far (gateway prices come from the gateway's own `/v1/models` and jev's cost from the gateway's per-call `cost` field):
 
-| stage | headless end-to-end run (2 frames, 20 books) | bookshop shelf (1 dense frame, ~150 spines) |
-| --- | --- | --- |
-| select | 8 ms | 7 ms |
-| vision (gemini-3.8-flash) | 9.0 s | 31 s, $0.017 |
-| measure + room | 13 ms | 0.3 s |
-| identify (open library + jev) | 49.9 s | 37 s, $0.0014 for 83 jev calls |
-| price (serpapi + jev) | 17.6 s, 38 searches | 8 s for 4 books |
-| packet + report | 27 ms | 55 ms |
-| sweep end → packet ready | 77 s | n/a |
+| stage | real 5-book run (40 frames, 11 books, 14 items) | headless end-to-end run (2 frames, 20 books) | bookshop shelf (1 dense frame, ~150 spines) |
+| --- | --- | --- | --- |
+| select | 9 ms | 8 ms | 7 ms |
+| vision (gemini-3.8-flash) | 7.3 s, $0.017 | 9.0 s | 31 s, $0.017 |
+| measure + room | 6 ms | 13 ms | 0.3 s |
+| identify (open library + jev) | 64.7 s, $0.0001 | 49.9 s | 37 s, $0.0014 for 83 jev calls |
+| price (web search + jev) | 63.8 s, 23 searches, $0.31 | 17.6 s, 38 searches | 8 s for 4 books |
+| packet + report | 72 ms | 27 ms | 55 ms |
+| sweep end → packet ready | 136 s, $0.33 total | 77 s | n/a |
 
 gemini live runs on the free ai studio tier so it's $0 here. for a real three minute sweep with 24 selected frames i expect about $0.10-0.15 of vision, under a cent of jev, and about $0.012-0.014 per price lookup (measured) now that prices come from the gateway's perplexity search instead of serpapi (serpapi's free plan ran out during testing, which is why it moved). a book with no local used copy costs a second lookup for the us listing, so a 60-book room is roughly $1-2 of searches, and roughly 2-3 minutes from sweep end to packet. identify is the slow stage because open library takes a few seconds per call from here, which is fine for now.
