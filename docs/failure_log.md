@@ -36,4 +36,4 @@ measured so far (gateway prices come from the gateway's own `/v1/models` and jev
 | packet + report | 27 ms | 55 ms |
 | sweep end → packet ready | 77 s | n/a |
 
-gemini live runs on the free ai studio tier so it's $0 here. for a real three minute sweep with 24 selected frames i expect about $0.10-0.15 of vision, under a cent of jev and around 130 serpapi searches, and roughly 2-3 minutes from sweep end to packet. identify is the slow stage because open library takes a few seconds per call from here, which is fine for now.
+gemini live runs on the free ai studio tier so it's $0 here. for a real three minute sweep with 24 selected frames i expect about $0.10-0.15 of vision, under a cent of jev, and about $0.013 per price lookup now that prices come from the gateway's exa search instead of serpapi (serpapi's free plan ran out during testing, which is why it moved). a book with no local used copy costs a second lookup for the us listing, so a 60-book room is roughly $1-2 of searches, and roughly 2-3 minutes from sweep end to packet. identify is the slow stage because open library takes a few seconds per call from here, which is fine for now.
