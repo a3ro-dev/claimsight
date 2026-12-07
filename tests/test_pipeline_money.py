@@ -278,3 +278,14 @@ class WebSearchTest(unittest.TestCase):
         self.assertEqual(again, offers)
         self.assertEqual((row["usd"], row["searches"]), (0.0127, 1))
         self.assertTrue(at)
+
+
+class FetchTest(unittest.TestCase):
+    def test_empty_body_is_retried_and_zero_hits_not_cached(self):
+        replies = iter([httpx.Response(200, content=b""), httpx.Response(200, json={"numFound": 0, "docs": []}),
+                        httpx.Response(200, json={"numFound": 1, "docs": [{"title": "Zero to One"}]})])
+        client = httpx.AsyncClient(transport=httpx.MockTransport(lambda r: next(replies)))
+        with mock.patch.object(fetch_mod, "CACHE", Path(tempfile.mkdtemp())), mock.patch.object(fetch_mod.asyncio, "sleep", mock.AsyncMock()):
+            get = lambda: asyncio.run(fetch_mod.cached_get(client, "https://openlibrary.org/search.json", {"q": "zero OR one"}))
+            self.assertEqual(get()["json"]["numFound"], 0)          # empty body retried; the overload answer is returned...
+            self.assertEqual(get()["json"]["docs"][0]["title"], "Zero to One")  # ...but not cached, so the next call is live
