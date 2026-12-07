@@ -1,7 +1,7 @@
-"""Prices from retrieved listings only. Every amount here comes from a SerpAPI result we fetched, with its link and date.
+"""Prices from retrieved listings only. Every amount comes from a web-search listing with its link and date (websearch.py).
 
-Books: replacement = median matching new offer on Google Shopping in the sweep country.
-       used = matching second-hand offers there, else pre-owned eBay (US) listings converted at the ECB rate, labelled.
+Books: replacement = median matching new offer in the sweep country; used = median matching second-hand offer there.
+       Either one missing locally: the US listing converted at the ECB rate, labelled converted. Nothing anywhere: blank.
 Items: one priced offer when brand/model matches, else a 25th-75th percentile range of matching offers.
 Appraisal lines get no amounts at all.
 """
@@ -17,15 +17,14 @@ from statistics import median
 
 import httpx
 
-from pipeline import jev
+from pipeline import jev, websearch
 from pipeline.fetch import cached_get
 from pipeline.identify import _has, tokens
 
-SERP = "https://serpapi.com/search.json"
 FX = "https://api.frankfurter.dev/v1/latest"
 NOT_ONE_BOOK = re.compile(r"\b(set|sets|collection|combo|box|boxed|lot|bundle|ebook|e-book|kindle|audiobook|audio cd|audible"
                           r"|signed|autographed|leather|leather-bound|collector'?s|first edition|1st edition)\b", re.I)
-NOT_A_SELLER = {"google play", "audible", "kobo"}
+NOT_A_SELLER = ("play.google", "books.google", "audible", "kobo")  # ebook/audio stores: never a print copy
 
 
 def _matches(title: str, offer_title: str) -> bool:
@@ -51,52 +50,51 @@ def _middle(offers: list[dict], key) -> dict:
     return sorted(offers, key=key)[(len(offers) - 1) // 2]
 
 
-def _clean(url: str) -> str:
-    return url.split("?")[0] if "ebay." in url else url  # eBay tracking params are long and per-session
-
-
 def _empty(condition: str) -> dict:
     return {"amount": 0, "source": "", "url": "", "retrieved_at": "", "converted": False, "condition_assumed": condition}
 
 
-async def _fx(client, base: str, to: str, row: dict) -> dict:
-    res = await cached_get(client, FX, {"base": base, "symbols": to}, row)
-    return {"rate": res["json"]["rates"][to], "date": res["json"]["date"], "source": f"ECB reference rate via frankfurter.dev ({res['json']['date']})"}
-
-
-async def _book_prices(client, b: dict, country: str, currency: str, key: str, row: dict) -> dict:
+async def _offers(client, b: dict, country: str, currency: str, row: dict) -> tuple[list[dict], list[dict], str]:
+    """(new, used, retrieved_at): listings in `country` that are one ordinary copy of this book."""
     query = f"{b['title']} {b['author'].split(',')[0]} book"
-    shop = await cached_get(client, SERP, {"engine": "google_shopping", "q": query, "gl": country.lower(), "hl": "en", "api_key": key}, row)
-    offers = [o for o in shop["json"].get("shopping_results") or []
-              if o.get("extracted_price") and _matches(b["title"], o.get("title", "")) and (o.get("source") or "").lower() not in NOT_A_SELLER][:15]
+    found, retrieved_at = await websearch.listings(client, query, country, currency, row)
+    offers = [o for o in found
+              if o.get("extracted_price") and _matches(b["title"], o.get("title", "")) and not any(x in o["source"] for x in NOT_A_SELLER)][:15]
     one_copy = f"one ordinary copy of the book \"{b['title']}\" by {b['author'] or 'its author'} (any normal print edition; not a different book, set, summary, workbook or signed/collector copy)"
     offers = [offers[i] for i in await _verify(client, one_copy, [o["title"] for o in offers], row)]
-    new = [o for o in offers if not o.get("second_hand_condition")]
-    used = [o for o in offers if o.get("second_hand_condition")]
-    out = {"replacement_cost": _empty("new"), "used_value": _empty("used - good")}
-    if new:
-        o = _middle(new, lambda o: o["extracted_price"])
-        out["replacement_cost"].update(amount=o["extracted_price"], source=f"{o.get('source', '')} via Google Shopping {country}",
-                                       url=o.get("product_link") or o.get("link", ""), retrieved_at=shop["retrieved_at"])
-    if used:
-        o = _middle(used, lambda o: o["extracted_price"])
-        out["used_value"].update(amount=o["extracted_price"], source=f"{o.get('source', '')} via Google Shopping {country}",
-                                 url=o.get("product_link") or o.get("link", ""), retrieved_at=shop["retrieved_at"],
-                                 condition_assumed=f"used - {o['second_hand_condition']}")
+    return [o for o in offers if not o.get("second_hand_condition")], [o for o in offers if o.get("second_hand_condition")], retrieved_at
+
+
+async def _fx(client, base: str, to: str, row: dict) -> dict:
+    res = await cached_get(client, FX, {"base": base, "symbols": to}, row)
+    return {"rate": res["json"]["rates"][to], "source": f"ECB reference rate via frankfurter.dev ({res['json']['date']})"}
+
+
+def _fill(slot: dict, offers: list[dict], country: str, retrieved_at: str, **extra) -> bool:
+    if not offers:
+        return False
+    o = _middle(offers, lambda o: o["extracted_price"])
+    slot.update(amount=o["extracted_price"], source=f"{o.get('source', '')} via web search ({country})", url=o["product_link"],
+                retrieved_at=retrieved_at, **extra)
+    return True
+
+
+async def _book_prices(client, b: dict, country: str, currency: str, row: dict) -> dict:
+    out = {"replacement_cost": _empty("new"), "used_value": _empty("used")}
+    new, used, at = await _offers(client, b, country, currency, row)
+    missing = [k for k, offers in (("replacement_cost", new), ("used_value", used)) if not _fill(out[k], offers, country, at)]
+    if not missing or currency == "USD":
         return out
-    ebay = await cached_get(client, SERP, {"engine": "ebay", "_nkw": query.removesuffix(" book"), "ebay_domain": "ebay.com", "api_key": key}, row)
-    listings = [o for o in ebay["json"].get("organic_results") or []
-                if re.search(r"pre-owned|used", o.get("condition") or "", re.I) and (o.get("price") or {}).get("extracted")
-                and _matches(b["title"], o.get("title", ""))][:15]
-    listings = [listings[i] for i in await _verify(client, one_copy, [o["title"] for o in listings], row)]
-    if listings:
-        o = _middle(listings, lambda o: o["price"]["extracted"])
-        usd = o["price"]["extracted"]
-        out["used_value"].update(source="eBay.com (US) pre-owned listing", url=_clean(o.get("link", "")), retrieved_at=ebay["retrieved_at"], amount=usd)
-        if currency != "USD":
-            fx = await _fx(client, "USD", currency, row)
-            out["used_value"].update(amount=round(usd * fx["rate"], 2), converted=True, original_amount=usd, original_currency="USD",
-                                     fx_rate=fx["rate"], fx_source=fx["source"])
+    # brief: no local price -> convert from another market and label it. The US is the deepest book market.
+    new_us, used_us, at_us = await _offers(client, b, "US", "USD", row)
+    fx = None
+    for k in missing:
+        slot = out[k]
+        if _fill(slot, new_us if k == "replacement_cost" else used_us, "US", at_us):
+            fx = fx or await _fx(client, "USD", currency, row)
+            usd = slot["amount"]
+            slot.update(amount=round(usd * fx["rate"], 2), converted=True, original_amount=usd, original_currency="USD",
+                        fx_rate=fx["rate"], fx_source=fx["source"])
     return out
 
 
@@ -107,12 +105,12 @@ def _percentile(values: list[float], q: float) -> float:
     return round(s[lo] + (s[min(lo + 1, len(s) - 1)] - s[lo]) * (pos - lo), 2)
 
 
-async def _item_price(client, it: dict, country: str, key: str, row: dict) -> dict:
+async def _item_price(client, it: dict, country: str, currency: str, row: dict) -> dict:
     # Long model descriptions ("wooden bookcase shelving unit with multiple...") match nothing; the first few words are the product.
     query = it["brand_model"] or " ".join(f"{it['material']} {it['description']}".split()[:5])
-    res = await cached_get(client, SERP, {"engine": "google_shopping", "q": query, "gl": country.lower(), "hl": "en", "api_key": key}, row)
+    found, retrieved_at = await websearch.listings(client, query, country, currency, row)
     want = tokens(query)
-    offers = [o for o in res["json"].get("shopping_results") or [] if o.get("extracted_price")
+    offers = [o for o in found if o.get("extracted_price") and not o.get("second_hand_condition")
               and sum(_has(t, set(tokens(o.get("title", "")))) for t in want) >= max(1, len(want) / 2)][:15]
     kind = f"a {it['description']} ({it['category']}), the same kind of product, sold new as a single unit"
     offers = [offers[i] for i in await _verify(client, kind, [o["title"] for o in offers], row)]
@@ -124,19 +122,18 @@ async def _item_price(client, it: dict, country: str, key: str, row: dict) -> di
     if exact:
         o = _middle(exact, lambda o: o["extracted_price"])
         return {"status": "priced", "query": query, "replacement_cost": {"low": o["extracted_price"], "high": o["extracted_price"],
-                "source": f"{o.get('source', '')} via Google Shopping {country}", "url": o.get("product_link", ""), "retrieved_at": res["retrieved_at"]}}
+                "source": f"{o.get('source', '')} via web search ({country})", "url": o["product_link"], "retrieved_at": retrieved_at}}
     prices = [o["extracted_price"] for o in offers]
     low, high = _percentile(prices, 0.25), _percentile(prices, 0.75)
     lo_offer = min(offers, key=lambda o: abs(o["extracted_price"] - low))
     hi_offer = min(offers, key=lambda o: abs(o["extracted_price"] - high))
     return {"status": "range", "query": query, "replacement_cost": {
-        "low": low, "high": high, "source": f"{len(offers)} matching offers on Google Shopping {country} (25th-75th percentile)",
-        "url": lo_offer.get("product_link", ""), "url_high": hi_offer.get("product_link", ""), "retrieved_at": res["retrieved_at"]}}
+        "low": low, "high": high, "source": f"{len(offers)} matching offers via web search ({country}), 25th-75th percentile",
+        "url": lo_offer["product_link"], "url_high": hi_offer["product_link"], "retrieved_at": retrieved_at}}
 
 
 async def price(run_dir: Path, sweep: dict, books: list[dict], items: list[dict], appraise: dict[str, str], prints: set[str], row: dict) -> dict:
     """books: identified, non-excluded book lines. appraise: book id -> reason (from corrections). prints: art item ids the policyholder called prints."""
-    key = os.environ["SERPAPI_KEY"]
     threshold = float(os.getenv("APPRAISAL_THRESHOLD", "5000"))
     sem = asyncio.Semaphore(5)
     out = {"books": {}, "items": {}}
@@ -152,16 +149,16 @@ async def price(run_dir: Path, sweep: dict, books: list[dict], items: list[dict]
             country, currency = (sweep["second_country"], sweep["second_currency"]) if second else (sweep["country"], sweep["currency"])
             async with sem:
                 try:
-                    p = await _book_prices(client, b, country, currency, key, row)
+                    p = await _book_prices(client, b, country, currency, row)
                 except httpx.HTTPError:  # no listing retrieved = no price; the packet excludes it and queues it
-                    p = {"replacement_cost": _empty("new"), "used_value": _empty("used - good")}
+                    p = {"replacement_cost": _empty("new"), "used_value": _empty("used")}
             if second:
                 entry["prices_second_country"] = {"country": country, "currency": currency, **p}
                 return
             entry.update(p)
             top = max(p["replacement_cost"]["amount"], p["used_value"]["amount"])
             if top > threshold:
-                entry.update(status_override="needs_appraisal", replacement_cost=_empty("new"), used_value=_empty("used - good"),
+                entry.update(status_override="needs_appraisal", replacement_cost=_empty("new"), used_value=_empty("used"),
                              appraisal_reason=f"sourced price {top} {currency} is above the {threshold:g} {currency} appraisal threshold")
 
         async def item(it):
@@ -171,7 +168,7 @@ async def price(run_dir: Path, sweep: dict, books: list[dict], items: list[dict]
                 return
             async with sem:
                 try:
-                    out["items"][it["id"]] = await _item_price(client, it, sweep["country"], key, row)
+                    out["items"][it["id"]] = await _item_price(client, it, sweep["country"], sweep["currency"], row)
                 except httpx.HTTPError:
                     out["items"][it["id"]] = {"status": "range", "replacement_cost": {"low": 0, "high": 0, "source": "", "url": "", "retrieved_at": ""}}
 

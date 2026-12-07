@@ -24,15 +24,17 @@ SHOP = {
         {"title": "Sapiens", "source": "Shop B", "extracted_price": 500, "product_link": "https://shop/b"},
         {"title": "Sapiens | Harari", "source": "Shop C", "extracted_price": 600, "product_link": "https://shop/c"},
         {"title": "Harari 3 Book Set Collection: Sapiens, Homo Deus", "source": "Shop D", "extracted_price": 1500, "product_link": "https://shop/d"},
-        {"title": "Sapiens", "source": "Google Play", "extracted_price": 100, "product_link": "https://shop/e"},
+        {"title": "Sapiens", "source": "play.google.com", "extracted_price": 100, "product_link": "https://shop/e"},
         {"title": "Sapiens Workbook: Study Companion", "source": "Shop F", "extracted_price": 90, "product_link": "https://shop/f"},
         {"title": "Sapiens (Signed Edition)", "source": "Shop G", "extracted_price": 9000, "product_link": "https://shop/g"},
     ],
     "brass floor lamp": [{"title": f"Brass Floor Lamp {i}", "source": "Lamps", "extracted_price": p, "product_link": f"https://lamp/{p}"}
                          for i, p in enumerate([1000, 2000, 3000, 4000])],
 }
-EBAY = [{"title": "Sapiens: A Brief History of Humankind", "condition": "Pre-Owned", "price": {"extracted": 10.0}, "link": "https://www.ebay.com/itm/1?track=x"},
-        {"title": "Sapiens & Homo Deus 2 Book Lot", "condition": "Pre-Owned", "price": {"extracted": 30.0}, "link": "https://www.ebay.com/itm/2"}]
+US_USED = [{"title": "Sapiens: A Brief History of Humankind", "source": "ebay.com", "extracted_price": 10.0,
+            "product_link": "https://www.ebay.com/itm/1", "second_hand_condition": "used"},
+           {"title": "Sapiens & Homo Deus 2 Book Lot", "source": "ebay.com", "extracted_price": 30.0,
+            "product_link": "https://www.ebay.com/itm/2", "second_hand_condition": "used"}]
 
 
 async def fake_get(client, url, params, row=None):
@@ -40,12 +42,14 @@ async def fake_get(client, url, params, row=None):
         row["calls"] += 1
     if "openlibrary" in url:
         return {"json": {"docs": OL_DOCS.get(params.get("q"), []), "entries": []}, "retrieved_at": NOW}
-    if "frankfurter" in url:
-        return {"json": {"rates": {params["symbols"]: 90.0}, "date": "2026-12-04"}, "retrieved_at": NOW}
+    assert "frankfurter" in url, url
+    return {"json": {"rates": {params["symbols"]: 90.0}, "date": "2026-12-04"}, "retrieved_at": NOW}
+
+
+async def fake_listings(client, query, country, currency, row):
+    """India has new copies only, so the used value must come from the US, converted. The US has used copies only."""
     row["searches"] += 1
-    if params["engine"] == "ebay":
-        return {"json": {"organic_results": EBAY}, "retrieved_at": NOW}
-    return {"json": {"shopping_results": SHOP.get(params["q"], [])}, "retrieved_at": NOW}
+    return (US_USED if "Sapiens" in query else []) if country == "US" else SHOP.get(query, []), NOW
 
 
 async def fake_vision(run_dir, frames, row):
@@ -77,10 +81,10 @@ async def fake_jev(client, state, questions, row):
 
 
 def run_pipeline(run: Path) -> dict:
-    with mock.patch.object(identify_mod, "cached_get", fake_get), mock.patch.object(price_mod, "cached_get", fake_get), \
+    with mock.patch.object(identify_mod, "cached_get", fake_get), mock.patch.object(price_mod, "cached_get", fake_get), mock.patch("pipeline.websearch.listings", fake_listings), \
             mock.patch("pipeline.jev.ask", fake_jev), \
             mock.patch.object(run_mod, "vision", fake_vision), mock.patch.object(run_mod, "load_dotenv"), \
-            mock.patch.dict("os.environ", {"SERPAPI_KEY": "test"}):
+            mock.patch.dict("os.environ", {"AI_GATEWAY_API_KEY": "test"}):
         asyncio.run(run_mod.main(run, "select"))
     return json.loads((run / "claim_packet.json").read_text(encoding="utf-8"))
 
@@ -93,7 +97,7 @@ class MoneyTest(unittest.TestCase):
         self.assertEqual(sapiens["status"], "identified")
         self.assertEqual(sapiens["replacement_cost"]["amount"], 500)          # median of 400/500/600; set and ebook rejected
         self.assertEqual(sapiens["replacement_cost"]["url"], "https://shop/b")
-        self.assertTrue(sapiens["used_value"]["converted"])                  # eBay US pre-owned, lot rejected
+        self.assertTrue(sapiens["used_value"]["converted"])                  # no used copy in India: the US one, converted; lot rejected
         self.assertEqual(sapiens["used_value"]["amount"], 900.0)
         self.assertEqual(sapiens["used_value"]["url"], "https://www.ebay.com/itm/1")
         self.assertEqual(sapiens["prices_second_country"]["used_value"]["amount"], 10.0)
@@ -138,13 +142,13 @@ class MoneyTest(unittest.TestCase):
         run = make_run()
         run_pipeline(run)
         (run / "vision.json").write_text(json.dumps(asyncio.run(fake_vision(run, [], {}))))  # the real stage writes this; the fake does not
-        with mock.patch.object(identify_mod, "cached_get", fake_get), mock.patch.object(price_mod, "cached_get", fake_get),                 mock.patch("pipeline.jev.ask", fake_jev), mock.patch.object(run_mod, "load_dotenv"),                 mock.patch.dict("os.environ", {"SERPAPI_KEY": "test"}):
+        with mock.patch.object(identify_mod, "cached_get", fake_get), mock.patch.object(price_mod, "cached_get", fake_get), mock.patch("pipeline.websearch.listings", fake_listings),                 mock.patch("pipeline.jev.ask", fake_jev), mock.patch.object(run_mod, "load_dotenv"),                 mock.patch.dict("os.environ", {"AI_GATEWAY_API_KEY": "test"}):
             asyncio.run(run_mod.main(run, "identify"))
         stages = json.loads((run / "claim_packet.json").read_text(encoding="utf-8"))["meta"]["ledger"]["stages"]
         self.assertEqual([s["stage"] for s in stages], run_mod.STAGES)
         self.assertTrue(all(s.get("reused") for s in stages[:4]))
 
-    def test_serpapi_error_is_not_cached(self):
+    def test_api_error_is_not_cached(self):
         bodies = iter([{"error": "Your account has run out of searches."}, {"shopping_results": []}])
         client = httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=next(bodies))))
         with mock.patch.object(fetch_mod, "CACHE", Path(tempfile.mkdtemp())):
@@ -202,3 +206,32 @@ class JevVetoTest(unittest.TestCase):
         b = out["books"][0]
         self.assertEqual((b["status"], b["title"]), ("identified", "Steve Jobs"))
         self.assertEqual(b["verifier_p"], 0.84)
+
+
+class WebSearchTest(unittest.TestCase):
+    def test_amount_needs_the_sweep_currency(self):
+        from pipeline.websearch import amount
+        self.assertEqual(amount("₹1,299.00", "INR"), 1299.0)
+        self.assertEqual(amount("Rs. 450", "INR"), 450.0)
+        self.assertEqual(amount("$12.99", "USD"), 12.99)
+        self.assertIsNone(amount("$12.99", "INR"))   # a dollar price is never read as rupees
+        self.assertIsNone(amount("price on request", "INR"))
+
+    def test_listings_drop_rows_without_url_or_local_price(self):
+        from pipeline import websearch
+        answer = {"listings": [
+            {"url": "https://www.amazon.in/dp/1", "title": "Sapiens", "price": "₹499", "condition": "new"},
+            {"url": "https://shop.in/2", "title": "Sapiens", "price": "₹250", "condition": "used"},
+            {"url": "", "title": "Sapiens", "price": "₹300", "condition": "new"},            # no link: no evidence
+            {"url": "https://shop.com/3", "title": "Sapiens", "price": "$9", "condition": "new"}]}  # wrong currency
+        body = {"choices": [{"message": {"content": "```json\n" + json.dumps(answer) + "\n```"}}], "usage": {"cost": 0.0127}}
+        client = httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=body)))
+        row = {"usd": 0.0, "calls": 0, "searches": 0}
+        with mock.patch.object(fetch_mod, "CACHE", Path(tempfile.mkdtemp())), mock.patch.dict("os.environ", {"AI_GATEWAY_API_KEY": "k"}):
+            offers, at = asyncio.run(websearch.listings(client, "Sapiens book", "IN", "INR", row))
+            again, _ = asyncio.run(websearch.listings(client, "Sapiens book", "IN", "INR", row))  # cache hit costs nothing
+        self.assertEqual([(o["source"], o["extracted_price"], o["second_hand_condition"]) for o in offers],
+                         [("amazon.in", 499.0, None), ("shop.in", 250.0, "used")])
+        self.assertEqual(again, offers)
+        self.assertEqual((row["usd"], row["searches"]), (0.0127, 1))
+        self.assertTrue(at)

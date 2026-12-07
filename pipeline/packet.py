@@ -63,8 +63,9 @@ def build_packet(run_dir: Path, corr: dict) -> dict:
             queue(m["id"], "no sourced local price found, excluded from totals")
         if _counted(uv, status) and _counted(rc, status) and uv["amount"] > rc["amount"]:
             queue(m["id"], f"used value {uv['amount']} is above the new price {rc['amount']}: different sellers or editions, check both links")
-        if uv.get("converted"):
-            queue(m["id"], f"used value converted from {uv['original_amount']} {uv['original_currency']} at {uv['fx_rate']}", "low")
+        for label, v in (("replacement cost", rc), ("used value", uv)):
+            if v.get("converted"):
+                queue(m["id"], f"{label} converted from {v['original_amount']} {v['original_currency']} at {v['fx_rate']}", "low")
         if not line["spine_height_cm"]:
             queue(m["id"], "no metric scale for this spine, dimensions unknown")
         elif line["dims_method"] == "reference_object":

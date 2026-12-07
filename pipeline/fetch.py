@@ -1,4 +1,4 @@
-"""GET with a disk cache, so re-running a stage never re-spends a SerpAPI search."""
+"""HTTP with a disk cache, so re-running a stage never re-spends a search."""
 
 from __future__ import annotations
 
@@ -17,13 +17,23 @@ SECRET_PARAMS = {"api_key", "key"}
 async def cached_get(client: httpx.AsyncClient, url: str, params: dict, row: dict | None = None) -> dict:
     """Returns {"json": ..., "retrieved_at": ISO time of the real request}. Cached forever: prices carry their own date."""
     public = {k: v for k, v in sorted(params.items()) if k not in SECRET_PARAMS}
-    key = hashlib.sha256(json.dumps([url, public]).encode()).hexdigest()[:32]
+    return await _cached(lambda: client.get(url, params=params, timeout=40), [url, public], row)
+
+
+async def cached_post(client: httpx.AsyncClient, url: str, body: dict, headers: dict, row: dict | None = None) -> dict:
+    """POST twin for the gateway's search tools (the key travels in headers, never in the cached body).
+    A live call also returns "fresh": True so the caller can book its cost; cache hits cost nothing."""
+    return await _cached(lambda: client.post(url, json=body, headers=headers, timeout=120), [url, body], row)
+
+
+async def _cached(send, key_parts: list, row: dict | None) -> dict:
+    key = hashlib.sha256(json.dumps(key_parts, sort_keys=True).encode()).hexdigest()[:32]
     path = CACHE / f"{key}.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
     for attempt in range(3):
         try:
-            r = await client.get(url, params=params, timeout=40)
+            r = await send()
             if r.status_code < 500 and r.status_code != 429:
                 break
         except httpx.TransportError:
@@ -32,12 +42,10 @@ async def cached_get(client: httpx.AsyncClient, url: str, params: dict, row: dic
         await asyncio.sleep(2 * (attempt + 1))
     r.raise_for_status()
     out = {"json": r.json(), "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    if row is not None and "serpapi.com" in url:
-        row["searches"] += 1
     row and row.update(calls=row["calls"] + 1)
     error = out["json"].get("error", "") if isinstance(out["json"], dict) else ""
     if error and "returned any results" not in error:  # quota/bad-key replies would otherwise be served forever
         return out
     CACHE.mkdir(exist_ok=True)
     path.write_text(json.dumps(out), encoding="utf-8")
-    return out
+    return {**out, "fresh": True}

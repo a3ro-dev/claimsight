@@ -8,7 +8,7 @@ it's built on the cozmo reference (insurance claim live agent team), more on wha
 
 ## running it (about 10 minutes)
 
-you need python 3.12, [uv](https://docs.astral.sh/uv/), and three keys. two of them are free.
+you need python 3.12, [uv](https://docs.astral.sh/uv/), and two keys. one of them is free.
 
 ```bash
 uv venv --python 3.12 .venv
@@ -19,8 +19,7 @@ cp .env.example .env
 then fill `.env`:
 
 - `GOOGLE_API_KEY` from [ai studio](https://aistudio.google.com/apikey), free tier is enough, this runs gemini live
-- `AI_GATEWAY_API_KEY` from vercel ai gateway, this pays for the vision calls and jev (a sweep is around $0.10-0.15)
-- `SERPAPI_KEY` from [serpapi](https://serpapi.com/manage-api-key), free plan is 250 searches a month and one full sweep uses about 130, so kinda tight but it works. every response gets cached in `.cache/` so re-running a sweep costs nothing
+- `AI_GATEWAY_API_KEY` from vercel ai gateway, this pays for the vision calls, jev and the price searches. vision + jev is around $0.10-0.15 a sweep and each price lookup is about $0.013, so a full room is roughly $1. every response gets cached in `.cache/` so re-running a sweep costs nothing
 
 start the server
 
@@ -73,7 +72,7 @@ the one-page version with the diagram is [docs/architecture.md](docs/architectur
 - arcore gives the metric scale: depth at the spine × the camera focal length = cm per pixel. same depth and hit-test points give the room
 - open library turns spine text into a work, and the match confidence is computed in code from the words on the spine
 - `typesafe-ai/jev` through the same gateway is a second opinion. it only answers yes/no with a probability (is this catalogue record the same book, is this listing one normal copy of it), so it can veto stuff but it can't make up a title or a price
-- serpapi google shopping in the sweep's country gives replacement cost, used comes from second-hand listings there or pre-owned ebay us converted at the ecb rate (labelled converted)
+- prices come from the gateway's exa web search in the sweep's country: new listings give replacement cost, second-hand ones give used value. if the country has none, the us listing gets converted at the ecb rate (frankfurter.dev) and labelled converted. one honest caveat, the gateway doesn't hand back raw search results, so a model copies the listings (url, title, price text) out of them, and code only keeps rows with a link and a price in the sweep currency. it's from retrieved pages, not memory, but i'd re-read each price off the page itself with more time
 - totals are summed in `pipeline/packet.py` from the lines, no model touches them
 
 ## the reference, what i kept and what i threw away

@@ -8,7 +8,7 @@ the video has to be one unedited take with the agent's voice audible, the invent
 - laptop: `uvicorn server:app --host 0.0.0.0 --port 8000` running and `cloudflared tunnel --url http://localhost:8000` running, phone and laptop both on power
 - phone: android screen recorder set to record "media and mic" sound so the agent's voice and yours both land in the file, do not disturb on, brightness up
 - room: lights on, curtains half closed if a window throws glare on the shelves, nothing personal or anyone's face in view
-- do one 30 second dry run on a single shelf to check ar starts, the mic works and the agent talks. keep it short because serpapi only has about 195 searches left this month and the real sweep needs around 130, and the dry run's results get cached so if it's the same shelf it's free the second time
+- do one 30 second dry run on a single shelf to check ar starts, the mic works and the agent talks. keep it short because every price lookup costs about $0.013 on the gateway, and the dry run's results get cached so if it's the same shelf it's free the second time
 - open the tunnel link once more right before recording so the permissions are already granted
 
 ## the take
