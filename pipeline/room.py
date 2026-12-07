@@ -52,7 +52,8 @@ def room(run_dir: Path, frames: list[dict], measured: dict, items: dict) -> dict
     height = float(np.percentile(ceiling[:, 1], 90)) if len(ceiling) >= 5 else 0.0
     if not height:
         out["notes"].append("Ceiling never seen (no upward look during the sweep): height and wall area left empty.")
-    top = height - 0.3 if height else 2.2
+    # No ceiling seen: the highest points actually measured, never an assumed ceiling (a tall bookcase would hide its wall).
+    top = height - 0.3 if height else float(np.percentile(pts[:, 1], 99))
     wall = pts[(pts[:, 1] > WALL_BAND_LOW) & (pts[:, 1] < top)][:, [0, 2]].astype(np.float32)
     if len(wall) < 30:
         out["notes"].append("Too few wall points above furniture height to place the walls.")

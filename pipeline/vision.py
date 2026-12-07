@@ -40,8 +40,11 @@ async def model_prices(client: httpx.AsyncClient, model: str) -> tuple[float, fl
     """USD per input/output token, read from the gateway's own model list, not hardcoded."""
     if model not in _prices:
         r = await client.get(f"{GATEWAY}/models")
-        p = next((m.get("pricing", {}) for m in r.json()["data"] if m["id"] == model), {})
-        _prices[model] = (float(p.get("input", 0)), float(p.get("output", 0)))
+        r.raise_for_status()
+        p = next((m.get("pricing") for m in r.json()["data"] if m["id"] == model), None)
+        if not p:  # a $0 vision line in the cost table would be a wrong number, not a missing one
+            raise RuntimeError(f"{model} has no price in the gateway model list; set VISION_MODEL to a listed model")
+        _prices[model] = (float(p["input"]), float(p["output"]))
     return _prices[model]
 
 

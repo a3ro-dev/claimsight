@@ -46,7 +46,10 @@ async def listings(client: httpx.AsyncClient, query: str, country: str, currency
     res = await cached_post(client, URL, body, {"Authorization": f"Bearer {os.environ['AI_GATEWAY_API_KEY']}"}, row)
     data = res["json"]
     if res.get("fresh"):
-        row["usd"] += float((data.get("usage") or {}).get("cost") or 0)
+        cost = (data.get("usage") or {}).get("cost")
+        if cost is None:
+            row["unpriced_calls"] = row.get("unpriced_calls", 0) + 1  # shown in the ledger instead of booked as $0
+        row["usd"] += float(cost or 0)
         row["searches"] += int((((data.get("choices") or [{}])[0].get("message") or {}).get("provider_metadata") or {})
                                .get("gateway", {}).get("gatewayToolCalls") or 1)
     text = ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""

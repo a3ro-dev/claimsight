@@ -42,4 +42,5 @@ class Ledger:
             "total_ms": sum(r["ms"] for r in self.rows),
             "total_usd": round(sum(r["usd"] for r in self.rows), 6),
             "total_searches": sum(r["searches"] for r in self.rows),
+            "unpriced_calls": sum(r.get("unpriced_calls", 0) for r in self.rows),  # calls the gateway did not report a cost for
         }

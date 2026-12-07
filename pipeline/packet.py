@@ -12,18 +12,18 @@ def _counted(price: dict, status: str) -> bool:
     return status != "needs_appraisal" and bool(price.get("url")) and bool(price.get("retrieved_at")) and (price.get("amount") or price.get("high") or 0) > 0
 
 
-def _read(run_dir: Path, name: str, default):
-    p = Path(run_dir, name)
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
+def _read(run_dir: Path, name: str):
+    """Every stage writes its file before the packet runs; a missing one is a crash, not an empty stage."""
+    return json.loads(Path(run_dir, name).read_text(encoding="utf-8"))
 
 
 def build_packet(run_dir: Path, corr: dict) -> dict:
-    sweep = _read(run_dir, "sweep.json", {})
-    measured = _read(run_dir, "measure.json", {"books": [], "shelf_run_m": 0})
-    items_in = _read(run_dir, "items.json", {"items": []})["items"]
-    room = _read(run_dir, "room.json", {})
-    ids = {b["id"]: b for b in _read(run_dir, "identify.json", {"books": []})["books"]}
-    prices = _read(run_dir, "prices.json", {"books": {}, "items": {}})
+    sweep = _read(run_dir, "sweep.json")
+    measured = _read(run_dir, "measure.json")
+    items_in = _read(run_dir, "items.json")["items"]
+    room = _read(run_dir, "room.json")
+    ids = {b["id"]: b for b in _read(run_dir, "identify.json")["books"]}
+    prices = _read(run_dir, "prices.json")
     currency = sweep.get("currency", "")
     review: list[dict] = []
 
@@ -124,7 +124,7 @@ def build_packet(run_dir: Path, corr: dict) -> dict:
 
 
 def finish(run_dir: Path, packet: dict, ledger_summary: dict) -> dict:
-    sweep = _read(run_dir, "sweep.json", {})
+    sweep = _read(run_dir, "sweep.json")
     packet["meta"]["ledger"] = ledger_summary
     if sweep.get("sweep_ended_at"):
         packet["meta"]["packet_ready_s"] = round(time.time() - sweep["sweep_ended_at"], 1)

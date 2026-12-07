@@ -176,7 +176,7 @@ class BridgeTests(unittest.TestCase):
 
         with (
             patch.object(server.asyncio, "create_subprocess_exec", start),
-            patch.object(server, "import_module", return_value=SimpleNamespace()),
+            patch.object(server, "voice_summary", return_value="Replacement cost is 70 GBP."),
             self.open() as socket,
         ):
             run_id = socket.receive_json()["id"]

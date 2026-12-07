@@ -5,7 +5,6 @@ import base64
 from collections import deque
 from contextlib import suppress
 from datetime import datetime, timezone
-from importlib import import_module
 import json
 import logging
 import os
@@ -26,6 +25,7 @@ import numpy as np
 from pydantic import BaseModel, Field, FiniteFloat, model_validator
 
 import live
+from pipeline.packet import voice_summary
 
 
 ROOT = Path(__file__).resolve().parent
@@ -219,25 +219,6 @@ def same_origin(socket):
     )
 
 
-def packet_summary(packet):
-    try:
-        module = import_module("pipeline.packet")
-    except ModuleNotFoundError as error:
-        if error.name not in {"pipeline", "pipeline.packet"}:
-            raise
-        module = None
-    summarize = getattr(module, "voice_summary", None)
-    if summarize:
-        return summarize(packet)
-    totals = packet["totals"]
-    currency = totals.get("currency") or packet["sweep"]["currency"]
-    return (
-        f"The claim packet is ready. It lists {totals['book_count']} books. "
-        f"Book replacement cost is {totals['books_replacement_cost']} {currency}, "
-        f"and book used value is {totals['books_used_value']} {currency}."
-    )
-
-
 async def run_pipeline(sweep, send, read_summary):
     try:
         options = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
@@ -264,7 +245,7 @@ async def run_pipeline(sweep, send, read_summary):
             "type": "packet", "json": f"/runs/{sweep.id}/claim_packet.json",
             "report": f"/runs/{sweep.id}/report.html",
         })
-        await read_summary(packet_summary(packet))
+        await read_summary(voice_summary(packet))
     except Exception as error:
         logger.error("Could not finish packet handoff for %s (%s)", sweep.id, type(error).__name__)
         await send({"type": "error", "message": "Packet handoff failed. The sweep was saved."})
