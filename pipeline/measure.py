@@ -18,8 +18,9 @@ from pipeline.geometry import depth_in_box, facing_cos, pixel_to_world, quat_to_
 
 
 def _metric(frame: dict, box: list[float]) -> tuple[float, float, list[float]] | None:
-    """(width_cm, height_cm, world centre) of a box, or None without metric data."""
-    if not frame.get("K") or not frame.get("pose"):
+    """(width_cm, height_cm, world centre or None) of a box, or None without metric data.
+    Size needs only depth and intrinsics; the world centre also needs a trusted pose."""
+    if not frame.get("K"):
         return None
     d = depth_in_box(frame, box)
     if not d:
@@ -27,6 +28,8 @@ def _metric(frame: dict, box: list[float]) -> tuple[float, float, list[float]] |
     K = frame["K"]
     w_cm = (box[2] - box[0]) * d * 100 / K["fx"] / facing_cos(frame)
     h_cm = (box[3] - box[1]) * d * 100 / K["fy"]
+    if not frame.get("pose"):
+        return w_cm, h_cm, None
     centre = pixel_to_world(frame, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, d)
     return w_cm, h_cm, centre.round(4).tolist()
 

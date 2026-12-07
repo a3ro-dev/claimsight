@@ -87,7 +87,13 @@ class MeasureTest(unittest.TestCase):
         (run / "frames.jsonl").write_text("".join(json.dumps(f) + "\n" for f in frames))
         loaded = load_frames(run)
         self.assertEqual([bool(f.get("tracking_lost")) for f in loaded], [False, True, True, True])
-        self.assertTrue(all(f["pose"] is None and f["depth"] is None for f in loaded[1:]))
+        self.assertTrue(all(f["pose"] is None and f["hits"] is None for f in loaded[1:]))
+        # Depth is camera-relative, so it survives lost tracking and still sizes spines; the 30 m map is not sane and goes.
+        self.assertEqual([f["depth"] is not None for f in loaded[1:]], [True, False, True])
+        vision = {"f2": {"s": [[400, 500, 600, 530, "DUNE", "", "u"]], "i": []}}
+        book = measure(run, {f["frame_id"]: f for f in loaded}, vision)[0]["books"][0]
+        self.assertAlmostEqual(book["spine_height_cm"], 20.0, delta=0.4)
+        self.assertIsNone(book["world"])
 
     def test_items_without_positions_merge_by_name(self):
         run = Path(tempfile.mkdtemp())

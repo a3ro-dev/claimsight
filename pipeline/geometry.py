@@ -9,7 +9,8 @@ import numpy as np
 
 
 def load_frames(run_dir: Path) -> list[dict]:
-    """Frames in capture order. Frames where ARCore had lost the room keep their photo but lose pose, depth and hits."""
+    """Frames in capture order. Frames where ARCore had lost the room keep their photo and, if it is sane, their depth
+    (depth is measured from the camera, so it still sizes spines), but lose pose and hits (their room position is wrong)."""
     path = Path(run_dir) / "frames.jsonl"
     if not path.exists():
         return []
@@ -22,9 +23,18 @@ def load_frames(run_dir: Path) -> list[dict]:
             lost = lost_tracking(f, prev)
             prev = f
             if lost:
-                f = {**f, "pose": None, "depth": None, "hits": None, "tracking_lost": True}
+                f = {**f, "pose": None, "depth": f.get("depth") if _sane_depth(f.get("depth")) else None, "hits": None, "tracking_lost": True}
         frames.append(f)
     return frames
+
+
+def _sane_depth(d: dict | None) -> bool:
+    """A depth map is usable on its own if most of its readings are inside a room (under 8 m)."""
+    if not d:
+        return False
+    z = np.asarray(d["m"], dtype=float)
+    z = z[z > 0]
+    return z.size > 0 and float(np.mean(z > 8)) <= 0.2
 
 
 def lost_tracking(f: dict, prev: dict | None) -> bool:
