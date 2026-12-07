@@ -41,7 +41,7 @@ async def _verify(client, what: str, titles: list[str], row: dict) -> list[int]:
     try:
         probs = await jev.ask(client, state, {f"l{i}": f"Listing {i} is {what}" for i in range(len(titles))}, row)
     except httpx.HTTPError:
-        return list(range(len(titles)))  # verifier down: fall back to the regex filter alone
+        return []  # verifier down: no confirmed listing, so no price (the packet excludes and queues the line)
     return [i for i in range(len(titles)) if probs.get(f"l{i}", 0) >= 0.5]
 
 

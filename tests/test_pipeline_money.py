@@ -113,6 +113,18 @@ class MoneyTest(unittest.TestCase):
         self.assertEqual(t["excluded_from_totals"], 3)                         # two unidentified books + the art
         self.assertIn("500 rupees", packet_mod.voice_summary(p))
 
+    def test_jev_down_means_no_price(self):
+        async def down(client, state, questions, row):  # only the listing check fails; the catalogue check still answers
+            if state.startswith("Shopping listings"):
+                raise httpx.ConnectError("gateway down")
+            return await fake_jev(client, state, questions, row)
+        run = make_run()
+        with mock.patch.object(identify_mod, "cached_get", fake_get), mock.patch.object(price_mod, "cached_get", fake_get),                 mock.patch("pipeline.websearch.listings", fake_listings), mock.patch("pipeline.jev.ask", down), mock.patch.object(run_mod, "vision", fake_vision),                 mock.patch.object(run_mod, "load_dotenv"), mock.patch.dict("os.environ", {"AI_GATEWAY_API_KEY": "test"}):
+            asyncio.run(run_mod.main(run, "select"))
+        p = json.loads((run / "claim_packet.json").read_text(encoding="utf-8"))
+        self.assertEqual((p["totals"]["books_replacement_cost"], p["totals"]["items_replacement_cost_high"]), (0, 0))
+        self.assertTrue(any("no sourced local price" in q["reason"] for q in p["review_queue"]))
+
     def test_print_correction_prices_art_and_signed_goes_to_appraisal(self):
         p = run_pipeline(make_run([{"t_s": 3, "frame_id": "f0000000", "kind": "print", "target": "portrait"},
                                    {"t_s": 4, "frame_id": "f0000000", "kind": "signed", "target": "this one"}]))
