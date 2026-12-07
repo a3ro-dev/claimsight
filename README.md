@@ -94,6 +94,8 @@ threw away: policy lookup and the mock policy directory, the adk claim graph, sk
 
 ## tools i used
 
-claude code (opus 5.5) did the contract, the pipeline and the integration, codex (gpt-6.2-sol) wrote the live server and the browser capture. i tried sonnet 5.5 and deepseek as extra helpers too but they kept dying (context and free quota), so that didn't really work out. everything else is in the docs: [architecture](docs/architecture.md), [failure log](docs/failure_log.md), [run of show for the demo](docs/run_of_show.md), [contracts between the stages](docs/contracts.md).
+claude code (opus 5.5) did the contract, the pipeline and the integration, codex (gpt-6.2-sol) wrote the live server and the browser capture. i tried sonnet 5.5 and deepseek as extra helpers too but they kept dying (context and free quota), so that didn't really work out. ![the seven pipeline stages](docs/diagrams/pipeline.png)
+
+everything else is in the docs: [architecture](docs/architecture.md), [failure log](docs/failure_log.md), [run of show for the demo](docs/run_of_show.md), [contracts between the stages](docs/contracts.md).
 
 the real runs are in [runs/demo](runs/demo), my 5 books on a desk: `live/` is a 73 s sweep on my phone through the app (arcore on, gemini live talking), `video_replay/` is a 13 s phone clip (`source_video.mp4`) pushed through the same server. each has `claim_packet.json`, `report.html`, the frames and `results.md` (scores against `eval/ground_truth/`). what went wrong is in the failure log.

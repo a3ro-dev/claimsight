@@ -38,7 +38,7 @@ first real run: gemini live closed the session (`1008 session closed due to clie
 
 the live sweep worked end to end: voice, the agent logging the books, end, packet in 108 s, summary read out loud at 212 s ($0.33, all of it price search). the hit-test fix works on the device too (93 hit points, depth on 116 of 140 frames). but between 12 s and 30 s, which is exactly when the books were in view, arcore lost tracking: the pose says the phone moved 6 m and sat at 2-2.8 m height while i was sitting at a desk, and the depth maps read 20-30 m for a desk half a metre away. the tracking check correctly threw those frames' pose and depth away, so 0 books got a size, and 20 crops became 20 "books" for 5 (the stack on a desk, some blank crops of book edges and a notebook).
 
-the bug that was mine: books seen again later in good frames (48-66 s, depth 1-2 m) still had no size, because the merge kept the sharpest reading and only took text from the others. fixed so a merged book takes its size from a sighting with depth; re-run from measure, 5 of the 10 readable crops got sizes. the sizes are still wrong though, 37-46 cm long and 8-14 cm thick for books that are about 24 x 3-5 cm, so roughly 1.7-2x too big. my guess is the box depth median picks up the desk behind the flat stack, not checked yet. `claim_packet_as_built_live.json` is the packet exactly as it came out live, `claim_packet.json` is the re-run with that fix (its "time to packet" reads 289 s because it counts to the re-run, the live one was 108 s). the room came out 6.95 x 2.67 m from points spread by the lost tracking, so i wouldn't trust it.
+the bug that was mine: books seen again later in good frames (48-66 s, depth 1-2 m) still had no size, because the merge kept the sharpest reading and only took text from the others. fixed so a merged book takes its size from a sighting with depth; re-run from measure, 5 of the 10 readable crops got sizes. the sizes are still wrong though, 37-46 cm long and 8-14 cm thick for books that are about 24 x 3-5 cm, so roughly 1.7-2x too big. my guess is the box depth median picks up the desk behind the flat stack, not checked yet. the one hand measurement i have: all 5 books stacked are 10 inches (25.4 cm) tall, and the 5 thicknesses the system measured add up to 56.6 cm, so 2.2x too big. i couldn't tape-measure the room, so floor and wall area have no ground truth. `claim_packet_as_built_live.json` is the packet exactly as it came out live, `claim_packet.json` is the re-run with that fix (its "time to packet" reads 289 s because it counts to the re-run, the live one was 108 s). the room came out 6.95 x 2.67 m from points spread by the lost tracking, so i wouldn't trust it.
 
 ## pass bars on the live run
 
@@ -47,7 +47,7 @@ the bug that was mine: books seen again later in good frames (48-66 s, depth 1-2
 | book count | 20 vs 5 true | within 5% | FAIL |
 | title id correct | 40% (2/5: introduction to algorithms, zero to one) | >= 70% | FAIL |
 | title id confidently wrong | 0% | <= 3% | PASS |
-| spine dimensions | 5 sized but ~2x too big, not hand-measured | <= 15% | FAIL |
+| spine dimensions | 5 sized, summed thickness 56.6 cm vs 25.4 cm stack measured by hand (2.2x) | <= 15% | FAIL |
 | book prices | not hand-checked | <= 25% | FAIL |
 | non-book items | 100% (8/8) | >= 80% | PASS |
 | floor / wall area | 14.8 m² floor from drifted tracking, no ground truth | 10% / 15% | FAIL |

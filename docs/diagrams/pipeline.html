@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ClaimSight, how a sweep becomes a claim packet</title>
+<meta name="description" content="Four diagrams: the live sweep, the pipeline stages, how pixels become centimetres, and where a price comes from.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #f6f7f8; --sheet: #ffffff; --ink: #14171c; --muted: #555e69; --hair: #cdd3da; --faint: #eceff2;
+    --red: #c3321b;              /* one job: data that came from outside the code */
+    --cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.45 var(--body); }
+  main { max-width: 1600px; margin: 0 auto; padding: 56px 24px 80px; }
+  .intro { max-width: 1472px; margin: 0 auto 40px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+  h1 { font: 700 64px/0.95 var(--cond); letter-spacing: -0.01em; margin: 0; text-transform: uppercase; }
+  .intro p { margin: 12px 0 0; color: var(--muted); max-width: 62ch; }
+  .key { display: flex; gap: 20px; font-size: 15px; color: var(--muted); }
+  .key span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; }
+  .key .ext::before { background: var(--red); }
+  .key .code::before { border: 1.5px solid var(--ink); }
+  figure { margin: 0 auto 32px; max-width: 1600px; background: var(--sheet); border: 1px solid var(--hair); padding: 56px 64px 60px; }
+  figcaption { display: grid; grid-template-columns: 88px 1fr; column-gap: 16px; margin-bottom: 40px; }
+  .num { font: 700 88px/0.8 var(--cond); color: var(--hair); grid-row: span 2; }
+  h2 { font: 700 40px/1 var(--cond); text-transform: uppercase; margin: 0; letter-spacing: 0.005em; }
+  figcaption p { margin: 8px 0 0; color: var(--muted); max-width: 80ch; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { font-family: var(--body); fill: var(--ink); }
+  .t-cond { font-family: var(--cond); font-weight: 700; text-transform: uppercase; }
+  .t-mono { font-family: var(--mono); font-size: 14px; fill: var(--muted); }
+  .t-muted { fill: var(--muted); }
+  .t-red { fill: var(--red); }
+  svg text.t-inv { fill: #fff; }
+  svg text.t-inv2 { fill: #c8cdd3; }
+  .box { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.5; }
+  .box-ext { fill: var(--sheet); stroke: var(--red); stroke-width: 2; }
+  .soft { fill: var(--faint); stroke: none; }
+  .line { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+  .line-muted { stroke: var(--muted); stroke-width: 1.5; fill: none; stroke-dasharray: 5 5; }
+  .tab { fill: var(--red); }
+  @media (max-width: 900px) {
+    main { padding: 32px 12px 48px; }
+    .intro { grid-template-columns: 1fr; }
+    h1 { font-size: 44px; }
+    figure { padding: 28px 18px 32px; overflow-x: auto; }
+    figure svg { min-width: 1100px; }
+    .num { font-size: 56px; }
+    figcaption { grid-template-columns: 60px 1fr; }
+    h2 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <div>
+      <h1>How a sweep becomes a claim packet</h1>
+      <p>ClaimSight in four drawings. Numbers in grey come from the real phone sweep in <code>runs/demo/live</code>: 5 books on a desk, 73 seconds, ARCore on.</p>
+    </div>
+    <div class="key" aria-label="Key">
+      <span class="ext">From outside the code: sensors, models, the web</span>
+      <span class="code">Plain code</span>
+    </div>
+  </header>
+
+  <!-- 1. The live sweep -->
+  <figure id="fig-sweep" aria-labelledby="h-sweep">
+    <figcaption>
+      <span class="num" aria-hidden="true">1</span>
+      <h2 id="h-sweep">The live sweep</h2>
+      <p>You pan the phone and talk. The laptop keeps every frame with its ARCore data, and Gemini Live does the talking. It logs what it sees and takes corrections, and it never says a price or a count.</p>
+    </figcaption>
+    <svg viewBox="0 0 1472 560" role="img" aria-labelledby="h-sweep">
+      <!-- phone -->
+      <rect class="box-ext" x="0" y="0" width="380" height="400"/>
+      <rect class="tab" x="0" y="0" width="380" height="6"/>
+      <text class="t-cond" x="28" y="56" font-size="34">Phone</text>
+      <text class="t-muted" x="28" y="84" font-size="16">Android Chrome · WebXR + ARCore</text>
+      <text x="28" y="140" font-size="18">Mic, 16 kHz</text>
+      <text x="28" y="176" font-size="18">Camera JPEG every 0.5 s</text>
+      <text x="28" y="212" font-size="18">Pose, lens intrinsics, depth map</text>
+      <text x="28" y="248" font-size="18">9 hit-test points per frame</text>
+      <text x="28" y="300" font-size="18">Speaker plays the agent</text>
+      <text x="28" y="336" font-size="18">Live inventory, blur badge</text>
+      <text class="t-mono" x="28" y="376">web/app.js</text>
+
+      <!-- server -->
+      <rect class="box" x="546" y="0" width="380" height="400"/>
+      <text class="t-cond" x="574" y="56" font-size="34">Laptop server</text>
+      <text class="t-muted" x="574" y="84" font-size="16">FastAPI over one websocket</text>
+      <text x="574" y="140" font-size="18">Saves every frame and its data</text>
+      <text x="574" y="176" font-size="18">Blur and glare check, nudges the agent</text>
+      <text x="574" y="212" font-size="18">Tool calls written to .jsonl files</text>
+      <text x="574" y="248" font-size="18">End starts the pipeline</text>
+      <text x="574" y="300" font-size="18">Keeps Live awake while it builds</text>
+      <text class="t-mono" x="574" y="376">server.py → runs/&lt;id&gt;/</text>
+
+      <!-- gemini -->
+      <rect class="box-ext" x="1092" y="0" width="380" height="400"/>
+      <rect class="tab" x="1092" y="0" width="380" height="6"/>
+      <text class="t-cond" x="1120" y="56" font-size="34">Gemini Live</text>
+      <text class="t-muted" x="1120" y="84" font-size="16">gemini-3.8-live · voice and eyes</text>
+      <text x="1120" y="140" font-size="18">Talks, can be interrupted</text>
+      <text x="1120" y="176" font-size="18"><tspan font-family="JetBrains Mono" font-size="15">log_observation</tspan></text>
+      <text x="1120" y="212" font-size="18"><tspan font-family="JetBrains Mono" font-size="15">record_correction</tspan></text>
+      <text x="1120" y="248" font-size="18"><tspan font-family="JetBrains Mono" font-size="15">end_sweep</tspan></text>
+      <text x="1120" y="300" font-size="18">Never says a price or a count</text>
+      <text class="t-mono" x="1120" y="376">live.py</text>
+
+      <!-- arrows phone ↔ server -->
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14171c"/></marker>
+      </defs>
+      <line class="line" x1="388" y1="150" x2="538" y2="150" marker-end="url(#ah)"/>
+      <text x="463" y="138" font-size="15" text-anchor="middle">audio + frames</text>
+      <line class="line" x1="538" y1="230" x2="388" y2="230" marker-end="url(#ah)"/>
+      <text x="463" y="218" font-size="15" text-anchor="middle">voice, inventory</text>
+      <line class="line" x1="388" y1="310" x2="538" y2="310" marker-end="url(#ah)"/>
+      <text x="463" y="298" font-size="15" text-anchor="middle">End</text>
+
+      <!-- arrows server ↔ gemini -->
+      <line class="line" x1="934" y1="150" x2="1084" y2="150" marker-end="url(#ah)"/>
+      <text x="1009" y="138" font-size="15" text-anchor="middle">audio + 1 photo/s</text>
+      <line class="line" x1="1084" y1="230" x2="934" y2="230" marker-end="url(#ah)"/>
+      <text x="1009" y="218" font-size="15" text-anchor="middle">voice + tool calls</text>
+      <line class="line" x1="934" y1="310" x2="1084" y2="310" marker-end="url(#ah)"/>
+      <text x="1009" y="298" font-size="15" text-anchor="middle">summary to read</text>
+
+      <!-- timeline -->
+      <line class="line" x1="0" y1="480" x2="1472" y2="480"/>
+      <g font-size="16">
+        <circle cx="0" cy="480" r="6" fill="#14171c"/>
+        <text x="0" y="512">Greets, confirms India / ₹</text>
+        <text class="t-muted" x="0" y="536" font-size="14">0 s</text>
+        <circle cx="330" cy="480" r="6" fill="#14171c"/>
+        <text x="330" y="512">You pan, it logs books and items</text>
+        <text class="t-muted" x="330" y="536" font-size="14">5–70 s</text>
+        <circle cx="700" cy="480" r="6" fill="#14171c"/>
+        <text x="700" y="512">You say End</text>
+        <text class="t-muted" x="700" y="536" font-size="14">73 s</text>
+        <circle cx="940" cy="480" r="6" fill="#14171c"/>
+        <text x="940" y="512">Packet ready</text>
+        <text class="t-muted" x="940" y="536" font-size="14">+108 s</text>
+        <circle cx="1220" cy="480" r="6" fill="#14171c"/>
+        <text x="1220" y="512">It reads the summary out loud</text>
+        <text class="t-muted" x="1220" y="536" font-size="14">+139 s</text>
+      </g>
+    </svg>
+  </figure>
+
+  <!-- 2. The pipeline -->
+  <figure id="fig-pipeline" aria-labelledby="h-pipeline">
+    <figcaption>
+      <span class="num" aria-hidden="true">2</span>
+      <h2 id="h-pipeline">Seven stages, one file each</h2>
+      <p>After End, <code>python -m pipeline.run runs/&lt;id&gt;</code> runs these in order. Each stage writes its own file, so any one can be re-run with <code>--from</code> without paying for the stages before it. Totals are added up in code, never by a model.</p>
+    </figcaption>
+    <svg viewBox="0 0 1472 640" role="img" aria-labelledby="h-pipeline">
+      <defs>
+        <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14171c"/></marker>
+      </defs>
+      <!-- sources row -->
+      <g font-size="15">
+        <rect class="tab" x="216" y="0" width="184" height="64"/>
+        <text class="t-inv" x="228" y="26" font-weight="600">Gemini 3.8 Flash</text>
+        <text class="t-inv" x="228" y="48">via Vercel AI Gateway</text>
+        <rect class="tab" x="432" y="0" width="400" height="64"/>
+        <text class="t-inv" x="444" y="26" font-weight="600">ARCore depth, pose, hit points</text>
+        <text class="t-inv" x="444" y="48">recorded on the phone</text>
+        <rect class="tab" x="864" y="0" width="184" height="64"/>
+        <text class="t-inv" x="876" y="26" font-weight="600">Open Library</text>
+        <text class="t-inv" x="876" y="48">+ Jev yes/no</text>
+        <rect class="tab" x="1080" y="0" width="184" height="64"/>
+        <text class="t-inv" x="1092" y="26" font-weight="600">Perplexity search</text>
+        <text class="t-inv" x="1092" y="48">+ Jev, ECB rates</text>
+      </g>
+      <g stroke="#c3321b" stroke-width="2">
+        <line x1="308" y1="64" x2="308" y2="104"/>
+        <line x1="524" y1="64" x2="524" y2="104"/><line x1="740" y1="64" x2="740" y2="104"/>
+        <line x1="956" y1="64" x2="956" y2="104"/>
+        <line x1="1172" y1="64" x2="1172" y2="104"/>
+      </g>
+
+      <!-- stage boxes: x = i*216, width 184 -->
+      <g>
+        <rect class="box" x="0" y="104" width="184" height="300"/>
+        <rect class="box" x="216" y="104" width="184" height="300"/>
+        <rect class="box" x="432" y="104" width="184" height="300"/>
+        <rect class="box" x="648" y="104" width="184" height="300"/>
+        <rect class="box" x="864" y="104" width="184" height="300"/>
+        <rect class="box" x="1080" y="104" width="184" height="300"/>
+        <rect class="box" x="1296" y="104" width="176" height="300"/>
+        <g class="line">
+          <line x1="184" y1="254" x2="214" y2="254" marker-end="url(#ah2)"/>
+          <line x1="400" y1="254" x2="430" y2="254" marker-end="url(#ah2)"/>
+          <line x1="616" y1="254" x2="646" y2="254" marker-end="url(#ah2)"/>
+          <line x1="832" y1="254" x2="862" y2="254" marker-end="url(#ah2)"/>
+          <line x1="1048" y1="254" x2="1078" y2="254" marker-end="url(#ah2)"/>
+          <line x1="1264" y1="254" x2="1294" y2="254" marker-end="url(#ah2)"/>
+        </g>
+      </g>
+      <g font-size="16">
+        <text class="t-cond" x="18" y="146" font-size="30">Select</text>
+        <text x="18" y="182">Sharp frames,</text><text x="18" y="204">no near-duplicates,</text><text x="18" y="226">at most 24</text>
+        <text class="t-muted" x="18" y="290">140 → 24 frames</text>
+        <text class="t-mono" x="18" y="384">select.json</text>
+
+        <text class="t-cond" x="234" y="146" font-size="30">Vision</text>
+        <text x="234" y="182">A box round every</text><text x="234" y="204">spine, the letters</text><text x="234" y="226">it can really see,</text><text x="234" y="248">items + category</text>
+        <text class="t-muted" x="234" y="290">24 calls</text>
+        <text class="t-mono" x="234" y="384">vision.json</text>
+
+        <text class="t-cond" x="450" y="146" font-size="30">Measure</text>
+        <text x="450" y="182">Box × depth → cm,</text><text x="450" y="204">same book in many</text><text x="450" y="226">frames → one book</text>
+        <text class="t-muted" x="450" y="290">see drawing 3</text>
+        <text class="t-mono" x="450" y="384">measure.json</text>
+
+        <text class="t-cond" x="666" y="146" font-size="30">Room</text>
+        <text x="666" y="182">Wall points →</text><text x="666" y="204">floor, walls,</text><text x="666" y="226">ceiling height</text>
+        <text class="t-mono" x="666" y="384">room.json</text>
+
+        <text class="t-cond" x="882" y="146" font-size="30">Identify</text>
+        <text x="882" y="182">Spine words vs</text><text x="882" y="204">catalogue; code</text><text x="882" y="226">and Jev must both</text><text x="882" y="248">agree, else blank</text>
+        <text class="t-muted" x="882" y="290">2 of 5 found</text>
+        <text class="t-mono" x="882" y="384">identify.json</text>
+
+        <text class="t-cond" x="1098" y="146" font-size="30">Price</text>
+        <text x="1098" y="182">Only listings a</text><text x="1098" y="204">search returned,</text><text x="1098" y="226">with link + time</text>
+        <text class="t-muted" x="1098" y="290">see drawing 4</text>
+        <text class="t-mono" x="1098" y="384">prices.json</text>
+
+        <text class="t-cond" x="1314" y="146" font-size="30">Packet</text>
+        <text x="1314" y="182">Totals in code,</text><text x="1314" y="204">review queue,</text><text x="1314" y="226">HTML report,</text><text x="1314" y="248">spoken summary</text>
+        <text class="t-mono" x="1314" y="362">claim_packet</text>
+        <text class="t-mono" x="1314" y="384">.json</text>
+      </g>
+
+      <!-- time bar: 1472 px = 108 s -->
+      <text class="t-cond" x="0" y="476" font-size="22">Where the 108 seconds went, live run</text>
+      <g font-size="15">
+        <rect x="0" y="496" width="3" height="44" fill="#14171c"/>
+        <rect x="3" y="496" width="465" height="44" fill="#14171c"/>
+        <text class="t-inv" x="16" y="524" font-weight="600">Vision 34.1 s</text>
+        <rect x="470" y="496" width="2" height="44" fill="#555e69"/>
+        <rect x="474" y="496" width="356" height="44" fill="#555e69"/>
+        <text class="t-inv" x="488" y="524" font-weight="600">Identify 26.1 s</text>
+        <rect x="832" y="496" width="636" height="44" fill="#14171c"/>
+        <text class="t-inv" x="846" y="524" font-weight="600">Price 46.7 s</text>
+        <text class="t-muted" x="0" y="568">Select, measure, room and packet together: under half a second.</text>
+        <text class="t-cond" x="0" y="622" font-size="22">Cost, live run</text>
+        <text x="160" y="622">$0.33 in total: price search $0.28 (19 searches), vision $0.06, Jev under a cent. Gemini Live is on the free tier.</text>
+      </g>
+    </svg>
+  </figure>
+
+  <!-- 3. Pixels to centimetres -->
+  <figure id="fig-scale" aria-labelledby="h-scale">
+    <figcaption>
+      <span class="num" aria-hidden="true">3</span>
+      <h2 id="h-scale">Pixels to centimetres</h2>
+      <p>The model never guesses a size. ARCore gives each frame a depth map and the lens's focal length, and the arithmetic below does the rest. Every check on the right leaves the size blank rather than wrong.</p>
+    </figcaption>
+    <svg viewBox="0 0 1472 560" role="img" aria-labelledby="h-scale">
+      <!-- camera drawing -->
+      <rect class="box" x="0" y="190" width="64" height="44"/>
+      <circle cx="72" cy="212" r="10" fill="#14171c"/>
+      <text x="0" y="266" font-size="16">Phone camera</text>
+      <text class="t-mono" x="0" y="290">fx = 1,444 px</text>
+      <!-- image plane -->
+      <line class="line" x1="250" y1="90" x2="250" y2="334"/>
+      <text class="t-muted" x="232" y="76" font-size="15">image</text>
+      <rect x="244" y="182" width="12" height="60" fill="#c3321b"/>
+      <text x="268" y="206" font-size="16">spine box</text>
+      <text class="t-mono" x="268" y="230">w = 96 px</text>
+      <!-- rays -->
+      <line class="line-muted" x1="82" y1="212" x2="640" y2="132"/>
+      <line class="line-muted" x1="82" y1="212" x2="640" y2="292"/>
+      <!-- book -->
+      <rect x="640" y="124" width="22" height="176" fill="#14171c"/>
+      <text x="680" y="210" font-size="16">the book</text>
+      <!-- depth dimension -->
+      <line class="line" x1="82" y1="380" x2="651" y2="380"/>
+      <line class="line" x1="82" y1="370" x2="82" y2="390"/><line class="line" x1="651" y1="370" x2="651" y2="390"/>
+      <text x="366" y="408" font-size="16" text-anchor="middle">d = 0.62 m from the depth map, median inside the box</text>
+      <!-- formula -->
+      <text class="t-cond" x="0" y="480" font-size="40">width = w × d ÷ fx</text>
+      <text x="0" y="516" font-size="18">96 px × 0.62 m ÷ 1,444 px = <tspan font-weight="600">4.1 cm</tspan> thick. Height the same way, using the box height. A tilt correction applies when the shelf isn't square to the camera.</text>
+      <text class="t-muted" x="0" y="544" font-size="15">Illustrative numbers. The live run's sizes came out about 2× too big (failure log, section 7).</text>
+
+      <!-- checks -->
+      <text class="t-cond" x="900" y="20" font-size="26">Checks before a size counts</text>
+      <g font-size="17">
+        <rect class="soft" x="900" y="44" width="572" height="88"/>
+        <text x="920" y="76" font-weight="600">Did ARCore lose the room?</text>
+        <text x="920" y="102">Phone under the floor, above 2.5 m, or moving</text>
+        <text x="920" y="124">faster than walking: drop that frame's position.</text>
+
+        <rect class="soft" x="900" y="144" width="572" height="88"/>
+        <text x="920" y="176" font-weight="600">Is the depth believable?</text>
+        <text x="920" y="202">More than 20% of readings over 8 m: drop</text>
+        <text x="920" y="224">the depth map too.</text>
+
+        <rect class="soft" x="900" y="244" width="572" height="88"/>
+        <text x="920" y="276" font-weight="600">Could a book be that size?</text>
+        <text x="920" y="302">Spine 5–60 cm tall and 0.3–15 cm thick, or it's</text>
+        <text x="920" y="324">left blank and sent to a person to review.</text>
+
+        <rect class="soft" x="900" y="344" width="572" height="88"/>
+        <text x="920" y="376" font-weight="600">Seen again with good depth?</text>
+        <text x="920" y="402">Then the size comes from that sighting, even</text>
+        <text x="920" y="424">if the sharpest photo had none.</text>
+      </g>
+    </svg>
+  </figure>
+
+  <!-- 4. Prices -->
+  <figure id="fig-price" aria-labelledby="h-price">
+    <figcaption>
+      <span class="num" aria-hidden="true">4</span>
+      <h2 id="h-price">Where a price comes from</h2>
+      <p>A price exists only if a web search returned it in that run, with its link and the time it was fetched. No listing means no price: the line is left out of the totals and goes to review.</p>
+    </figcaption>
+    <svg viewBox="0 0 1472 600" role="img" aria-labelledby="h-price">
+      <defs>
+        <marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14171c"/></marker>
+      </defs>
+      <!-- main chain: 5 boxes, w 264, gap 38 -->
+      <g font-size="17">
+        <rect class="box" x="0" y="0" width="264" height="150"/>
+        <text class="t-cond" x="20" y="38" font-size="26">Identified book</text>
+        <text x="20" y="72">Title, author, ISBN</text>
+        <text x="20" y="96">from drawing 2</text>
+
+        <rect class="box-ext" x="302" y="0" width="264" height="150"/>
+        <rect class="tab" x="302" y="0" width="264" height="6"/>
+        <text class="t-cond" x="322" y="38" font-size="26">Web search</text>
+        <text x="322" y="72">Perplexity via Vercel</text>
+        <text x="322" y="96">gateway, country = IN</text>
+        <text class="t-muted" x="322" y="130" font-size="15">~$0.014 a search</text>
+
+        <rect class="box-ext" x="604" y="0" width="264" height="150"/>
+        <rect class="tab" x="604" y="0" width="264" height="6"/>
+        <text class="t-cond" x="624" y="38" font-size="26">Copy the listings</text>
+        <text x="624" y="72">A model writes down each</text>
+        <text x="624" y="96">link, title and price text</text>
+        <text class="t-muted" x="624" y="130" font-size="15">the weakest link</text>
+
+        <rect class="box" x="906" y="0" width="264" height="150"/>
+        <text class="t-cond" x="926" y="38" font-size="26">Code filter</text>
+        <text x="926" y="72">Keep it only with a link</text>
+        <text x="926" y="96">and a price in ₹. Signed,</text>
+        <text x="926" y="120">collector copies dropped</text>
+
+        <rect class="box-ext" x="1208" y="0" width="264" height="150"/>
+        <rect class="tab" x="1208" y="0" width="264" height="6"/>
+        <text class="t-cond" x="1228" y="38" font-size="26">Jev check</text>
+        <text x="1228" y="72">"One ordinary copy of</text>
+        <text x="1228" y="96">this book?" yes / no</text>
+
+        <g class="line">
+          <line x1="264" y1="75" x2="300" y2="75" marker-end="url(#ah4)"/>
+          <line x1="566" y1="75" x2="602" y2="75" marker-end="url(#ah4)"/>
+          <line x1="868" y1="75" x2="904" y2="75" marker-end="url(#ah4)"/>
+          <line x1="1170" y1="75" x2="1206" y2="75" marker-end="url(#ah4)"/>
+          <path d="M1340 150 V200 H736 V236" marker-end="url(#ah4)"/>
+        </g>
+      </g>
+
+      <!-- result -->
+      <g font-size="17">
+        <rect x="436" y="238" width="600" height="150" fill="#14171c"/>
+        <text class="t-inv t-cond" x="460" y="278" font-size="28">Median of what's left</text>
+        <text class="t-inv" x="460" y="314">New copies → replacement cost</text>
+        <text class="t-inv" x="460" y="340">Second-hand copies → used value</text>
+        <text class="t-inv2" x="460" y="370" font-size="15">Zero to One, live run: ₹252 new on amazon.in, ₹320 used on bookchor.com</text>
+      </g>
+
+      <!-- side rules -->
+      <g font-size="16">
+        <text class="t-cond" x="0" y="452" font-size="22">When it's missing</text>
+        <text x="0" y="484">No used copy in India: a second search for "used second hand".</text>
+        <text x="0" y="510">Still missing: the US listing at the ECB rate, with the original $ and rate kept.</text>
+        <text x="0" y="536">Nothing at all: no price, left out of the totals, sent to review.</text>
+
+        <text class="t-cond" x="800" y="452" font-size="22">Never auto-priced</text>
+        <text x="800" y="484">Signed copies, first editions, anything before 1950,</text>
+        <text x="800" y="510">art you didn't call a print, and anything over $60</text>
+        <text x="800" y="536">(converted to ₹) go to an appraiser with no amount.</text>
+      </g>
+    </svg>
+  </figure>
+</main>
+</body>
+</html>

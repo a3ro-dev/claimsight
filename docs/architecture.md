@@ -1,5 +1,12 @@
 # architecture
 
+![1. the live sweep: phone, laptop server, gemini live](diagrams/sweep.png)
+![2. the seven pipeline stages with live-run timings](diagrams/pipeline.png)
+![3. how pixels become centimetres with arcore depth](diagrams/scale.png)
+![4. where a price comes from](diagrams/price.png)
+
+source for the drawings: [diagrams/pipeline.html](diagrams/pipeline.html). the same thing as text:
+
 ```
  phone (android chrome, webxr + arcore)                       laptop (fastapi, server.py)
  ─────────────────────────────────────                        ──────────────────────────
