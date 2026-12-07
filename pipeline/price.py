@@ -54,9 +54,9 @@ def _empty(condition: str) -> dict:
     return {"amount": 0, "source": "", "url": "", "retrieved_at": "", "converted": False, "condition_assumed": condition}
 
 
-async def _offers(client, b: dict, country: str, currency: str, row: dict) -> tuple[list[dict], list[dict], str]:
+async def _offers(client, b: dict, country: str, currency: str, row: dict, extra: str = "") -> tuple[list[dict], list[dict], str]:
     """(new, used, retrieved_at): listings in `country` that are one ordinary copy of this book."""
-    query = f"{b['title']} {b['author'].split(',')[0]} book"
+    query = f"{b['title']} {b['author'].split(',')[0]} book{extra}"
     found, retrieved_at = await websearch.listings(client, query, country, currency, row)
     offers = [o for o in found
               if o.get("extracted_price") and _matches(b["title"], o.get("title", "")) and not any(x in o["source"] for x in NOT_A_SELLER)][:15]
@@ -82,11 +82,15 @@ def _fill(slot: dict, offers: list[dict], country: str, retrieved_at: str, **ext
 async def _book_prices(client, b: dict, country: str, currency: str, row: dict) -> dict:
     out = {"replacement_cost": _empty("new"), "used_value": _empty("used")}
     new, used, at = await _offers(client, b, country, currency, row)
-    missing = [k for k, offers in (("replacement_cost", new), ("used_value", used)) if not _fill(out[k], offers, country, at)]
+    used_at = at
+    if not used:  # a plain search finds shops selling new copies; second-hand listings need their own search
+        _, used, used_at = await _offers(client, b, country, currency, row, " used second hand")
+    missing = [k for k, offers, when in (("replacement_cost", new, at), ("used_value", used, used_at))
+               if not _fill(out[k], offers, country, when)]
     if not missing or currency == "USD":
         return out
     # brief: no local price -> convert from another market and label it. The US is the deepest book market.
-    new_us, used_us, at_us = await _offers(client, b, "US", "USD", row)
+    new_us, used_us, at_us = await _offers(client, b, "US", "USD", row, " used" if missing == ["used_value"] else "")
     fx = None
     for k in missing:
         slot = out[k]
